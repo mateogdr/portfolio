@@ -79,8 +79,15 @@ export function Hero() {
 
       {/* "Product shot": the profile terminal */}
       <div ref={ref} className="relative mx-auto mt-16 max-w-[880px] px-5 pb-24 sm:mt-20 sm:pb-32" style={{ perspective: 1200 }}>
-        <motion.div style={{ scale, rotateX, opacity, transformOrigin: "50% 100%" }}>
-          <ProfileTerminal className="shadow-product" />
+        {/* Entrance on load, timed to follow the last hero item; the inner layer keeps the scroll tilt. */}
+        <motion.div
+          initial={{ opacity: 0, y: 60 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1.1, delay: 0.7, ease: EASE }}
+        >
+          <motion.div style={{ scale, rotateX, opacity, transformOrigin: "50% 100%" }}>
+            <ProfileTerminal className="shadow-product" />
+          </motion.div>
         </motion.div>
       </div>
     </section>
