@@ -24,7 +24,7 @@ function CVPreviewModal({ onClose }: { onClose: () => void }) {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="fixed inset-0 z-50 flex items-center justify-center bg-gray-950/60 px-4 backdrop-blur-sm"
+        className="fixed inset-0 z-50 flex items-center justify-center bg-ink/75 px-4 backdrop-blur-sm"
         onClick={onClose}
       >
         <motion.div
@@ -33,17 +33,15 @@ function CVPreviewModal({ onClose }: { onClose: () => void }) {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.96, y: 16 }}
           transition={{ duration: 0.25, ease: EASE }}
-          className="relative flex w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl"
+          className="relative flex w-full max-w-3xl flex-col overflow-hidden rounded-xl border border-line-strong bg-surface shadow-2xl"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Modal header */}
-          <div className="flex items-center justify-between border-b border-gray-100 px-6 py-4">
+          <div className="flex items-center justify-between border-b border-line px-5 py-3.5">
             <div className="flex items-center gap-2.5">
-              <div className="rounded-lg bg-gray-100 p-1.5">
-                <FileText size={14} className="text-gray-600" />
-              </div>
-              <span className="text-sm font-semibold text-gray-950">
-                {personalInfo.name} — CV
+              <FileText size={14} className="text-signal" />
+              <span className="font-mono text-xs text-ash">
+                {personalInfo.name} — cv.pdf
               </span>
             </div>
             <div className="flex items-center gap-2">
@@ -58,7 +56,7 @@ function CVPreviewModal({ onClose }: { onClose: () => void }) {
               </Button>
               <button
                 onClick={onClose}
-                className="ml-1 rounded-lg p-2 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-700"
+                className="ml-1 rounded-lg p-2 text-mist transition-colors hover:bg-raised hover:text-bone"
                 aria-label="Close"
               >
                 <X size={16} />
@@ -94,42 +92,30 @@ export function CV() {
     <>
       <SectionWrapper id="cv">
         <FadeIn>
-          <div className="relative overflow-hidden rounded-2xl border border-gray-200">
-            {/* Blurred CV background — iframe expandido para ocultar el chrome del visor */}
-            <div className="absolute inset-0 overflow-hidden">
-              <iframe
-                src="/cv.pdf#toolbar=0&navpanes=0&scrollbar=0&view=FitH"
-                className="pointer-events-none absolute"
-                style={{
-                  opacity: 0.28,
-                  top: "-48px",
-                  left: "-5%",
-                  width: "110%",
-                  height: "calc(100% + 68px)",
-                }}
-                title="CV background"
-              />
-              {/* Blur transparente sin color */}
-              <div className="absolute inset-0 backdrop-blur-sm" />
-            </div>
+          <div className="relative overflow-hidden rounded-xl border border-line bg-surface">
+            <div
+              className="mask-fade pointer-events-none absolute inset-0 bg-grid-pattern bg-grid-sm"
+              aria-hidden="true"
+            />
+            <div
+              className="pointer-events-none absolute left-1/2 top-0 h-64 w-[36rem] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-[0.10] blur-[100px]"
+              style={{ background: "#d4ff3f" }}
+              aria-hidden="true"
+            />
 
-            {/* Content */}
-            <div className="relative z-10 flex flex-col items-center px-8 py-14 text-center sm:py-16">
-              {/* Icon */}
-              <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl border border-gray-200 bg-white shadow-sm">
-                <FileText size={22} className="text-gray-700" />
+            <div className="relative z-10 flex flex-col items-center px-8 py-16 text-center sm:py-20">
+              <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-xl border border-line-strong bg-raised">
+                <FileText size={22} className="text-signal" />
               </div>
 
-              {/* Text */}
-              <h2 className="text-2xl font-semibold tracking-tight text-gray-950 sm:text-3xl">
+              <h2 className="text-3xl font-medium tracking-display text-bone sm:text-4xl">
                 Curriculum Vitae
               </h2>
-              <p className="mt-3 max-w-md text-base text-gray-500">
+              <p className="mt-4 max-w-md text-base leading-relaxed text-ash">
                 A summary of my education, projects, skills, and experience —
                 ready for recruiters and engineers alike.
               </p>
 
-              {/* Actions */}
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
                 <Button
                   onClick={() => setPreviewOpen(true)}
@@ -152,9 +138,8 @@ export function CV() {
                 </Button>
               </div>
 
-              {/* Last updated */}
-              <p className="mt-6 text-xs text-gray-400">
-                Last updated: Nov 2026
+              <p className="mt-7 font-mono text-[11px] uppercase tracking-stamp text-mist">
+                cv.pdf <span className="text-smoke">·</span> Last updated: Nov 2026
               </p>
             </div>
           </div>

@@ -20,17 +20,17 @@ interface ButtonProps {
 
 const variants = {
   primary:
-    "bg-gray-950 text-white hover:bg-gray-800 border border-gray-950 hover:border-gray-800",
+    "bg-bone text-canvas border border-bone hover:bg-white hover:border-white",
   secondary:
-    "bg-white text-gray-900 hover:bg-gray-50 border border-gray-200 hover:border-gray-300",
+    "bg-transparent text-bone border border-line-strong hover:border-smoke hover:bg-raised",
   ghost:
-    "bg-transparent text-gray-600 hover:text-gray-900 hover:bg-gray-100 border border-transparent",
+    "bg-transparent text-ash border border-transparent hover:text-bone hover:bg-raised",
 };
 
 const sizes = {
   sm: "px-3.5 py-2 text-sm gap-1.5",
   md: "px-4 py-2.5 text-sm gap-2",
-  lg: "px-5 py-3 text-base gap-2",
+  lg: "px-5 py-3 text-[15px] gap-2",
 };
 
 export function Button({
@@ -48,7 +48,7 @@ export function Button({
 }: ButtonProps) {
   const baseClasses = cn(
     "inline-flex items-center justify-center font-medium rounded-lg transition-all duration-150 ease-in-out cursor-pointer select-none whitespace-nowrap",
-    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-950 focus-visible:ring-offset-2",
+    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-canvas",
     "disabled:opacity-50 disabled:cursor-not-allowed",
     variants[variant],
     sizes[size],

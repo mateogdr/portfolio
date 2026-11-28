@@ -1,5 +1,10 @@
 import type { Config } from "tailwindcss";
 
+/**
+ * Dark "blueprint terminal" theme.
+ * Surfaces step up in luminance instead of using shadows; one lime accent
+ * (`signal`) is the only chromatic colour and is used sparingly.
+ */
 const config: Config = {
   content: [
     "./pages/**/*.{js,ts,jsx,tsx,mdx}",
@@ -10,47 +15,49 @@ const config: Config = {
     extend: {
       fontFamily: {
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
       },
       colors: {
-        gray: {
-          50: "#FAFAFA",
-          100: "#F5F5F5",
-          200: "#E5E5E5",
-          300: "#D4D4D4",
-          400: "#A3A3A3",
-          500: "#737373",
-          600: "#525252",
-          700: "#404040",
-          800: "#262626",
-          900: "#171717",
-          950: "#0A0A0A",
+        ink: "#000000", // deepest: backdrops, logo plates
+        canvas: "#0a0a0a", // page background
+        surface: "#111111", // cards
+        raised: "#191919", // hover, nested panels
+        line: "#232323", // hairline borders
+        "line-strong": "#333333", // stronger borders, ghost buttons
+        smoke: "#4a4a4a",
+        mist: "#7c7c7c", // low-emphasis text
+        ash: "#a7a7a7", // secondary text
+        bone: "#f5f5f5", // primary text
+        signal: {
+          DEFAULT: "#d4ff3f", // lime accent
+          dim: "rgba(212, 255, 63, 0.12)",
         },
+      },
+      letterSpacing: {
+        display: "-0.036em",
+        heading: "-0.022em",
+        stamp: "0.08em",
       },
       animation: {
-        "fade-up": "fadeUp 0.5s ease-out forwards",
-        "fade-in": "fadeIn 0.4s ease-out forwards",
-        blink: "blink 1.2s step-end infinite",
+        blink: "blink 1.1s step-end infinite",
+        "pulse-dot": "pulseDot 2s ease-in-out infinite",
       },
       keyframes: {
-        fadeUp: {
-          "0%": { opacity: "0", transform: "translateY(16px)" },
-          "100%": { opacity: "1", transform: "translateY(0)" },
-        },
-        fadeIn: {
-          "0%": { opacity: "0" },
-          "100%": { opacity: "1" },
-        },
         blink: {
           "0%, 100%": { opacity: "1" },
           "50%": { opacity: "0" },
         },
+        pulseDot: {
+          "0%, 100%": { opacity: "1", transform: "scale(1)" },
+          "50%": { opacity: "0.45", transform: "scale(0.85)" },
+        },
       },
       backgroundImage: {
         "grid-pattern":
-          "linear-gradient(to right, #f0f0f0 1px, transparent 1px), linear-gradient(to bottom, #f0f0f0 1px, transparent 1px)",
+          "linear-gradient(to right, rgba(255,255,255,0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.045) 1px, transparent 1px)",
       },
       backgroundSize: {
-        "grid-sm": "32px 32px",
+        "grid-sm": "48px 48px",
       },
     },
   },

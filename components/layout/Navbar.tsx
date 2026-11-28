@@ -2,13 +2,13 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-
-const EASE: [number, number, number, number] = [0.21, 0.47, 0.32, 0.98];
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { personalInfo } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/Button";
+
+const EASE: [number, number, number, number] = [0.21, 0.47, 0.32, 0.98];
 
 const navLinks = [
   { label: "About", href: "#about" },
@@ -23,6 +23,7 @@ export function Navbar() {
 
   useEffect(() => {
     const handler = () => setScrolled(window.scrollY > 20);
+    handler();
     window.addEventListener("scroll", handler, { passive: true });
     return () => window.removeEventListener("scroll", handler);
   }, []);
@@ -45,20 +46,23 @@ export function Navbar() {
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.5, ease: EASE }}
         className={cn(
-          "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-          scrolled
-            ? "border-b border-gray-200/80 bg-white/90 backdrop-blur-md"
-            : "bg-transparent",
+          "fixed left-0 right-0 top-0 z-50 border-b transition-all duration-300",
+          scrolled || mobileOpen
+            ? "border-line bg-canvas/80 backdrop-blur-md"
+            : "border-transparent bg-transparent",
         )}
       >
-        <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6 md:px-8 lg:px-12">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 md:px-8 lg:px-12">
           {/* Logo */}
           <Link
             href="/"
-            className="text-sm font-semibold tracking-tight text-gray-950 hover:text-gray-700 transition-colors"
+            className="group flex items-center gap-1.5 font-mono text-sm text-bone transition-colors"
           >
-            {personalInfo.name.split(" ")[0]}
-            <span className="text-gray-400">.</span>
+            <span className="text-signal">~/</span>
+            <span className="group-hover:text-ash">
+              {personalInfo.name.split(" ")[0].toLowerCase()}
+            </span>
+            <span className="h-4 w-[7px] animate-blink bg-signal" aria-hidden="true" />
           </Link>
 
           {/* Desktop nav */}
@@ -67,7 +71,7 @@ export function Navbar() {
               <button
                 key={link.href}
                 onClick={() => handleNavClick(link.href)}
-                className="rounded-lg px-3 py-2 text-sm text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-900 cursor-pointer"
+                className="cursor-pointer rounded-full px-3.5 py-2 text-sm text-ash transition-colors hover:bg-raised hover:text-bone"
               >
                 {link.label}
               </button>
@@ -76,12 +80,7 @@ export function Navbar() {
 
           {/* CTA */}
           <div className="hidden items-center gap-2 md:flex">
-            <Button
-              href="/cv.pdf"
-              external
-              variant="secondary"
-              size="sm"
-            >
+            <Button href="/cv.pdf" external variant="primary" size="sm">
               Download CV
             </Button>
           </div>
@@ -89,7 +88,7 @@ export function Navbar() {
           {/* Mobile toggle */}
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="rounded-lg p-2 text-gray-500 hover:bg-gray-100 hover:text-gray-900 transition-colors md:hidden"
+            className="rounded-lg p-2 text-ash transition-colors hover:bg-raised hover:text-bone md:hidden"
             aria-label="Toggle menu"
           >
             {mobileOpen ? <X size={20} /> : <Menu size={20} />}
@@ -105,19 +104,20 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-x-0 top-16 z-40 border-b border-gray-200 bg-white/95 backdrop-blur-md md:hidden"
+            className="fixed inset-x-0 top-16 z-40 border-b border-line bg-canvas/95 backdrop-blur-md md:hidden"
           >
-            <nav className="flex flex-col px-6 py-4 gap-1">
-              {navLinks.map((link) => (
+            <nav className="flex flex-col gap-1 px-6 py-4">
+              {navLinks.map((link, i) => (
                 <button
                   key={link.href}
                   onClick={() => handleNavClick(link.href)}
-                  className="w-full rounded-lg px-3 py-3 text-left text-sm text-gray-600 transition-colors hover:bg-gray-50 hover:text-gray-900"
+                  className="flex w-full items-center gap-3 rounded-lg px-3 py-3 text-left text-sm text-ash transition-colors hover:bg-raised hover:text-bone"
                 >
+                  <span className="font-mono text-xs text-signal">0{i + 1}</span>
                   {link.label}
                 </button>
               ))}
-              <div className="pt-3 border-t border-gray-100 mt-1">
+              <div className="mt-1 border-t border-line pt-3">
                 <Button href="/cv.pdf" external variant="primary" size="sm" className="w-full justify-center">
                   Download CV
                 </Button>

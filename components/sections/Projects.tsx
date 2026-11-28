@@ -21,7 +21,7 @@ function StackPreview({ stack }: { stack: string[] }) {
         <TechBadge key={tech} name={tech} />
       ))}
       {stack.length > MAX_BADGES && (
-        <span className="text-xs text-gray-400">+{stack.length - MAX_BADGES}</span>
+        <span className="font-mono text-[11px] text-mist">+{stack.length - MAX_BADGES}</span>
       )}
     </div>
   );
@@ -29,11 +29,11 @@ function StackPreview({ stack }: { stack: string[] }) {
 
 function ViewProject() {
   return (
-    <span className="inline-flex items-center gap-1 text-sm font-medium text-gray-900">
+    <span className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-stamp text-ash transition-colors group-hover:text-signal">
       View project
       <ArrowRight
-        size={14}
-        className="transition-transform duration-200 group-hover:translate-x-0.5"
+        size={13}
+        className="transition-transform duration-200 group-hover:translate-x-1"
       />
     </span>
   );
@@ -49,19 +49,19 @@ function FeaturedProjectCard({ project }: { project: Project }) {
     >
       <Link
         href={`/projects/${project.id}`}
-        className="group flex h-full flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white transition-shadow duration-300 hover:shadow-xl hover:shadow-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-950 focus-visible:ring-offset-2"
+        className="group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-surface transition-colors duration-300 hover:border-line-strong hover:bg-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
       >
-        <div className="relative h-44 w-full overflow-hidden bg-gray-50">
+        <div className="relative h-44 w-full overflow-hidden border-b border-line bg-raised">
           <ProjectCover project={project} />
-          <div className="absolute inset-0 bg-gray-950/0 transition-colors duration-300 group-hover:bg-gray-950/10" />
+          <div className="absolute inset-0 bg-ink/0 transition-colors duration-300 group-hover:bg-ink/15" />
           <div className="absolute left-4 top-4">
             <StatusPill status={project.status} />
           </div>
         </div>
 
         <div className="flex flex-1 flex-col p-5">
-          <h3 className="text-lg font-semibold text-gray-950">{project.title}</h3>
-          <p className="mt-1 text-sm leading-relaxed text-gray-500">{project.tagline}</p>
+          <h3 className="text-lg font-medium tracking-heading text-bone">{project.title}</h3>
+          <p className="mt-1.5 text-sm leading-relaxed text-ash">{project.tagline}</p>
 
           <div className="mt-4">
             <StackPreview stack={project.stack} />
@@ -80,19 +80,19 @@ function SecondaryProjectCard({ project }: { project: Project }) {
   return (
     <Link
       href={`/projects/${project.id}`}
-      className="group flex h-full flex-col justify-between rounded-xl border border-gray-200 bg-white p-5 transition-shadow hover:shadow-md hover:shadow-gray-100"
+      className="group flex h-full flex-col justify-between rounded-xl border border-line bg-surface p-5 transition-colors hover:border-line-strong hover:bg-raised"
     >
       <div>
         <div className="mb-2 flex items-start justify-between gap-2">
-          <h3 className="font-semibold text-gray-950">{project.title}</h3>
+          <h3 className="font-medium text-bone">{project.title}</h3>
           <StatusPill status={project.status} />
         </div>
-        <p className="text-sm leading-relaxed text-gray-500">{project.tagline}</p>
+        <p className="text-sm leading-relaxed text-ash">{project.tagline}</p>
         <div className="mt-3">
           <StackPreview stack={project.stack} />
         </div>
       </div>
-      <div className="mt-4 border-t border-gray-100 pt-4">
+      <div className="mt-4 border-t border-line pt-4">
         <ViewProject />
       </div>
     </Link>
@@ -105,9 +105,10 @@ export function Projects() {
   const secondary = projects.filter((p) => !p.featured);
 
   return (
-    <SectionWrapper id="projects">
+    <SectionWrapper id="projects" grid>
       <FadeIn>
         <SectionHeader
+          index="02"
           label="Projects"
           title="What I've built."
           description="Data, machine learning and full-stack projects, each one built end to end."
@@ -126,13 +127,13 @@ export function Projects() {
         <div className="mt-12">
           <FadeIn>
             <div className="mb-6 flex items-center justify-between">
-              <h3 className="text-sm font-semibold uppercase tracking-widest text-gray-400">
+              <h3 className="font-mono text-xs uppercase tracking-stamp text-mist">
                 Other Projects
               </h3>
               {secondary.length > 2 && (
                 <button
                   onClick={() => setShowAll(!showAll)}
-                  className="text-sm text-gray-400 transition-colors hover:text-gray-700"
+                  className="font-mono text-xs text-mist transition-colors hover:text-signal"
                 >
                   {showAll ? "Show less" : `Show all (${secondary.length})`}
                 </button>
