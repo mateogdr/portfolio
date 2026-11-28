@@ -1,6 +1,5 @@
 "use client";
 
-import { useRef } from "react";
 import { motion, useScroll, useTransform, type Variants } from "framer-motion";
 import { ArrowRight, Download } from "lucide-react";
 import { personalInfo } from "@/lib/data";
@@ -20,12 +19,11 @@ const item: Variants = {
 };
 
 export function Hero() {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  // The terminal tilts back and grows slightly as it scrolls into place.
-  const scale = useTransform(scrollYProgress, [0, 0.45], [0.86, 1]);
-  const rotateX = useTransform(scrollYProgress, [0, 0.45], [18, 0]);
-  const opacity = useTransform(scrollYProgress, [0, 0.25], [0.3, 1]);
+  // Driven by page scroll so the tilt is fully visible on load: the terminal
+  // starts leaning back and straightens up while it grows over the first ~550px.
+  const { scrollY } = useScroll();
+  const scale = useTransform(scrollY, [0, 550], [0.88, 1]);
+  const rotateX = useTransform(scrollY, [0, 550], [24, 0]);
 
   return (
     <section className="relative overflow-hidden bg-paper pt-28 sm:pt-36">
@@ -78,14 +76,14 @@ export function Hero() {
       </motion.div>
 
       {/* "Product shot": the profile terminal */}
-      <div ref={ref} className="relative mx-auto mt-16 max-w-[880px] px-5 pb-24 sm:mt-20 sm:pb-32" style={{ perspective: 1200 }}>
+      <div className="relative mx-auto mt-16 max-w-[880px] px-5 pb-24 sm:mt-20 sm:pb-32" style={{ perspective: 1000 }}>
         {/* Entrance on load, timed to follow the last hero item; the inner layer keeps the scroll tilt. */}
         <motion.div
           initial={{ opacity: 0, y: 60 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.1, delay: 0.7, ease: EASE }}
         >
-          <motion.div style={{ scale, rotateX, opacity, transformOrigin: "50% 100%" }}>
+          <motion.div style={{ scale, rotateX, transformOrigin: "50% 100%" }}>
             <ProfileTerminal className="shadow-product" />
           </motion.div>
         </motion.div>
