@@ -7,7 +7,7 @@ export const personalInfo = {
     "Third-year student at ETSIT-UPM building end-to-end data projects in Python and SQL, from collecting and cleaning open data to modelling and evaluating it.",
   bio: [
     "I'm a third-year Data Systems Engineering student at ETSIT, Universidad Politécnica de Madrid. My coursework covers relational and NoSQL databases, big data processing, cloud computing, machine learning, and statistical inference and time series.",
-    "I like building data projects end to end: collecting and cleaning open data, joining sources, and modelling it with an evaluation I can trust. My latest is a daily demand forecast for BiciMAD, Madrid's public bike system, that reaches 8.3% MAPE. At the EURIChallenge 2026 hackathon, my team of three built a computer vision system for rehabilitation exercises in 48 hours.",
+    "I like building data projects end to end: collecting and cleaning open data, joining sources, and modelling it with an evaluation I can trust. My latest is a daily demand forecast for BiciMAD, Madrid's public bike system, that reaches 8.3% MAPE. Just before that, at the EURIChallenge 2026 hackathon, my team of three built a computer vision system for rehabilitation exercises in 48 hours.",
     "I'm especially interested in data platforms, machine learning and quantitative finance. Away from the keyboard, I've played tennis for 11 years (5 of them competing) and I've been strength training for 6.",
   ],
   email: "mategdr@gmail.com",
@@ -73,26 +73,27 @@ export const projects: Project[] = [
   {
     id: "mundo-tenis",
     title: "Mundo Tenis",
-    tagline: "Full-stack tennis club management platform",
+    tagline: "Full-stack web app to build your own tennis archive",
     description:
-      "A full-stack web application for managing tennis club operations — players, courts, and user accounts. Built with MVC architecture using Flask Blueprints, a REST API with Swagger documentation, and role-based access control.",
+      "A Flask web app where each user builds a personal tennis archive: the professional players they admire and the courts where they have lived the game, with photos. The home page shows a gallery of historic matches.",
     problem:
-      "Tennis clubs rely on manual spreadsheets and scattered tools. Mundo Tenis centralizes player management, court booking, and access control in one platform.",
+      "Tennis fans have no single place to keep the players they follow and the courts they have been to. Mundo Tenis gives each user their own archive, with roles so everyone can only edit their own entries.",
     period: "Apr 2026",
     details: [
-      "MVC architecture using Flask Blueprints.",
-      "Full CRUD for players, courts and users, backed by MySQL through SQLAlchemy.",
-      "REST API documented with Swagger.",
-      "Role-based access control for user accounts.",
+      "MVC architecture with Flask Blueprints and Jinja2 templates.",
+      "Full CRUD for players, courts and users on MySQL through SQLAlchemy, with migrations and seeders for initial data.",
+      "Login with two roles: users manage only their own players and courts; admins can manage everything, including users.",
+      "REST API (v1) for players and courts, documented with OpenAPI 3.0 and Swagger UI, plus an async Python client (httpx) that tests the courts endpoints.",
+      "Image uploads with automatic thumbnails, pagination and page caching.",
     ],
-    stack: ["Python", "Flask", "SQLAlchemy", "MySQL", "REST API", "HTML", "CSS"],
+    stack: ["Python", "Flask", "SQLAlchemy", "MySQL", "REST API", "Jinja2", "HTML/CSS"],
     image:
       "https://images.unsplash.com/photo-1554068865-24cecd4e34b8?w=1600&q=80",
     featured: true,
     githubUrl: "https://github.com/mateogdr/mundo-tenis",
     metrics: [
-      "Full CRUD for players, courts & users",
-      "Role-based access control",
+      "CRUD for players, courts & users",
+      "Admin and user roles",
       "REST API with Swagger docs",
     ],
     status: "completed",
