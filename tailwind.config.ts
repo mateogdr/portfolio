@@ -2,8 +2,8 @@ import type { Config } from "tailwindcss";
 
 /**
  * Dark "blueprint terminal" theme.
- * Surfaces step up in luminance instead of using shadows; one lime accent
- * (`signal`) is the only chromatic colour and is used sparingly.
+ * Surfaces step up in luminance instead of using shadows; one accent
+ * (`signal`, electric blue) is the only chromatic colour.
  */
 const config: Config = {
   content: [
@@ -18,19 +18,20 @@ const config: Config = {
         mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
       },
       colors: {
-        ink: "#000000", // deepest: backdrops, logo plates
-        canvas: "#0a0a0a", // page background
-        surface: "#111111", // cards
-        raised: "#191919", // hover, nested panels
-        line: "#232323", // hairline borders
-        "line-strong": "#333333", // stronger borders, ghost buttons
-        smoke: "#4a4a4a",
-        mist: "#7c7c7c", // low-emphasis text
-        ash: "#a7a7a7", // secondary text
-        bone: "#f5f5f5", // primary text
+        ink: "#030407", // deepest: backdrops, logo plates
+        canvas: "#07080c", // page background, faintly blue
+        surface: "#0d0f15", // panels and cards
+        raised: "#141720", // hover, nested panels
+        line: "#1d212c", // hairline borders
+        "line-strong": "#2b3040", // stronger borders, ghost buttons
+        smoke: "#465066",
+        mist: "#7b8499", // low-emphasis text
+        ash: "#a9b0c0", // secondary text
+        bone: "#eef1f7", // primary text
         signal: {
-          DEFAULT: "#d4ff3f", // lime accent
-          dim: "rgba(212, 255, 63, 0.12)",
+          DEFAULT: "#5b8cff", // electric blue accent
+          soft: "#8fb0ff",
+          dim: "rgba(91, 140, 255, 0.12)",
         },
       },
       letterSpacing: {
@@ -54,7 +55,7 @@ const config: Config = {
       },
       backgroundImage: {
         "grid-pattern":
-          "linear-gradient(to right, rgba(255,255,255,0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.045) 1px, transparent 1px)",
+          "linear-gradient(to right, rgba(120,150,255,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(120,150,255,0.06) 1px, transparent 1px)",
       },
       backgroundSize: {
         "grid-sm": "48px 48px",

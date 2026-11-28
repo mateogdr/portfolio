@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ExternalLink, Github, Zap } from "lucide-react";
+import { TripsChart } from "@/components/charts/TripsChart";
+import { ModelChart } from "@/components/charts/ModelChart";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { TechBadge } from "@/components/ui/Badge";
@@ -99,6 +101,20 @@ export default async function ProjectPage({ params }: Props) {
                       </li>
                     ))}
                   </ul>
+                </section>
+              )}
+
+              {project.id === "bicimad-forecast" && (
+                <section>
+                  <h2 className="flex items-center gap-2 text-xl font-medium tracking-heading text-bone">
+                    <span className="font-mono text-xs text-signal">03</span>The data
+                  </h2>
+                  <div className="mt-4 rounded-xl border border-line bg-surface p-4 sm:p-5">
+                    <TripsChart />
+                  </div>
+                  <div className="mt-3 rounded-xl border border-line bg-surface p-4 sm:p-5">
+                    <ModelChart />
+                  </div>
                 </section>
               )}
 

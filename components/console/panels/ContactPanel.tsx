@@ -4,7 +4,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { Send, Github, Linkedin, Mail, CheckCircle } from "lucide-react";
 import { personalInfo } from "@/lib/data";
-import { SectionWrapper, SectionHeader } from "@/components/ui/SectionWrapper";
+import { PanelHeading } from "@/components/console/ui";
 import { Button } from "@/components/ui/Button";
 import { FadeIn, StaggerContainer, StaggerItem } from "@/components/animations/FadeIn";
 import { cn } from "@/lib/utils";
@@ -42,7 +42,7 @@ interface FormData {
   message: string;
 }
 
-export function Contact() {
+export function ContactPanel() {
   const [formState, setFormState] = useState<FormState>("idle");
   const [form, setForm] = useState<FormData>({ name: "", email: "", message: "" });
 
@@ -76,13 +76,13 @@ export function Contact() {
   );
 
   return (
-    <SectionWrapper id="contact" grid>
-      <div className="grid gap-16 md:grid-cols-[1fr_1fr] md:gap-20">
+    <>
+      <div className="grid gap-3 lg:grid-cols-2 lg:gap-3">
         {/* Left: heading + socials */}
         <div>
           <FadeIn>
-            <SectionHeader
-              index="04"
+            <PanelHeading
+              index="05"
               label="Contact"
               title="Let's work together."
               description="I'm looking for internships and junior roles in data engineering, data science and machine learning. Based in Madrid and open to on-site, hybrid or remote roles."
@@ -91,7 +91,7 @@ export function Contact() {
 
           {/* Availability indicator */}
           <FadeIn delay={0.1}>
-            <div className="mb-8">
+            <div className="mb-8 md:hidden">
               <StatusBadge>Available for internships &amp; junior roles</StatusBadge>
             </div>
           </FadeIn>
@@ -261,6 +261,6 @@ export function Contact() {
           </div>
         </FadeIn>
       </div>
-    </SectionWrapper>
+    </>
   );
 }
