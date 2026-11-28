@@ -13,13 +13,13 @@ export const metadata: Metadata = {
   title: `${personalInfo.name} — ${personalInfo.title}`,
   description: personalInfo.subtitle,
   keywords: [
-    "software engineer",
     "data engineering",
-    "AI",
-    "portfolio",
-    "Next.js",
+    "data science",
+    "machine learning",
+    "time series",
     "Python",
-    "full-stack",
+    "SQL",
+    "portfolio",
   ],
   authors: [{ name: personalInfo.name }],
   openGraph: {

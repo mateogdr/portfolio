@@ -83,7 +83,7 @@ export function Contact() {
             <SectionHeader
               label="Contact"
               title="Let's work together."
-              description="I'm looking for internships in data engineering, data science and machine learning. Based in Madrid and open to on-site, hybrid or remote roles."
+              description="I'm looking for internships and junior roles in data engineering, data science and machine learning. Based in Madrid and open to on-site, hybrid or remote roles."
             />
           </FadeIn>
 
@@ -95,7 +95,7 @@ export function Contact() {
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
               </span>
               <span className="text-sm font-medium text-emerald-700">
-                Open to internships
+                Available for internships & junior roles
               </span>
             </div>
           </FadeIn>
