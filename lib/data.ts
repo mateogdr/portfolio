@@ -8,7 +8,7 @@ export const personalInfo = {
   bio: [
     "I'm a third-year Data Systems Engineering student at ETSIT, Universidad Politécnica de Madrid. My coursework covers relational and NoSQL databases, big data processing, cloud computing, machine learning, and statistical inference and time series.",
     "I like building data projects end to end: collecting and cleaning open data, joining sources, and modelling it with an evaluation I can trust. My latest is a daily demand forecast for BiciMAD, Madrid's public bike system, that reaches 8.3% MAPE. At the EURIChallenge 2026 hackathon, my team of three built a computer vision system for rehabilitation exercises in 48 hours.",
-    "I'm especially interested in data platforms, machine learning and quantitative finance. Away from the keyboard, I've played tennis for 11 years (5 of them competing), I've been strength training for 6, and I work part-time as a gym floor instructor.",
+    "I'm especially interested in data platforms, machine learning and quantitative finance. Away from the keyboard, I've played tennis for 11 years (5 of them competing) and I've been strength training for 6.",
   ],
   email: "mategdr@gmail.com",
   github: "https://github.com/mateogdr",
@@ -78,6 +78,7 @@ export const projects: Project[] = [
       "A full-stack web application for managing tennis club operations — players, courts, and user accounts. Built with MVC architecture using Flask Blueprints, a REST API with Swagger documentation, and role-based access control.",
     problem:
       "Tennis clubs rely on manual spreadsheets and scattered tools. Mundo Tenis centralizes player management, court booking, and access control in one platform.",
+    period: "Apr 2026",
     details: [
       "MVC architecture using Flask Blueprints.",
       "Full CRUD for players, courts and users, backed by MySQL through SQLAlchemy.",
