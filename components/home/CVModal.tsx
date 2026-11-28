@@ -36,10 +36,10 @@ export function CVModal({ onClose }: { onClose: () => void }) {
         className="relative flex w-full max-w-3xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-line px-5 py-3">
-          <div className="flex items-center gap-2.5">
-            <FileText size={14} className="text-accent" />
-            <span className="text-sm font-medium text-ink">{personalInfo.name} — cv.pdf</span>
+        <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-3">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <FileText size={14} className="shrink-0 text-accent" />
+            <span className="truncate text-sm font-medium text-ink">{personalInfo.name} — cv.pdf</span>
           </div>
           <div className="flex items-center gap-2">
             <Button href="/cv.pdf" external variant="secondary" size="sm" icon={<Download size={13} />}>
@@ -55,18 +55,20 @@ export function CVModal({ onClose }: { onClose: () => void }) {
           </div>
         </div>
 
-        {/* PDF starts right below the header; it is only widened to hide the scrollbar */}
-        <div className="relative h-[70vh] w-full overflow-hidden bg-white">
-          <iframe
-            src="/cv.pdf#toolbar=0&navpanes=0&scrollbar=0&view=FitH"
-            className="absolute"
-            style={{
-              top: 0,
-              left: 0,
-              width: "calc(100% + 20px)",
-              height: "100%",
-            }}
-            title="CV Preview"
+        {/*
+          The CV rendered as an image (public/cv-preview.webp) instead of the
+          browser's PDF viewer, which adds dark margins around the page. It
+          fills the width exactly and scrolls vertically. Regenerate the image
+          whenever public/cv.pdf changes.
+        */}
+        <div className="max-h-[75vh] w-full overflow-y-auto overscroll-contain bg-white">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/cv-preview.webp"
+            alt={`${personalInfo.name} — CV`}
+            width={1818}
+            height={2573}
+            className="block h-auto w-full"
           />
         </div>
       </motion.div>
