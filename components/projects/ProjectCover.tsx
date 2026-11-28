@@ -3,15 +3,15 @@ import type { Project } from "@/types";
 import { cn } from "@/lib/utils";
 
 export const statusLabel: Record<Project["status"], { label: string; dot: string }> = {
-  live: { label: "Live", dot: "bg-signal" },
-  completed: { label: "Completed", dot: "bg-signal" },
-  building: { label: "Building", dot: "bg-amber-400" },
-  archived: { label: "Archived", dot: "bg-mist" },
+  live: { label: "Live", dot: "bg-emerald-500" },
+  completed: { label: "Completed", dot: "bg-blue" },
+  building: { label: "Building", dot: "bg-amber-500" },
+  archived: { label: "Archived", dot: "bg-subtle" },
 };
 
 export function StatusPill({ status }: { status: Project["status"] }) {
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-canvas/85 px-2.5 py-1 font-mono text-[11px] text-bone backdrop-blur">
+    <span className="inline-flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1 text-xs font-medium text-ink shadow-sm backdrop-blur">
       <span className={cn("h-1.5 w-1.5 rounded-full", statusLabel[status].dot)} />
       {statusLabel[status].label}
     </span>
@@ -34,7 +34,7 @@ export function ProjectCover({
       <div
         className={cn(
           "absolute inset-0 transition-transform duration-500 group-hover:scale-[1.03]",
-          project.logoBackground === "dark" ? "bg-ink" : "bg-white",
+          project.logoBackground === "dark" ? "bg-night" : "bg-white",
         )}
       >
         <div className="absolute inset-x-[12%] inset-y-[22%]">
@@ -63,11 +63,7 @@ export function ProjectCover({
   }
 
   return (
-    <div className="absolute inset-0 flex flex-col items-start justify-end bg-ink p-6 transition-transform duration-500 group-hover:scale-[1.03] sm:p-8">
-      <div
-        className="pointer-events-none absolute inset-0 bg-grid-pattern bg-grid-sm opacity-[0.08] invert"
-        aria-hidden="true"
-      />
+    <div className="absolute inset-0 flex flex-col items-start justify-end bg-night p-6 transition-transform duration-500 group-hover:scale-[1.03] sm:p-8">
       {project.highlight && (
         <div className="relative">
           <p
@@ -75,7 +71,7 @@ export function ProjectCover({
           >
             {project.highlight.value}
           </p>
-          <p className="mt-1 text-sm text-mist">{project.highlight.label}</p>
+          <p className="mt-1 text-sm text-white/60">{project.highlight.label}</p>
         </div>
       )}
     </div>

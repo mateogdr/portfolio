@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 
-/** Mono status pill with a pulsing lime dot, e.g. "Available for internships". */
+/** Small pill with a pulsing blue dot, e.g. "Available for internships". */
 export function StatusBadge({
   children,
   className,
@@ -11,13 +11,13 @@ export function StatusBadge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-2 rounded-full border border-line-strong bg-surface/80 px-3 py-1 font-mono text-xs text-ash backdrop-blur",
+        "inline-flex items-center gap-2 rounded-full bg-blue-wash px-3 py-1 text-[13px] text-blue-link",
         className,
       )}
     >
       <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
-        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-signal opacity-60" />
-        <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-signal" />
+        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-blue opacity-50" />
+        <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-blue" />
       </span>
       {children}
     </span>
@@ -26,7 +26,7 @@ export function StatusBadge({
 
 export function TechBadge({ name }: { name: string }) {
   return (
-    <span className="inline-flex items-center rounded border border-line bg-raised px-2 py-1 font-mono text-[11px] text-ash transition-colors hover:border-smoke hover:text-bone">
+    <span className="inline-flex items-center rounded-full border border-line bg-white px-3 py-1 text-[13px] text-ink transition-colors hover:border-subtle">
       {name}
     </span>
   );

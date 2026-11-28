@@ -4,7 +4,6 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { Send, Github, Linkedin, Mail, CheckCircle } from "lucide-react";
 import { personalInfo } from "@/lib/data";
-import { PanelHeading } from "@/components/console/ui";
 import { Button } from "@/components/ui/Button";
 import { FadeIn, StaggerContainer, StaggerItem } from "@/components/animations/FadeIn";
 import { cn } from "@/lib/utils";
@@ -42,7 +41,7 @@ interface FormData {
   message: string;
 }
 
-export function ContactPanel() {
+export function Contact() {
   const [formState, setFormState] = useState<FormState>("idle");
   const [form, setForm] = useState<FormData>({ name: "", email: "", message: "" });
 
@@ -70,28 +69,29 @@ export function ContactPanel() {
   };
 
   const inputClass = cn(
-    "w-full rounded-lg border border-line bg-canvas px-4 py-3 text-sm text-bone placeholder-smoke",
+    "w-full rounded-xl border border-line bg-white px-4 py-3 text-[17px] text-ink placeholder-subtle",
     "transition-all duration-150",
-    "focus:border-signal/60 focus:outline-none focus:ring-2 focus:ring-signal/15",
+    "focus:border-blue focus:outline-none focus:ring-4 focus:ring-blue/15",
   );
 
   return (
-    <>
-      <div className="grid gap-3 lg:grid-cols-2 lg:gap-3">
+    <section id="contact" className="scroll-mt-12 bg-paper py-24 sm:py-32">
+      <div className="mx-auto grid max-w-[1024px] gap-12 px-5 lg:grid-cols-2 lg:gap-14">
         {/* Left: heading + socials */}
         <div>
           <FadeIn>
-            <PanelHeading
-              index="05"
-              label="Contact"
-              title="Let's work together."
-              description="I'm looking for internships and junior roles in data engineering, data science and machine learning. Based in Madrid and open to on-site, hybrid or remote roles."
-            />
+            <p className="text-[17px] font-semibold text-blue">Contact</p>
+            <h2 className="mt-1 text-4xl font-semibold tracking-display text-ink sm:text-[56px] sm:leading-[1.07]">
+              Let&apos;s work together.
+            </h2>
+            <p className="mt-4 text-[19px] font-light leading-relaxed text-muted">
+              I&apos;m looking for internships and junior roles in data engineering, data science and machine learning. Based in Madrid and open to on-site, hybrid or remote roles.
+            </p>
           </FadeIn>
 
           {/* Availability indicator */}
           <FadeIn delay={0.1}>
-            <div className="mb-8 md:hidden">
+            <div className="mb-8 mt-6">
               <StatusBadge>Available for internships &amp; junior roles</StatusBadge>
             </div>
           </FadeIn>
@@ -105,18 +105,18 @@ export function ContactPanel() {
                     href={link.href}
                     target={link.href.startsWith("mailto") ? undefined : "_blank"}
                     rel="noopener noreferrer"
-                    className="group flex items-center gap-4 rounded-xl border border-line bg-surface p-4 transition-colors hover:border-line-strong hover:bg-raised"
+                    className="group flex items-center gap-4 rounded-2xl bg-frost p-4 transition-colors hover:bg-pebble"
                   >
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-line bg-raised">
-                      <Icon size={16} className="text-ash transition-colors group-hover:text-signal" />
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white">
+                      <Icon size={16} className="text-ink transition-colors group-hover:text-blue" />
                     </div>
                     <div>
-                      <p className="text-sm font-medium text-bone">
+                      <p className="text-[15px] font-semibold text-ink">
                         {link.label}
                       </p>
-                      <p className="text-xs text-mist">{link.description}</p>
+                      <p className="text-[13px] text-muted">{link.description}</p>
                     </div>
-                    <p className="ml-auto font-mono text-xs text-ash sm:text-[13px]">{link.value}</p>
+                    <p className="ml-auto text-[13px] text-blue-link sm:text-[15px]">{link.value}</p>
                   </a>
                 </StaggerItem>
               );
@@ -126,20 +126,20 @@ export function ContactPanel() {
 
         {/* Right: contact form */}
         <FadeIn delay={0.15} className="h-full">
-          <div className="flex h-full flex-col rounded-xl border border-line bg-surface p-6 sm:p-8">
+          <div className="flex h-full flex-col rounded-[28px] bg-frost p-6 sm:p-8">
             {formState === "success" ? (
               <motion.div
                 initial={{ opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
                 className="flex min-h-[320px] flex-1 flex-col items-center justify-center text-center"
               >
-                <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full border border-signal/40 bg-signal-dim">
-                  <CheckCircle size={24} className="text-signal" />
+                <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-blue-wash">
+                  <CheckCircle size={24} className="text-blue" />
                 </div>
-                <h3 className="text-lg font-medium text-bone">
+                <h3 className="text-xl font-semibold text-ink">
                   Message sent!
                 </h3>
-                <p className="mt-2 text-sm text-ash">
+                <p className="mt-2 text-[15px] text-muted">
                   Thanks for reaching out. I&apos;ll get back to you within 24
                   hours.
                 </p>
@@ -148,7 +148,7 @@ export function ContactPanel() {
                     setFormState("idle");
                     setForm({ name: "", email: "", message: "" });
                   }}
-                  className="mt-6 text-sm text-mist underline underline-offset-4 hover:text-bone"
+                  className="mt-6 text-[15px] text-blue-link hover:underline"
                 >
                   Send another message
                 </button>
@@ -156,7 +156,7 @@ export function ContactPanel() {
             ) : (
               <form onSubmit={handleSubmit} className="flex flex-1 flex-col gap-4">
                 {formState === "error" && (
-                  <div className="rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300">
+                  <div className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">
                     Something went wrong. Please try emailing directly at{" "}
                     <a href={`mailto:${personalInfo.email}`} className="underline underline-offset-2">
                       {personalInfo.email}
@@ -166,7 +166,7 @@ export function ContactPanel() {
                 <div>
                   <label
                     htmlFor="name"
-                    className="mb-1.5 block font-mono text-[11px] uppercase tracking-stamp text-mist"
+                    className="mb-1.5 block text-[13px] font-medium text-ink"
                   >
                     Name
                   </label>
@@ -185,7 +185,7 @@ export function ContactPanel() {
                 <div>
                   <label
                     htmlFor="email"
-                    className="mb-1.5 block font-mono text-[11px] uppercase tracking-stamp text-mist"
+                    className="mb-1.5 block text-[13px] font-medium text-ink"
                   >
                     Email
                   </label>
@@ -204,7 +204,7 @@ export function ContactPanel() {
                 <div className="flex flex-1 flex-col">
                   <label
                     htmlFor="message"
-                    className="mb-1.5 block font-mono text-[11px] uppercase tracking-stamp text-mist"
+                    className="mb-1.5 block text-[13px] font-medium text-ink"
                   >
                     Message
                   </label>
@@ -261,6 +261,6 @@ export function ContactPanel() {
           </div>
         </FadeIn>
       </div>
-    </>
+    </section>
   );
 }

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, ExternalLink, Github, Zap } from "lucide-react";
+import { ArrowRight, ExternalLink, Github, Zap } from "lucide-react";
 import { TripsChart } from "@/components/charts/TripsChart";
 import { ModelChart } from "@/components/charts/ModelChart";
 import { Navbar } from "@/components/layout/Navbar";
@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 function SidebarBlock({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div>
-      <p className="mb-3 font-mono text-xs uppercase tracking-stamp text-mist">
+      <p className="mb-3 text-[13px] font-semibold text-ink">
         {title}
       </p>
       {children}
@@ -55,48 +55,43 @@ export default async function ProjectPage({ params }: Props) {
     <>
       <Navbar />
       <main className="relative pb-24 pt-28 md:pt-32">
-        <div
-          className="mask-fade pointer-events-none absolute inset-x-0 top-0 h-[520px] bg-grid-pattern bg-grid-sm"
-          aria-hidden="true"
-        />
-        <article className="relative mx-auto max-w-6xl px-6 md:px-8 lg:px-12">
+        <article className="relative mx-auto max-w-[1024px] px-5">
           <Link
             href="/#projects"
-            className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-stamp text-mist transition-colors hover:text-signal"
+            className="inline-flex items-center text-[15px] text-blue-link hover:underline"
           >
-            <ArrowLeft size={14} />
-            All projects
+            ‹ All projects
           </Link>
 
           {/* Header */}
           <header className="mt-8 max-w-3xl">
             <div className="flex flex-wrap items-center gap-3">
               <StatusPill status={project.status} />
-              {meta && <span className="font-mono text-xs text-mist">{meta}</span>}
+              {meta && <span className="text-sm text-subtle">{meta}</span>}
             </div>
-            <h1 className="mt-5 text-4xl font-medium tracking-display text-bone sm:text-6xl">
+            <h1 className="mt-5 text-4xl font-semibold tracking-display text-ink sm:text-6xl">
               {project.title}
             </h1>
-            <p className="mt-4 text-lg text-ash">{project.tagline}</p>
+            <p className="mt-4 text-[21px] font-light text-muted">{project.tagline}</p>
           </header>
 
           {/* Body */}
           <div className="mt-12 grid gap-12 md:grid-cols-[2fr_1fr] md:gap-16">
             <div className="space-y-12">
               <section>
-                <h2 className="flex items-center gap-2 text-xl font-medium tracking-heading text-bone"><span className="font-mono text-xs text-signal">01</span>Overview</h2>
-                <p className="mt-4 text-base leading-relaxed text-ash">
+                <h2 className="flex items-center gap-2 text-xl font-semibold tracking-display text-ink"><span className="text-sm font-semibold text-blue">01</span>Overview</h2>
+                <p className="mt-4 text-[17px] leading-relaxed text-muted">
                   {project.description}
                 </p>
               </section>
 
               {project.details && project.details.length > 0 && (
                 <section>
-                  <h2 className="flex items-center gap-2 text-xl font-medium tracking-heading text-bone"><span className="font-mono text-xs text-signal">02</span>What I did</h2>
+                  <h2 className="flex items-center gap-2 text-xl font-semibold tracking-display text-ink"><span className="text-sm font-semibold text-blue">02</span>What I did</h2>
                   <ul className="mt-4 space-y-3">
                     {project.details.map((d) => (
-                      <li key={d} className="flex gap-3 text-base leading-relaxed text-ash">
-                        <span className="mt-[9px] font-mono text-xs leading-none text-signal">▸</span>
+                      <li key={d} className="flex gap-3 text-[17px] leading-relaxed text-muted">
+                        <span className="mt-[11px] h-1.5 w-1.5 shrink-0 rounded-full bg-blue"> </span>
                         <span>{d}</span>
                       </li>
                     ))}
@@ -106,31 +101,31 @@ export default async function ProjectPage({ params }: Props) {
 
               {project.id === "bicimad-forecast" && (
                 <section>
-                  <h2 className="flex items-center gap-2 text-xl font-medium tracking-heading text-bone">
-                    <span className="font-mono text-xs text-signal">03</span>The data
+                  <h2 className="flex items-center gap-2 text-xl font-semibold tracking-display text-ink">
+                    <span className="text-sm font-semibold text-blue">03</span>The data
                   </h2>
-                  <div className="mt-4 rounded-xl border border-line bg-surface p-4 sm:p-5">
+                  <div className="mt-4 rounded-2xl bg-frost p-4 sm:p-5">
                     <TripsChart />
                   </div>
-                  <div className="mt-3 rounded-xl border border-line bg-surface p-4 sm:p-5">
+                  <div className="mt-3 rounded-2xl bg-frost p-4 sm:p-5">
                     <ModelChart />
                   </div>
                 </section>
               )}
 
-              <section className="rounded-xl border border-line bg-surface p-5">
-                <h2 className="font-mono text-xs uppercase tracking-stamp text-signal">Problem solved</h2>
-                <p className="mt-3 text-sm leading-relaxed text-ash">{project.problem}</p>
+              <section className="rounded-2xl bg-frost p-5">
+                <h2 className="text-[13px] font-semibold text-blue">Problem solved</h2>
+                <p className="mt-3 text-sm leading-relaxed text-muted">{project.problem}</p>
               </section>
             </div>
 
-            <aside className="h-fit space-y-8 rounded-xl border border-line bg-surface p-6 md:sticky md:top-24">
+            <aside className="h-fit space-y-8 rounded-2xl bg-frost p-6 md:sticky md:top-24">
               {project.metrics && project.metrics.length > 0 && (
                 <SidebarBlock title="Highlights">
                   <ul className="space-y-2.5">
                     {project.metrics.map((m) => (
-                      <li key={m} className="flex items-start gap-2 text-sm text-ash">
-                        <Zap size={13} className="mt-0.5 shrink-0 text-signal" />
+                      <li key={m} className="flex items-start gap-2 text-sm text-muted">
+                        <Zap size={13} className="mt-0.5 shrink-0 text-blue" />
                         {m}
                       </li>
                     ))}
@@ -181,18 +176,18 @@ export default async function ProjectPage({ params }: Props) {
           {next.id !== project.id && (
             <Link
               href={`/projects/${next.id}`}
-              className="group mt-20 flex items-center justify-between gap-6 rounded-xl border border-line bg-surface p-6 transition-colors hover:border-line-strong hover:bg-raised"
+              className="group mt-20 flex items-center justify-between gap-6 rounded-2xl bg-frost p-6 transition-colors hover:bg-pebble"
             >
               <div>
-                <p className="font-mono text-xs uppercase tracking-stamp text-mist">
+                <p className="text-[13px] font-semibold text-ink">
                   Next project
                 </p>
-                <p className="mt-2 text-lg font-medium text-bone">{next.title}</p>
-                <p className="mt-0.5 text-sm text-ash">{next.tagline}</p>
+                <p className="mt-2 text-lg font-medium text-ink">{next.title}</p>
+                <p className="mt-0.5 text-sm text-muted">{next.tagline}</p>
               </div>
               <ArrowRight
                 size={20}
-                className="shrink-0 text-mist transition-transform duration-200 group-hover:translate-x-1 group-hover:text-signal"
+                className="shrink-0 text-subtle transition-transform duration-200 group-hover:translate-x-1 group-hover:text-blue"
               />
             </Link>
           )}

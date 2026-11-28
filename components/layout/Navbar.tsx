@@ -1,131 +1,100 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { personalInfo } from "@/lib/data";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/Button";
 
-const EASE: [number, number, number, number] = [0.21, 0.47, 0.32, 0.98];
-
-const navLinks = [
-  { label: "About", href: "#about" },
-  { label: "Projects", href: "#projects" },
-  { label: "Education", href: "#experience" },
-  { label: "Contact", href: "#contact" },
+const links = [
+  { label: "About", id: "about" },
+  { label: "Projects", id: "projects" },
+  { label: "Education", id: "experience" },
+  { label: "Contact", id: "contact" },
 ];
 
 export function Navbar() {
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const handler = () => setScrolled(window.scrollY > 20);
-    handler();
-    window.addEventListener("scroll", handler, { passive: true });
-    return () => window.removeEventListener("scroll", handler);
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const handleNavClick = (href: string) => {
-    setMobileOpen(false);
-    const el = document.querySelector(href);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
-    } else {
-      // Not on the home page (e.g. a project page): go back to that section.
-      window.location.href = `/${href}`;
-    }
-  };
+  // On the home page links are in-page anchors; elsewhere they go home first.
+  const href = (id: string) => (pathname === "/" ? `#${id}` : `/#${id}`);
 
   return (
-    <>
-      <motion.header
-        initial={{ y: -16, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.5, ease: EASE }}
-        className={cn(
-          "fixed left-0 right-0 top-0 z-50 border-b transition-all duration-300",
-          scrolled || mobileOpen
-            ? "border-line bg-canvas/80 backdrop-blur-md"
-            : "border-transparent bg-transparent",
-        )}
-      >
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 md:px-8 lg:px-12">
-          {/* Logo */}
-          <Link
-            href="/"
-            className="group flex items-center gap-1.5 font-mono text-sm text-bone transition-colors"
+    <header
+      className={cn(
+        "fixed inset-x-0 top-0 z-50 transition-colors duration-300",
+        scrolled || open ? "bg-white/80 backdrop-blur-xl backdrop-saturate-150" : "bg-transparent",
+        scrolled && "border-b border-line/70",
+      )}
+    >
+      <nav className="mx-auto flex h-12 max-w-[1024px] items-center justify-between px-5">
+        <Link href="/" className="text-sm font-semibold text-ink" onClick={() => setOpen(false)}>
+          {personalInfo.name.split(" ").slice(0, 2).join(" ")}
+        </Link>
+
+        <div className="hidden items-center gap-8 md:flex">
+          {links.map((l) => (
+            <Link key={l.id} href={href(l.id)} className="text-xs text-ink/80 transition-colors hover:text-ink">
+              {l.label}
+            </Link>
+          ))}
+        </div>
+
+        <div className="flex items-center gap-2">
+          <a
+            href="/cv.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-full bg-blue px-3 py-1 text-xs text-white transition-colors hover:bg-[#0077ed]"
           >
-            <span className="text-signal">~/</span>
-            <span className="group-hover:text-ash">
-              {personalInfo.name.split(" ")[0].toLowerCase()}
-            </span>
-            <span className="h-4 w-[7px] animate-blink bg-signal" aria-hidden="true" />
-          </Link>
-
-          {/* Desktop nav */}
-          <nav className="hidden items-center gap-1 md:flex">
-            {navLinks.map((link) => (
-              <button
-                key={link.href}
-                onClick={() => handleNavClick(link.href)}
-                className="cursor-pointer rounded-full px-3.5 py-2 text-sm text-ash transition-colors hover:bg-raised hover:text-bone"
-              >
-                {link.label}
-              </button>
-            ))}
-          </nav>
-
-          {/* CTA */}
-          <div className="hidden items-center gap-2 md:flex">
-            <Button href="/cv.pdf" external variant="primary" size="sm">
-              Download CV
-            </Button>
-          </div>
-
-          {/* Mobile toggle */}
+            Download CV
+          </a>
           <button
-            onClick={() => setMobileOpen(!mobileOpen)}
-            className="rounded-lg p-2 text-ash transition-colors hover:bg-raised hover:text-bone md:hidden"
+            onClick={() => setOpen((o) => !o)}
+            className="rounded-full p-1.5 text-ink md:hidden"
             aria-label="Toggle menu"
+            aria-expanded={open}
           >
-            {mobileOpen ? <X size={20} /> : <Menu size={20} />}
+            {open ? <X size={18} /> : <Menu size={18} />}
           </button>
         </div>
-      </motion.header>
+      </nav>
 
-      {/* Mobile drawer */}
       <AnimatePresence>
-        {mobileOpen && (
+        {open && (
           <motion.div
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-x-0 top-16 z-40 border-b border-line bg-canvas/95 backdrop-blur-md md:hidden"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            className="overflow-hidden md:hidden"
           >
-            <nav className="flex flex-col gap-1 px-6 py-4">
-              {navLinks.map((link, i) => (
-                <button
-                  key={link.href}
-                  onClick={() => handleNavClick(link.href)}
-                  className="flex w-full items-center gap-3 rounded-lg px-3 py-3 text-left text-sm text-ash transition-colors hover:bg-raised hover:text-bone"
+            <div className="flex flex-col px-5 pb-6 pt-2">
+              {links.map((l) => (
+                <Link
+                  key={l.id}
+                  href={href(l.id)}
+                  onClick={() => setOpen(false)}
+                  className="border-b border-line/70 py-3 text-2xl font-semibold tracking-display text-ink"
                 >
-                  <span className="font-mono text-xs text-signal">0{i + 1}</span>
-                  {link.label}
-                </button>
+                  {l.label}
+                </Link>
               ))}
-              <div className="mt-1 border-t border-line pt-3">
-                <Button href="/cv.pdf" external variant="primary" size="sm" className="w-full justify-center">
-                  Download CV
-                </Button>
-              </div>
-            </nav>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
-    </>
+    </header>
   );
 }

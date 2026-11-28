@@ -25,7 +25,7 @@ export function CVModal({ onClose }: { onClose: () => void }) {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="fixed inset-0 z-[60] flex items-center justify-center bg-ink/80 px-4 backdrop-blur-sm"
+      className="fixed inset-0 z-[60] flex items-center justify-center bg-black/40 px-4 backdrop-blur-md"
       onClick={onClose}
     >
       <motion.div
@@ -33,13 +33,13 @@ export function CVModal({ onClose }: { onClose: () => void }) {
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.96, y: 16 }}
         transition={{ duration: 0.25, ease: EASE }}
-        className="relative flex w-full max-w-3xl flex-col overflow-hidden rounded-xl border border-line-strong bg-surface shadow-2xl"
+        className="relative flex w-full max-w-3xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between border-b border-line px-5 py-3">
           <div className="flex items-center gap-2.5">
-            <FileText size={14} className="text-signal" />
-            <span className="font-mono text-xs text-ash">{personalInfo.name} — cv.pdf</span>
+            <FileText size={14} className="text-blue" />
+            <span className="text-sm font-medium text-ink">{personalInfo.name} — cv.pdf</span>
           </div>
           <div className="flex items-center gap-2">
             <Button href="/cv.pdf" external variant="secondary" size="sm" icon={<Download size={13} />}>
@@ -47,7 +47,7 @@ export function CVModal({ onClose }: { onClose: () => void }) {
             </Button>
             <button
               onClick={onClose}
-              className="ml-1 rounded-lg p-2 text-mist transition-colors hover:bg-raised hover:text-bone"
+              className="ml-1 rounded-full p-2 text-muted transition-colors hover:bg-frost hover:text-ink"
               aria-label="Close"
             >
               <X size={16} />
