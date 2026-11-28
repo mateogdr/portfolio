@@ -1,8 +1,8 @@
 import type { Config } from "tailwindcss";
 
 /**
- * Light, Apple-inspired theme: white and #f5f5f7 canvases, near-black ink,
- * one blue for actions. Depth comes from surface shifts and hairlines.
+ * Light theme: white and #f5f5f7 canvases, near-black ink and buttons, one
+ * indigo accent. Depth comes from surface shifts and hairlines.
  */
 const config: Config = {
   content: [
@@ -32,11 +32,10 @@ const config: Config = {
         muted: "#6e6e73", // secondary text
         subtle: "#86868b", // captions
         night: "#000000", // dark "product" surfaces
-        blue: {
-          DEFAULT: "#0071e3", // filled actions
-          link: "#0066cc", // links, outlined actions
-          sky: "#2997ff", // decorative, charts
-          wash: "#eef5ff", // tinted fills
+        accent: {
+          DEFAULT: "#533afd", // indigo: links, charts, status
+          soft: "#8b7bff", // lighter series, hovers
+          wash: "#f1efff", // tinted fills
         },
       },
       letterSpacing: {

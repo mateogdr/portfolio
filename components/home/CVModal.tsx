@@ -38,7 +38,7 @@ export function CVModal({ onClose }: { onClose: () => void }) {
       >
         <div className="flex items-center justify-between border-b border-line px-5 py-3">
           <div className="flex items-center gap-2.5">
-            <FileText size={14} className="text-blue" />
+            <FileText size={14} className="text-accent" />
             <span className="text-sm font-medium text-ink">{personalInfo.name} — cv.pdf</span>
           </div>
           <div className="flex items-center gap-2">

@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 
 export const statusLabel: Record<Project["status"], { label: string; dot: string }> = {
   live: { label: "Live", dot: "bg-emerald-500" },
-  completed: { label: "Completed", dot: "bg-blue" },
+  completed: { label: "Completed", dot: "bg-accent" },
   building: { label: "Building", dot: "bg-amber-500" },
   archived: { label: "Archived", dot: "bg-subtle" },
 };

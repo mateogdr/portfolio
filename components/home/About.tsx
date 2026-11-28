@@ -5,6 +5,7 @@ import { motion, useScroll, useTransform, type MotionValue } from "framer-motion
 import { personalInfo, skills, skillCategories } from "@/lib/data";
 import { TechBadge } from "@/components/ui/Badge";
 import { FadeIn } from "@/components/animations/FadeIn";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 
 const values = [
   "Data-driven",
@@ -49,8 +50,8 @@ export function About() {
       <section id="about" className="scroll-mt-12 bg-paper py-24 sm:py-36">
         <div className="mx-auto max-w-[980px] px-5">
           <FadeIn>
-            <p className="text-[17px] font-semibold text-blue">About</p>
-            <h2 className="mt-2 text-balance text-4xl font-semibold tracking-display text-ink sm:text-[56px] sm:leading-[1.07]">
+            <Eyebrow index="01">About</Eyebrow>
+            <h2 className="mt-3 text-balance text-4xl font-semibold tracking-display text-ink sm:text-[56px] sm:leading-[1.07]">
               From raw data to working models.
             </h2>
           </FadeIn>

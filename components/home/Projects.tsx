@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { projects } from "@/lib/data";
 import { TechBadge } from "@/components/ui/Badge";
 import { FadeIn } from "@/components/animations/FadeIn";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 import { ProjectCover, StatusPill } from "@/components/projects/ProjectCover";
 
 const EASE: [number, number, number, number] = [0.21, 0.47, 0.32, 0.98];
@@ -14,8 +15,8 @@ export function Projects() {
     <section id="projects" className="scroll-mt-12 bg-frost py-24 sm:py-32">
       <div className="mx-auto max-w-[1180px] px-5">
         <FadeIn>
-          <p className="text-center text-[17px] font-semibold text-blue">Projects</p>
-          <h2 className="mt-1 text-center text-4xl font-semibold tracking-display text-ink sm:text-[56px] sm:leading-[1.07]">
+          <Eyebrow index="03" className="text-center">Projects</Eyebrow>
+          <h2 className="mt-3 text-center text-4xl font-semibold tracking-display text-ink sm:text-[56px] sm:leading-[1.07]">
             What I&apos;ve built.
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-center text-[21px] font-light leading-snug text-muted">
@@ -56,7 +57,7 @@ export function Projects() {
                       <span className="self-center pl-1 text-[13px] text-subtle">+{p.stack.length - 3}</span>
                     )}
                   </div>
-                  <span className="mt-auto pt-6 text-[17px] text-blue-link group-hover:underline">Learn more ›</span>
+                  <span className="mt-auto pt-6 text-[17px] text-accent underline-offset-4 group-hover:underline">Learn more →</span>
                 </div>
               </Link>
             </motion.div>

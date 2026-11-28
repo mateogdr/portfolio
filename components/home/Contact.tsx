@@ -7,6 +7,7 @@ import { personalInfo } from "@/lib/data";
 import { Button } from "@/components/ui/Button";
 import { FadeIn, StaggerContainer, StaggerItem } from "@/components/animations/FadeIn";
 import { cn } from "@/lib/utils";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 import { StatusBadge } from "@/components/ui/Badge";
 
 const socialLinks = [
@@ -71,7 +72,7 @@ export function Contact() {
   const inputClass = cn(
     "w-full rounded-xl border border-line bg-white px-4 py-3 text-[17px] text-ink placeholder-subtle",
     "transition-all duration-150",
-    "focus:border-blue focus:outline-none focus:ring-4 focus:ring-blue/15",
+    "focus:border-accent focus:outline-none focus:ring-4 focus:ring-accent/15",
   );
 
   return (
@@ -80,8 +81,8 @@ export function Contact() {
         {/* Left: heading + socials */}
         <div>
           <FadeIn>
-            <p className="text-[17px] font-semibold text-blue">Contact</p>
-            <h2 className="mt-1 text-4xl font-semibold tracking-display text-ink sm:text-[56px] sm:leading-[1.07]">
+            <Eyebrow index="05">Contact</Eyebrow>
+            <h2 className="mt-3 text-4xl font-semibold tracking-display text-ink sm:text-[56px] sm:leading-[1.07]">
               Let&apos;s work together.
             </h2>
             <p className="mt-4 text-[19px] font-light leading-relaxed text-muted">
@@ -108,7 +109,7 @@ export function Contact() {
                     className="group flex items-center gap-4 rounded-2xl bg-frost p-4 transition-colors hover:bg-pebble"
                   >
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white">
-                      <Icon size={16} className="text-ink transition-colors group-hover:text-blue" />
+                      <Icon size={16} className="text-ink transition-colors group-hover:text-accent" />
                     </div>
                     <div>
                       <p className="text-[15px] font-semibold text-ink">
@@ -116,7 +117,7 @@ export function Contact() {
                       </p>
                       <p className="text-[13px] text-muted">{link.description}</p>
                     </div>
-                    <p className="ml-auto text-[13px] text-blue-link sm:text-[15px]">{link.value}</p>
+                    <p className="ml-auto text-[13px] text-accent sm:text-[15px]">{link.value}</p>
                   </a>
                 </StaggerItem>
               );
@@ -133,8 +134,8 @@ export function Contact() {
                 animate={{ opacity: 1, scale: 1 }}
                 className="flex min-h-[320px] flex-1 flex-col items-center justify-center text-center"
               >
-                <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-blue-wash">
-                  <CheckCircle size={24} className="text-blue" />
+                <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-accent-wash">
+                  <CheckCircle size={24} className="text-accent" />
                 </div>
                 <h3 className="text-xl font-semibold text-ink">
                   Message sent!
@@ -148,7 +149,7 @@ export function Contact() {
                     setFormState("idle");
                     setForm({ name: "", email: "", message: "" });
                   }}
-                  className="mt-6 text-[15px] text-blue-link hover:underline"
+                  className="mt-6 text-[15px] text-accent hover:underline"
                 >
                   Send another message
                 </button>

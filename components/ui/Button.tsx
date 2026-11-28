@@ -19,9 +19,9 @@ interface ButtonProps {
 }
 
 const variants = {
-  primary: "bg-blue text-white border border-blue hover:bg-[#0077ed] hover:border-[#0077ed]",
-  secondary: "bg-transparent text-blue-link border border-blue-link hover:bg-blue-link hover:text-white",
-  ghost: "bg-transparent text-blue-link border border-transparent hover:underline underline-offset-4",
+  primary: "bg-ink text-white border border-ink hover:bg-black hover:border-black",
+  secondary: "bg-white text-ink border border-line hover:border-subtle hover:bg-frost",
+  ghost: "bg-transparent text-accent border border-transparent hover:underline underline-offset-4",
 };
 
 const sizes = {
@@ -44,8 +44,8 @@ export function Button({
   iconPosition = "right",
 }: ButtonProps) {
   const baseClasses = cn(
-    "inline-flex items-center justify-center font-normal rounded-full transition-all duration-150 ease-in-out cursor-pointer select-none whitespace-nowrap",
-    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-2",
+    "inline-flex items-center justify-center group font-medium rounded-lg transition-all duration-150 ease-in-out cursor-pointer select-none whitespace-nowrap",
+    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2",
     "disabled:opacity-50 disabled:cursor-not-allowed",
     variants[variant],
     sizes[size],
@@ -59,7 +59,7 @@ export function Button({
       )}
       {children}
       {icon && iconPosition === "right" && (
-        <span className="shrink-0">{icon}</span>
+        <span className="shrink-0 transition-transform duration-200 group-hover:translate-x-0.5">{icon}</span>
       )}
     </>
   );

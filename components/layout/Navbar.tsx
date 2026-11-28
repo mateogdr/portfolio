@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Download, Menu, X } from "lucide-react";
 import { personalInfo } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
@@ -56,8 +56,9 @@ export function Navbar() {
             href="/cv.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full bg-blue px-3 py-1 text-xs text-white transition-colors hover:bg-[#0077ed]"
+            className="group inline-flex items-center gap-1.5 rounded-md bg-ink px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-black"
           >
+            <Download size={12} className="transition-transform group-hover:translate-y-px" />
             Download CV
           </a>
           <button

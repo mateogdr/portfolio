@@ -46,6 +46,14 @@ img {
   .text-balance {
     text-wrap: balance;
   }
+
+  /* Faint dot grid that fades out towards the edges. */
+  .dot-grid {
+    background-image: radial-gradient(rgba(29, 29, 31, 0.13) 1px, transparent 1px);
+    background-size: 22px 22px;
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 25%, transparent 100%);
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 25%, transparent 100%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

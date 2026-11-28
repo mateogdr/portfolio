@@ -104,8 +104,8 @@ export function TripsChart({
       >
         <defs>
           <linearGradient id="trips-fill" x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0%" stopColor="#0071e3" stopOpacity="0.16" />
-            <stop offset="100%" stopColor="#0071e3" stopOpacity="0" />
+            <stop offset="0%" stopColor="#533afd" stopOpacity="0.16" />
+            <stop offset="100%" stopColor="#533afd" stopOpacity="0" />
           </linearGradient>
         </defs>
 
@@ -116,7 +116,7 @@ export function TripsChart({
           <line key={year} x1={x(i)} x2={x(i)} y1={pad.t} y2={H - pad.b} stroke="#e8e8ed" />
         ))}
 
-        <motion.path d={daily} fill="none" stroke="#2997ff" strokeOpacity={0.28} strokeWidth={1} {...draw} />
+        <motion.path d={daily} fill="none" stroke="#8b7bff" strokeOpacity={0.28} strokeWidth={1} {...draw} />
         {progress ? (
           <motion.path d={area} fill="url(#trips-fill)" style={{ opacity: areaOpacity }} />
         ) : (
@@ -128,7 +128,7 @@ export function TripsChart({
             transition={{ duration: 1, delay: 1.6 }}
           />
         )}
-        <motion.path d={avg} fill="none" stroke="#0071e3" strokeWidth={2.25} strokeLinejoin="round" {...draw} />
+        <motion.path d={avg} fill="none" stroke="#533afd" strokeWidth={2.25} strokeLinejoin="round" {...draw} />
 
         <motion.g
           style={progress ? { opacity: peakOpacity } : undefined}
@@ -136,14 +136,14 @@ export function TripsChart({
           animate={progress ? undefined : inView ? { opacity: 1 } : {}}
           transition={{ delay: 2.2 }}
         >
-          <circle cx={x(peak)} cy={y(data[peak])} r={4.5} fill="#ffffff" stroke="#0071e3" strokeWidth={2} />
+          <circle cx={x(peak)} cy={y(data[peak])} r={4.5} fill="#ffffff" stroke="#533afd" strokeWidth={2} />
         </motion.g>
 
         {hover !== null && (
           <g>
             <line x1={x(hover)} x2={x(hover)} y1={pad.t} y2={H - pad.b} stroke="#86868b" strokeDasharray="3 3" />
-            <circle cx={x(hover)} cy={y(data[hover])} r={3.5} fill="#2997ff" />
-            <circle cx={x(hover)} cy={y(avgValues[hover])} r={3.5} fill="#0071e3" />
+            <circle cx={x(hover)} cy={y(data[hover])} r={3.5} fill="#8b7bff" />
+            <circle cx={x(hover)} cy={y(avgValues[hover])} r={3.5} fill="#533afd" />
           </g>
         )}
       </svg>
@@ -187,7 +187,7 @@ export function TripsChart({
           <p>{label(dateAt(hover))}</p>
           <p className="font-medium text-ink">{fmt.format(data[hover])} trips</p>
           <p>
-            7-day avg <span className="text-blue-link">{fmt.format(Math.round(avgValues[hover]))}</span>
+            7-day avg <span className="text-accent">{fmt.format(Math.round(avgValues[hover]))}</span>
           </p>
         </div>
       )}

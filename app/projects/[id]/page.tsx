@@ -58,9 +58,9 @@ export default async function ProjectPage({ params }: Props) {
         <article className="relative mx-auto max-w-[1024px] px-5">
           <Link
             href="/#projects"
-            className="inline-flex items-center text-[15px] text-blue-link hover:underline"
+            className="inline-flex items-center text-[15px] text-accent underline-offset-4 hover:underline"
           >
-            ‹ All projects
+            ← All projects
           </Link>
 
           {/* Header */}
@@ -79,7 +79,7 @@ export default async function ProjectPage({ params }: Props) {
           <div className="mt-12 grid gap-12 md:grid-cols-[2fr_1fr] md:gap-16">
             <div className="space-y-12">
               <section>
-                <h2 className="flex items-center gap-2 text-xl font-semibold tracking-display text-ink"><span className="text-sm font-semibold text-blue">01</span>Overview</h2>
+                <h2 className="flex items-center gap-2 text-xl font-semibold tracking-display text-ink"><span className="text-sm font-semibold text-accent">01</span>Overview</h2>
                 <p className="mt-4 text-[17px] leading-relaxed text-muted">
                   {project.description}
                 </p>
@@ -87,11 +87,11 @@ export default async function ProjectPage({ params }: Props) {
 
               {project.details && project.details.length > 0 && (
                 <section>
-                  <h2 className="flex items-center gap-2 text-xl font-semibold tracking-display text-ink"><span className="text-sm font-semibold text-blue">02</span>What I did</h2>
+                  <h2 className="flex items-center gap-2 text-xl font-semibold tracking-display text-ink"><span className="text-sm font-semibold text-accent">02</span>What I did</h2>
                   <ul className="mt-4 space-y-3">
                     {project.details.map((d) => (
                       <li key={d} className="flex gap-3 text-[17px] leading-relaxed text-muted">
-                        <span className="mt-[11px] h-1.5 w-1.5 shrink-0 rounded-full bg-blue"> </span>
+                        <span className="mt-[11px] h-1.5 w-1.5 shrink-0 rounded-full bg-accent"> </span>
                         <span>{d}</span>
                       </li>
                     ))}
@@ -102,7 +102,7 @@ export default async function ProjectPage({ params }: Props) {
               {project.id === "bicimad-forecast" && (
                 <section>
                   <h2 className="flex items-center gap-2 text-xl font-semibold tracking-display text-ink">
-                    <span className="text-sm font-semibold text-blue">03</span>The data
+                    <span className="text-sm font-semibold text-accent">03</span>The data
                   </h2>
                   <div className="mt-4 rounded-2xl bg-frost p-4 sm:p-5">
                     <TripsChart />
@@ -114,7 +114,7 @@ export default async function ProjectPage({ params }: Props) {
               )}
 
               <section className="rounded-2xl bg-frost p-5">
-                <h2 className="text-[13px] font-semibold text-blue">Problem solved</h2>
+                <h2 className="text-[13px] font-semibold text-accent">Problem solved</h2>
                 <p className="mt-3 text-sm leading-relaxed text-muted">{project.problem}</p>
               </section>
             </div>
@@ -125,7 +125,7 @@ export default async function ProjectPage({ params }: Props) {
                   <ul className="space-y-2.5">
                     {project.metrics.map((m) => (
                       <li key={m} className="flex items-start gap-2 text-sm text-muted">
-                        <Zap size={13} className="mt-0.5 shrink-0 text-blue" />
+                        <Zap size={13} className="mt-0.5 shrink-0 text-accent" />
                         {m}
                       </li>
                     ))}
@@ -187,7 +187,7 @@ export default async function ProjectPage({ params }: Props) {
               </div>
               <ArrowRight
                 size={20}
-                className="shrink-0 text-subtle transition-transform duration-200 group-hover:translate-x-1 group-hover:text-blue"
+                className="shrink-0 text-subtle transition-transform duration-200 group-hover:translate-x-1 group-hover:text-accent"
               />
             </Link>
           )}

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll, useTransform } from "framer-motion";
 import { TripsChart } from "@/components/charts/TripsChart";
 import { ModelChart } from "@/components/charts/ModelChart";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 
 /** Facts from the project README (github.com/mateogdr/proyecto_bicimad). */
 const steps = [
@@ -42,10 +43,11 @@ export function BicimadStory() {
     <section className="bg-paper">
       <div ref={ref} className="relative h-[420vh]">
         <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden px-5 pt-12">
-          <div className="mx-auto w-full max-w-[980px]">
+          <div className="dot-grid pointer-events-none absolute inset-0" aria-hidden="true" />
+          <div className="relative mx-auto w-full max-w-[980px]">
             <div className="text-center">
-              <p className="text-[17px] font-semibold text-blue">Featured project</p>
-              <h2 className="mt-1 text-3xl font-semibold tracking-display text-ink sm:text-5xl">
+              <Eyebrow index="02">Latest project · 2026</Eyebrow>
+              <h2 className="mt-3 text-3xl font-semibold tracking-display text-ink sm:text-5xl">
                 BiciMAD Demand Forecast
               </h2>
             </div>
@@ -105,8 +107,8 @@ export function BicimadStory() {
                   />
                 ))}
               </div>
-              <Link href="/projects/bicimad-forecast" className="text-[17px] text-blue-link hover:underline">
-                Read the case study ›
+              <Link href="/projects/bicimad-forecast" className="text-[17px] text-accent underline-offset-4 hover:underline">
+                Read the case study →
               </Link>
             </div>
           </div>
