@@ -1,6 +1,7 @@
 import { Resend } from "resend";
 import { NextResponse } from "next/server";
 import { escapeHtml } from "@/lib/escape-html";
+import { createRateLimiter } from "@/lib/rate-limit";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
@@ -9,6 +10,34 @@ const MAX_EMAIL_LENGTH = 200;
 const MAX_MESSAGE_LENGTH = 5000;
 // Simple format check: no whitespace, angle brackets, quotes or extra @, one dot in the domain.
 const EMAIL_PATTERN = /^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/;
+
+const MINUTE = 60_000;
+const HOUR = 60 * MINUTE;
+const DAY = 24 * HOUR;
+
+// Per visitor: a few messages are fine, a flood is not.
+const perIpLimiter = createRateLimiter([
+  { limit: 3, ms: 10 * MINUTE },
+  { limit: 10, ms: DAY },
+]);
+// Across all visitors: protects the Resend quota if many IPs are used.
+const globalLimiter = createRateLimiter([{ limit: 50, ms: HOUR }]);
+
+function getClientIp(req: Request): string {
+  const forwarded = req.headers.get("x-forwarded-for");
+  return (
+    forwarded?.split(",")[0]?.trim() ||
+    req.headers.get("x-real-ip")?.trim() ||
+    "unknown"
+  );
+}
+
+function tooManyRequests() {
+  return NextResponse.json(
+    { error: "Too many messages, please try again later" },
+    { status: 429 },
+  );
+}
 
 export async function POST(req: Request) {
   try {
@@ -41,6 +70,13 @@ export async function POST(req: Request) {
         { error: "Invalid email address" },
         { status: 400 },
       );
+    }
+
+    if (!perIpLimiter(getClientIp(req))) {
+      return tooManyRequests();
+    }
+    if (!globalLimiter("global")) {
+      return tooManyRequests();
     }
 
     const safeName = escapeHtml(name);
