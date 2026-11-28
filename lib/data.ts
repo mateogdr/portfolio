@@ -27,7 +27,7 @@ export const projects: Project[] = [
     problem:
       "A random forest can't extrapolate a growing trend. Predicting the ratio to last week's average instead of raw trips fixed it, cutting the error from 9.7% to 8.3% MAPE.",
     context: "Personal project",
-    period: "2026",
+    period: "Nov 2026",
     details: [
       "Built a 973-day dataset (Feb 2024 – Sep 2026) joining daily BiciMAD trips from EMT open data, Open-Meteo weather and Madrid holidays.",
       "Checked the data for gaps, duplicates and nulls before modelling.",

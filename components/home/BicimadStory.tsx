@@ -46,7 +46,7 @@ export function BicimadStory() {
           <div className="dot-grid pointer-events-none absolute inset-0" aria-hidden="true" />
           <div className="relative mx-auto w-full max-w-[980px]">
             <div className="text-center">
-              <Eyebrow index="02">Latest project · 2026</Eyebrow>
+              <Eyebrow index="02">Latest project · Nov 2026</Eyebrow>
               <h2 className="mt-3 text-3xl font-semibold tracking-display text-ink sm:text-5xl">
                 BiciMAD Demand Forecast
               </h2>

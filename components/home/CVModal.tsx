@@ -55,17 +55,16 @@ export function CVModal({ onClose }: { onClose: () => void }) {
           </div>
         </div>
 
-        {/* PDF iframe, slightly oversized to hide the viewer chrome */}
+        {/* PDF starts right below the header; it is only widened to hide the scrollbar */}
         <div className="relative h-[70vh] w-full overflow-hidden bg-white">
           <iframe
-            src="/cv.pdf#toolbar=0&navpanes=0&scrollbar=0"
+            src="/cv.pdf#toolbar=0&navpanes=0&scrollbar=0&view=FitH"
             className="absolute"
             style={{
-              top: "-48px",
-              left: "50%",
-              transform: "translateX(-50%)",
-              width: "calc(100% + 40px)",
-              height: "calc(100% + 68px)",
+              top: 0,
+              left: 0,
+              width: "calc(100% + 20px)",
+              height: "100%",
             }}
             title="CV Preview"
           />
