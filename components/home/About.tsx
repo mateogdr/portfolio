@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { Fragment, useRef } from "react";
 import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { personalInfo, skills, skillCategories } from "@/lib/data";
 import { TechBadge } from "@/components/ui/Badge";
@@ -19,7 +19,7 @@ const values = [
 function Word({ children, progress, range }: { children: string; progress: MotionValue<number>; range: [number, number] }) {
   const opacity = useTransform(progress, range, [0.18, 1]);
   return (
-    <motion.span style={{ opacity }} className="mr-[0.25em] inline-block">
+    <motion.span style={{ opacity }}>
       {children}
     </motion.span>
   );
@@ -32,10 +32,14 @@ function ScrollRevealText({ text }: { text: string }) {
   const words = text.split(" ");
   return (
     <p ref={ref} className="text-[28px] font-semibold leading-[1.2] tracking-display text-ink sm:text-[40px]">
+      {/* Real spaces between words so screen readers and search engines read normal text. */}
       {words.map((w, i) => (
-        <Word key={i} progress={scrollYProgress} range={[i / words.length, (i + 1) / words.length]}>
-          {w}
-        </Word>
+        <Fragment key={i}>
+          <Word progress={scrollYProgress} range={[i / words.length, (i + 1) / words.length]}>
+            {w}
+          </Word>
+          {i < words.length - 1 && " "}
+        </Fragment>
       ))}
     </p>
   );
