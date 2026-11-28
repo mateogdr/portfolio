@@ -1,60 +1,24 @@
 import { cn } from "@/lib/utils";
 
-interface BadgeProps {
-  children: React.ReactNode;
-  variant?: "default" | "outline" | "dot";
-  color?: "gray" | "green" | "blue" | "amber";
-  className?: string;
-}
-
-const variantClasses = {
-  default: {
-    gray: "bg-gray-100 text-gray-700 border-transparent",
-    green: "bg-emerald-50 text-emerald-700 border-transparent",
-    blue: "bg-blue-50 text-blue-700 border-transparent",
-    amber: "bg-amber-50 text-amber-700 border-transparent",
-  },
-  outline: {
-    gray: "bg-transparent text-gray-600 border-gray-200",
-    green: "bg-transparent text-emerald-600 border-emerald-200",
-    blue: "bg-transparent text-blue-600 border-blue-200",
-    amber: "bg-transparent text-amber-600 border-amber-200",
-  },
-  dot: {
-    gray: "bg-gray-100 text-gray-700 border-transparent",
-    green: "bg-emerald-50 text-emerald-700 border-transparent",
-    blue: "bg-blue-50 text-blue-700 border-transparent",
-    amber: "bg-amber-50 text-amber-700 border-transparent",
-  },
-};
-
-const dotColors = {
-  gray: "bg-gray-400",
-  green: "bg-emerald-500",
-  blue: "bg-blue-500",
-  amber: "bg-amber-500",
-};
-
-export function Badge({
+/** Small pill with a pulsing accent dot, e.g. "Available for internships". */
+export function StatusBadge({
   children,
-  variant = "default",
-  color = "gray",
   className,
-}: BadgeProps) {
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium border transition-colors",
-        variantClasses[variant][color],
+        "inline-flex items-center gap-2 rounded-full bg-accent-wash px-3 py-1 text-[13px] text-accent",
         className,
       )}
     >
-      {variant === "dot" && (
-        <span
-          className={cn("h-1.5 w-1.5 rounded-full", dotColors[color])}
-          aria-hidden="true"
-        />
-      )}
+      <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
+        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-50" />
+        <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
+      </span>
       {children}
     </span>
   );
@@ -62,7 +26,7 @@ export function Badge({
 
 export function TechBadge({ name }: { name: string }) {
   return (
-    <span className="inline-flex items-center rounded-md border border-gray-200 bg-gray-50 px-2.5 py-1 text-xs font-mono font-medium text-gray-600 transition-colors hover:border-gray-300 hover:bg-gray-100">
+    <span className="inline-flex items-center rounded-full border border-line bg-white px-3 py-1 text-[13px] text-ink transition-colors hover:border-subtle">
       {name}
     </span>
   );

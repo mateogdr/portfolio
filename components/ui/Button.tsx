@@ -19,18 +19,15 @@ interface ButtonProps {
 }
 
 const variants = {
-  primary:
-    "bg-gray-950 text-white hover:bg-gray-800 border border-gray-950 hover:border-gray-800",
-  secondary:
-    "bg-white text-gray-900 hover:bg-gray-50 border border-gray-200 hover:border-gray-300",
-  ghost:
-    "bg-transparent text-gray-600 hover:text-gray-900 hover:bg-gray-100 border border-transparent",
+  primary: "bg-ink text-white border border-ink hover:bg-black hover:border-black",
+  secondary: "bg-white text-ink border border-line hover:border-subtle hover:bg-frost",
+  ghost: "bg-transparent text-accent border border-transparent hover:underline underline-offset-4",
 };
 
 const sizes = {
-  sm: "px-3.5 py-2 text-sm gap-1.5",
-  md: "px-4 py-2.5 text-sm gap-2",
-  lg: "px-5 py-3 text-base gap-2",
+  sm: "px-3.5 py-1.5 text-sm gap-1.5",
+  md: "px-4 py-2 text-[15px] gap-1.5",
+  lg: "px-5 py-2.5 text-[17px] gap-2",
 };
 
 export function Button({
@@ -47,8 +44,8 @@ export function Button({
   iconPosition = "right",
 }: ButtonProps) {
   const baseClasses = cn(
-    "inline-flex items-center justify-center font-medium rounded-lg transition-all duration-150 ease-in-out cursor-pointer select-none whitespace-nowrap",
-    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-950 focus-visible:ring-offset-2",
+    "inline-flex items-center justify-center group font-medium rounded-lg transition-all duration-150 ease-in-out cursor-pointer select-none whitespace-nowrap",
+    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2",
     "disabled:opacity-50 disabled:cursor-not-allowed",
     variants[variant],
     sizes[size],
@@ -62,7 +59,7 @@ export function Button({
       )}
       {children}
       {icon && iconPosition === "right" && (
-        <span className="shrink-0">{icon}</span>
+        <span className="shrink-0 transition-transform duration-200 group-hover:translate-x-0.5">{icon}</span>
       )}
     </>
   );

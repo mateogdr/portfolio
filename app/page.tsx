@@ -1,11 +1,13 @@
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { Hero } from "@/components/sections/Hero";
-import { About } from "@/components/sections/About";
-import { Projects } from "@/components/sections/Projects";
-import { Experience } from "@/components/sections/Experience";
-import { CV } from "@/components/sections/CV";
-import { Contact } from "@/components/sections/Contact";
+import { Hero } from "@/components/home/Hero";
+import { Numbers } from "@/components/home/Numbers";
+import { About } from "@/components/home/About";
+import { BicimadStory } from "@/components/home/BicimadStory";
+import { Projects } from "@/components/home/Projects";
+import { Education } from "@/components/home/Education";
+import { CVBlock } from "@/components/home/CVBlock";
+import { Contact } from "@/components/home/Contact";
 
 export default function Home() {
   return (
@@ -13,10 +15,12 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
+        <Numbers />
         <About />
+        <BicimadStory />
         <Projects />
-        <Experience />
-        <CV />
+        <Education />
+        <CVBlock />
         <Contact />
       </main>
       <Footer />

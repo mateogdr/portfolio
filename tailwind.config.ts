@@ -1,5 +1,9 @@
 import type { Config } from "tailwindcss";
 
+/**
+ * Light theme: white and #f5f5f7 canvases, near-black ink and buttons, one
+ * indigo accent. Depth comes from surface shifts and hairlines.
+ */
 const config: Config = {
   content: [
     "./pages/**/*.{js,ts,jsx,tsx,mdx}",
@@ -9,48 +13,51 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
+        // SF Pro on Apple devices, Inter everywhere else.
+        sans: [
+          "-apple-system",
+          "BlinkMacSystemFont",
+          "var(--font-inter)",
+          "system-ui",
+          "sans-serif",
+        ],
+        mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
       },
       colors: {
-        gray: {
-          50: "#FAFAFA",
-          100: "#F5F5F5",
-          200: "#E5E5E5",
-          300: "#D4D4D4",
-          400: "#A3A3A3",
-          500: "#737373",
-          600: "#525252",
-          700: "#404040",
-          800: "#262626",
-          900: "#171717",
-          950: "#0A0A0A",
+        paper: "#ffffff", // main canvas
+        frost: "#f5f5f7", // alternate sections, footer
+        pebble: "#e8e8ed", // pill fills
+        line: "#d2d2d7", // hairlines
+        ink: "#1d1d1f", // primary text
+        muted: "#6e6e73", // secondary text
+        subtle: "#86868b", // captions
+        night: "#000000", // dark "product" surfaces
+        accent: {
+          DEFAULT: "#533afd", // indigo: links, charts, status
+          soft: "#8b7bff", // lighter series, hovers
+          wash: "#f1efff", // tinted fills
         },
+      },
+      letterSpacing: {
+        display: "-0.025em",
+        tightish: "-0.016em",
+      },
+      boxShadow: {
+        product: "0 5px 30px rgba(0, 0, 0, 0.18)",
       },
       animation: {
-        "fade-up": "fadeUp 0.5s ease-out forwards",
-        "fade-in": "fadeIn 0.4s ease-out forwards",
-        blink: "blink 1.2s step-end infinite",
+        blink: "blink 1.1s step-end infinite",
+        "pulse-dot": "pulseDot 2s ease-in-out infinite",
       },
       keyframes: {
-        fadeUp: {
-          "0%": { opacity: "0", transform: "translateY(16px)" },
-          "100%": { opacity: "1", transform: "translateY(0)" },
-        },
-        fadeIn: {
-          "0%": { opacity: "0" },
-          "100%": { opacity: "1" },
-        },
         blink: {
           "0%, 100%": { opacity: "1" },
           "50%": { opacity: "0" },
         },
-      },
-      backgroundImage: {
-        "grid-pattern":
-          "linear-gradient(to right, #f0f0f0 1px, transparent 1px), linear-gradient(to bottom, #f0f0f0 1px, transparent 1px)",
-      },
-      backgroundSize: {
-        "grid-sm": "32px 32px",
+        pulseDot: {
+          "0%, 100%": { opacity: "1", transform: "scale(1)" },
+          "50%": { opacity: "0.45", transform: "scale(0.85)" },
+        },
       },
     },
   },

@@ -4,10 +4,11 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { Send, Github, Linkedin, Mail, CheckCircle } from "lucide-react";
 import { personalInfo } from "@/lib/data";
-import { SectionWrapper, SectionHeader } from "@/components/ui/SectionWrapper";
 import { Button } from "@/components/ui/Button";
 import { FadeIn, StaggerContainer, StaggerItem } from "@/components/animations/FadeIn";
 import { cn } from "@/lib/utils";
+import { Eyebrow } from "@/components/ui/Eyebrow";
+import { StatusBadge } from "@/components/ui/Badge";
 
 const socialLinks = [
   {
@@ -69,34 +70,30 @@ export function Contact() {
   };
 
   const inputClass = cn(
-    "w-full rounded-lg border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 placeholder-gray-400",
+    "w-full rounded-xl border border-line bg-white px-4 py-3 text-[17px] text-ink placeholder-subtle",
     "transition-all duration-150",
-    "focus:border-gray-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-gray-950/10",
+    "focus:border-accent focus:outline-none focus:ring-4 focus:ring-accent/15",
   );
 
   return (
-    <SectionWrapper id="contact" background="white">
-      <div className="grid gap-16 md:grid-cols-[1fr_1fr] md:gap-20">
+    <section id="contact" className="scroll-mt-12 bg-paper py-24 sm:py-32">
+      <div className="mx-auto grid max-w-[1024px] gap-12 px-5 lg:grid-cols-2 lg:gap-14">
         {/* Left: heading + socials */}
         <div>
           <FadeIn>
-            <SectionHeader
-              label="Contact"
-              title="Let's work together."
-              description="I'm looking for internships and junior roles in data engineering, data science and machine learning. Based in Madrid and open to on-site, hybrid or remote roles."
-            />
+            <Eyebrow index="05">Contact</Eyebrow>
+            <h2 className="mt-3 text-4xl font-semibold tracking-display text-ink sm:text-[56px] sm:leading-[1.07]">
+              Let&apos;s work together.
+            </h2>
+            <p className="mt-4 text-[19px] font-light leading-relaxed text-muted">
+              I&apos;m looking for internships and junior roles in data engineering, data science and machine learning. Based in Madrid and open to on-site, hybrid or remote roles.
+            </p>
           </FadeIn>
 
           {/* Availability indicator */}
           <FadeIn delay={0.1}>
-            <div className="mb-8 inline-flex items-center gap-2 rounded-xl border border-emerald-100 bg-emerald-50 px-4 py-2.5">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-              </span>
-              <span className="text-sm font-medium text-emerald-700">
-                Available for internships & junior roles
-              </span>
+            <div className="mb-8 mt-6">
+              <StatusBadge>Available for internships &amp; junior roles</StatusBadge>
             </div>
           </FadeIn>
 
@@ -109,18 +106,18 @@ export function Contact() {
                     href={link.href}
                     target={link.href.startsWith("mailto") ? undefined : "_blank"}
                     rel="noopener noreferrer"
-                    className="flex items-center gap-4 rounded-xl border border-gray-200 bg-white p-4 transition-all hover:border-gray-300 hover:shadow-sm"
+                    className="group flex items-center gap-4 rounded-2xl bg-frost p-4 transition-colors hover:bg-pebble"
                   >
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-gray-100 bg-gray-50">
-                      <Icon size={16} className="text-gray-600" />
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white">
+                      <Icon size={16} className="text-ink transition-colors group-hover:text-accent" />
                     </div>
                     <div>
-                      <p className="text-sm font-semibold text-gray-950">
+                      <p className="text-[15px] font-semibold text-ink">
                         {link.label}
                       </p>
-                      <p className="text-xs text-gray-400">{link.description}</p>
+                      <p className="text-[13px] text-muted">{link.description}</p>
                     </div>
-                    <p className="ml-auto text-sm text-gray-500">{link.value}</p>
+                    <p className="ml-auto text-[13px] text-accent sm:text-[15px]">{link.value}</p>
                   </a>
                 </StaggerItem>
               );
@@ -130,20 +127,20 @@ export function Contact() {
 
         {/* Right: contact form */}
         <FadeIn delay={0.15} className="h-full">
-          <div className="flex h-full flex-col rounded-2xl border border-gray-200 bg-gray-50 p-6 sm:p-8">
+          <div className="flex h-full flex-col rounded-[28px] bg-frost p-6 sm:p-8">
             {formState === "success" ? (
               <motion.div
                 initial={{ opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
                 className="flex min-h-[320px] flex-1 flex-col items-center justify-center text-center"
               >
-                <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50">
-                  <CheckCircle size={24} className="text-emerald-600" />
+                <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-accent-wash">
+                  <CheckCircle size={24} className="text-accent" />
                 </div>
-                <h3 className="text-lg font-semibold text-gray-950">
+                <h3 className="text-xl font-semibold text-ink">
                   Message sent!
                 </h3>
-                <p className="mt-2 text-sm text-gray-500">
+                <p className="mt-2 text-[15px] text-muted">
                   Thanks for reaching out. I&apos;ll get back to you within 24
                   hours.
                 </p>
@@ -152,7 +149,7 @@ export function Contact() {
                     setFormState("idle");
                     setForm({ name: "", email: "", message: "" });
                   }}
-                  className="mt-6 text-sm text-gray-400 underline underline-offset-4 hover:text-gray-700"
+                  className="mt-6 text-[15px] text-accent hover:underline"
                 >
                   Send another message
                 </button>
@@ -160,7 +157,7 @@ export function Contact() {
             ) : (
               <form onSubmit={handleSubmit} className="flex flex-1 flex-col gap-4">
                 {formState === "error" && (
-                  <div className="rounded-lg border border-red-100 bg-red-50 px-4 py-3 text-sm text-red-600">
+                  <div className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">
                     Something went wrong. Please try emailing directly at{" "}
                     <a href={`mailto:${personalInfo.email}`} className="underline underline-offset-2">
                       {personalInfo.email}
@@ -170,7 +167,7 @@ export function Contact() {
                 <div>
                   <label
                     htmlFor="name"
-                    className="mb-1.5 block text-xs font-medium text-gray-600"
+                    className="mb-1.5 block text-[13px] font-medium text-ink"
                   >
                     Name
                   </label>
@@ -189,7 +186,7 @@ export function Contact() {
                 <div>
                   <label
                     htmlFor="email"
-                    className="mb-1.5 block text-xs font-medium text-gray-600"
+                    className="mb-1.5 block text-[13px] font-medium text-ink"
                   >
                     Email
                   </label>
@@ -208,7 +205,7 @@ export function Contact() {
                 <div className="flex flex-1 flex-col">
                   <label
                     htmlFor="message"
-                    className="mb-1.5 block text-xs font-medium text-gray-600"
+                    className="mb-1.5 block text-[13px] font-medium text-ink"
                   >
                     Message
                   </label>
@@ -265,6 +262,6 @@ export function Contact() {
           </div>
         </FadeIn>
       </div>
-    </SectionWrapper>
+    </section>
   );
 }
