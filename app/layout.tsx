@@ -3,7 +3,7 @@ import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { MotionProvider } from "@/components/MotionProvider";
 import { personalInfo } from "@/lib/data";
-import { SITE_URL } from "@/lib/site";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -23,19 +23,24 @@ export const metadata: Metadata = {
   title: `${personalInfo.name} — ${personalInfo.title}`,
   description: personalInfo.subtitle,
   keywords: [
+    personalInfo.name,
+    "data systems engineering",
     "data engineering",
     "data science",
     "machine learning",
-    "time series",
     "Python",
     "SQL",
-    "portfolio",
+    "ETSIT-UPM",
+    "Madrid",
   ],
   authors: [{ name: personalInfo.name }],
+  alternates: { canonical: "/" },
   openGraph: {
     title: personalInfo.name,
     description: personalInfo.subtitle,
     type: "website",
+    url: "/",
+    siteName: SITE_NAME,
     locale: "en_US",
   },
   twitter: {

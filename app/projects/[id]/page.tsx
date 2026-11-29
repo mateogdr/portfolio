@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/Button";
 import { RichText } from "@/components/ui/RichText";
 import { StatusPill } from "@/components/projects/ProjectCover";
 import { personalInfo, projects } from "@/lib/data";
+import { SITE_NAME } from "@/lib/site";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -25,10 +26,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = projects.find((p) => p.id === id);
   if (!project) return {};
   const title = `${project.title} — ${personalInfo.name}`;
+  // First sentence of the overview, without link markup.
+  const description = project.metaDescription ?? project.description.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").split(/(?<=\.)\s/)[0];
+  const url = `/projects/${project.id}`;
   return {
     title,
-    description: project.tagline,
-    openGraph: { title, description: project.tagline, type: "article" },
+    description,
+    keywords: project.keywords ?? project.stack,
+    alternates: { canonical: url },
+    openGraph: { title, description, type: "website", url, siteName: SITE_NAME, locale: "en_US" },
+    twitter: { card: "summary_large_image", title, description },
   };
 }
 

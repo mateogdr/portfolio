@@ -37,6 +37,7 @@ export const projects: Project[] = [
       "Fixed the random forest's failure to extrapolate the trend by predicting the ratio to last week's average (9.7% → 8.3% MAPE).",
     ],
     stack: ["Python", "pandas", "scikit-learn", "matplotlib", "Jupyter"],
+    keywords: ["BiciMAD", "demand forecasting", "time series", "random forest", "machine learning", "open data", "Madrid", "Python", "pandas", "scikit-learn"],
     image: "/projects/bicimad-logo.png",
     imageFit: "logo",
     featured: true,
@@ -63,6 +64,9 @@ export const projects: Project[] = [
       "Packaged the app with Docker.",
     ],
     stack: ["Python", "MediaPipe", "OpenCV", "Docker"],
+    metaDescription:
+      "A computer vision system that detects and evaluates rehabilitation exercises, built in 48 hours at the EURIChallenge 2026 hackathon at ETSIT-UPM.",
+    keywords: ["EURIChallenge", "hackathon", "computer vision", "pose estimation", "rehabilitation", "MediaPipe", "OpenCV", "Docker", "Python"],
     image: "/projects/eurichallenge-logo.png",
     imageFit: "logo",
     logoBackground: "dark",
@@ -87,6 +91,7 @@ export const projects: Project[] = [
       "Image uploads with automatic thumbnails, pagination and page caching.",
     ],
     stack: ["Python", "Flask", "SQLAlchemy", "MySQL", "REST API", "Jinja2", "HTML/CSS"],
+    keywords: ["Mundo Tenis", "Flask", "full-stack web app", "REST API", "SQLAlchemy", "MySQL", "Python", "tennis"],
     image:
       "https://images.unsplash.com/photo-1554068865-24cecd4e34b8?w=1600&q=80",
     featured: true,

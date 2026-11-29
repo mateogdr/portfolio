@@ -10,6 +10,10 @@ export interface Project {
   context?: string;
   period?: string;
   stack: string[];
+  /** Meta description when the overview's first sentence is too long (~160 chars max). */
+  metaDescription?: string;
+  /** SEO keywords for this project's page. */
+  keywords?: string[];
   /** Cover photo. Without one, the card shows `highlight` on a plain cover. */
   image?: string;
   /** "logo" shows the image whole, centred on white, instead of filling the cover. */

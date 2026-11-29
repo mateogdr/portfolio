@@ -8,6 +8,9 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 export const metadata: Metadata = {
   title: "Page not found",
   robots: { index: false, follow: true },
+  // Don't inherit the home page's canonical URL.
+  alternates: { canonical: null },
+  openGraph: { title: "Page not found", type: "website" },
 };
 
 export default function NotFound() {
