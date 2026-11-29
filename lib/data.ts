@@ -23,15 +23,16 @@ export const projects: Project[] = [
     title: "BiciMAD Demand Forecast",
     tagline: "Daily demand forecast for Madrid's public bike system",
     description:
-      "An end-to-end forecasting project that predicts how many BiciMAD trips Madrid will make each day, using only open data: EMT trip records, weather and public holidays. The model clearly beats a naive same-weekday-last-week baseline.",
+      "An end-to-end forecasting project that predicts daily BiciMAD trips in Madrid using only open data: EMT trip records, weather and public holidays. The model beats a naive same-weekday-last-week baseline.",
     problem:
-      "A random forest can't extrapolate a growing trend. Predicting the ratio to last week's average instead of raw trips fixed it, cutting the error from 9.7% to 8.3% MAPE.",
+      "A random forest can't extrapolate a growing trend. Predicting the ratio to last week's average instead of raw trips fixed it, cutting the error from 9.7% to 8.3% MAPE. Linear regression came close (8.9%); I kept the random forest because it had the lowest error on both MAPE and MAE (4,303 vs 4,470 trips), although the two are practically tied.",
     context: "Personal project",
     period: "Nov 2026",
     details: [
-      "Built a 973-day dataset (Feb 2024 – Sep 2026) joining daily BiciMAD trips from EMT open data, Open-Meteo weather and Madrid holidays.",
+      "Built a 973-day dataset (Feb 2024 – Sep 2026) joining daily BiciMAD trips from [EMT open data](https://datos.madrid.es), [Open-Meteo](https://open-meteo.com) weather and Madrid [holidays](https://pypi.org/project/holidays/).",
       "Checked the data for gaps, duplicates and nulls before modelling.",
       "Used a temporal train/test split and lagged features so the model never sees the future.",
+      "Forecast horizon: one day ahead, using lagged features from 7 days before and the previous week's average.",
       "Reached 8.3% MAPE against 13.2% for a same-weekday-last-week baseline.",
       "Fixed the random forest's failure to extrapolate the trend by predicting the ratio to last week's average (9.7% → 8.3% MAPE).",
     ],

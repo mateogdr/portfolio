@@ -6,6 +6,8 @@ import { bicimadDailyTrips, bicimadStart } from "@/lib/bicimad";
 import { cn } from "@/lib/utils";
 
 const MAX = 90000;
+// Up to the top of the scale so the 85,882 peak sits inside the axis.
+const TICKS = [30000, 60000, 90000];
 const fmt = new Intl.NumberFormat("en-US");
 
 function dateAt(i: number) {
@@ -109,7 +111,7 @@ export function TripsChart({
           </linearGradient>
         </defs>
 
-        {[20000, 40000, 60000, 80000].map((v) => (
+        {TICKS.map((v) => (
           <line key={v} x1={pad.l} x2={W - pad.r} y1={y(v)} y2={y(v)} stroke="#e8e8ed" />
         ))}
         {years.map(({ i, year }) => (
@@ -151,7 +153,7 @@ export function TripsChart({
       {/* Labels in HTML so they keep a readable size at any width. */}
       <div className="pointer-events-none absolute inset-0 text-[11px] text-subtle sm:text-xs" aria-hidden="true">
         {showYAxis &&
-          [20000, 40000, 60000, 80000].map((v) => (
+          TICKS.map((v) => (
             <span key={v} className="absolute left-0 -translate-y-1/2" style={{ top: `${(y(v) / H) * 100}%` }}>
               {v / 1000}k
             </span>

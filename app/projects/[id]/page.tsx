@@ -8,6 +8,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { TechBadge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
+import { RichText } from "@/components/ui/RichText";
 import { StatusPill } from "@/components/projects/ProjectCover";
 import { personalInfo, projects } from "@/lib/data";
 
@@ -81,7 +82,7 @@ export default async function ProjectPage({ params }: Props) {
               <section>
                 <h2 className="flex items-center gap-2 text-xl font-semibold tracking-display text-ink"><span className="text-sm font-semibold text-accent">01</span>Overview</h2>
                 <p className="mt-4 text-[17px] leading-relaxed text-muted">
-                  {project.description}
+                  <RichText text={project.description} />
                 </p>
               </section>
 
@@ -92,7 +93,9 @@ export default async function ProjectPage({ params }: Props) {
                     {project.details.map((d) => (
                       <li key={d} className="flex gap-3 text-[17px] leading-relaxed text-muted">
                         <span className="mt-[11px] h-1.5 w-1.5 shrink-0 rounded-full bg-accent"> </span>
-                        <span>{d}</span>
+                        <span>
+                          <RichText text={d} />
+                        </span>
                       </li>
                     ))}
                   </ul>
@@ -115,7 +118,8 @@ export default async function ProjectPage({ params }: Props) {
 
               <section className="rounded-2xl bg-frost p-5">
                 <h2 className="text-[13px] font-semibold text-accent">Problem solved</h2>
-                <p className="mt-3 text-sm leading-relaxed text-muted">{project.problem}</p>
+                <p className="mt-3 text-sm leading-relaxed text-muted"><RichText text={project.problem} />
+                </p>
               </section>
             </div>
 
