@@ -23,19 +23,21 @@ export const projects: Project[] = [
     title: "BiciMAD Demand Forecast",
     tagline: "Daily demand forecast for Madrid's public bike system",
     description:
-      "An end-to-end forecasting project that predicts how many BiciMAD trips Madrid will make each day, using only open data: EMT trip records, weather and public holidays. The model clearly beats a naive same-weekday-last-week baseline.",
+      "An end-to-end forecasting project that predicts daily BiciMAD trips in Madrid using only open data: EMT trip records, weather and public holidays. The model beats a naive same-weekday-last-week baseline.",
     problem:
-      "A random forest can't extrapolate a growing trend. Predicting the ratio to last week's average instead of raw trips fixed it, cutting the error from 9.7% to 8.3% MAPE.",
+      "A random forest can't extrapolate a growing trend. Predicting the ratio to last week's average instead of raw trips fixed it, cutting the error from 9.7% to 8.3% MAPE. Linear regression came close (8.9%); I kept the random forest because it had the lowest error on both MAPE and MAE (4,303 vs 4,470 trips), although the two are practically tied.",
     context: "Personal project",
     period: "Nov 2026",
     details: [
-      "Built a 973-day dataset (Feb 2024 – Sep 2026) joining daily BiciMAD trips from EMT open data, Open-Meteo weather and Madrid holidays.",
+      "Built a 973-day dataset (Feb 2024 – Sep 2026) joining daily BiciMAD trips from [EMT open data](https://datos.madrid.es/dataset/900043-0-viajes-diario-bicimad/resource/900043-1-viajes-diario-bicimad), [Open-Meteo](https://open-meteo.com) weather and Madrid [holidays](https://pypi.org/project/holidays/).",
       "Checked the data for gaps, duplicates and nulls before modelling.",
       "Used a temporal train/test split and lagged features so the model never sees the future.",
+      "Forecast horizon: one day ahead, using lagged features from 7 days before and the previous week's average.",
       "Reached 8.3% MAPE against 13.2% for a same-weekday-last-week baseline.",
       "Fixed the random forest's failure to extrapolate the trend by predicting the ratio to last week's average (9.7% → 8.3% MAPE).",
     ],
     stack: ["Python", "pandas", "scikit-learn", "matplotlib", "Jupyter"],
+    keywords: ["BiciMAD", "demand forecasting", "time series", "random forest", "machine learning", "open data", "Madrid", "Python", "pandas", "scikit-learn"],
     image: "/projects/bicimad-logo.png",
     imageFit: "logo",
     featured: true,
@@ -52,22 +54,24 @@ export const projects: Project[] = [
     title: "EURIChallenge 2026",
     tagline: "Hackathon · Computer vision for rehabilitation",
     description:
-      "A computer vision system that watches a patient do rehabilitation exercises and evaluates how well they are performed, built in 48 hours at the EURIChallenge 2026 hackathon at ETSIT-UPM.",
+      "A computer vision system that watches a patient do rehabilitation exercises and evaluates how well they are performed, built in 48 hours by a team of three at the EURIChallenge 2026 hackathon at ETSIT-UPM.",
     problem:
       "Patients doing rehabilitation exercises at home have no one checking their form. The system detects the exercise from video and evaluates how it is performed.",
     context: "Eurielec & EESTEC LC Madrid · ETSIT-UPM",
     period: "Nov 2026",
     details: [
-      "Worked in a team of three during a 48-hour hackathon.",
-      "Built a computer vision system that detects and evaluates two rehabilitation exercises: shoulder abduction and squat.",
-      "Used MediaPipe and OpenCV in Python, and packaged the system with Docker.",
+      "Adapted and improved the code so our software correctly captured the physical movements in both exercises: shoulder abduction and squat.",
+      "Packaged the app with Docker.",
     ],
     stack: ["Python", "MediaPipe", "OpenCV", "Docker"],
+    metaDescription:
+      "A computer vision system that detects and evaluates rehabilitation exercises, built in 48 hours at the EURIChallenge 2026 hackathon at ETSIT-UPM.",
+    keywords: ["EURIChallenge", "hackathon", "computer vision", "pose estimation", "rehabilitation", "MediaPipe", "OpenCV", "Docker", "Python"],
     image: "/projects/eurichallenge-logo.png",
     imageFit: "logo",
     logoBackground: "dark",
     featured: true,
-    metrics: ["Built in 48 hours", "Team of three", "Packaged with Docker"],
+    metrics: ["Two exercises: shoulder abduction & squat", "Pose tracking with MediaPipe and OpenCV"],
     status: "completed",
   },
   {
@@ -87,6 +91,7 @@ export const projects: Project[] = [
       "Image uploads with automatic thumbnails, pagination and page caching.",
     ],
     stack: ["Python", "Flask", "SQLAlchemy", "MySQL", "REST API", "Jinja2", "HTML/CSS"],
+    keywords: ["Mundo Tenis", "Flask", "full-stack web app", "REST API", "SQLAlchemy", "MySQL", "Python", "tennis"],
     image:
       "https://images.unsplash.com/photo-1554068865-24cecd4e34b8?w=1600&q=80",
     featured: true,
@@ -112,15 +117,6 @@ export const timeline: TimelineItem[] = [
     current: true,
     description:
       "Currently in third year. Key coursework: Relational Databases, NoSQL and Distributed Databases, Programming for Big Data, Massive Data Processing Architectures, Cloud Computing, Machine Learning, Statistical Inference and Time Series, and Optimisation.",
-  },
-  {
-    id: "bachillerato",
-    type: "education",
-    title: "Bachillerato Tecnológico",
-    organization: "Madrid",
-    period: "2022 — 2024",
-    description:
-      "Graduated with a 9.1/10 average. Scientific and technological track with focus on mathematics, physics, and technology.",
   },
   // ── Certificates & courses ────────────────────────────────────────────────
   {

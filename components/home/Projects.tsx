@@ -35,10 +35,10 @@ export function Projects() {
             >
               <Link
                 href={`/projects/${p.id}`}
-                className="group flex h-full flex-col overflow-hidden rounded-[28px] bg-white transition-transform duration-500 hover:-translate-y-1 hover:scale-[1.01]"
+                className="group flex h-full flex-col overflow-hidden rounded-[28px] bg-white transition-transform duration-500 motion-safe:hover:-translate-y-1 motion-safe:hover:scale-[1.01]"
               >
                 <div className="relative h-56 overflow-hidden sm:h-60">
-                  <div className="absolute inset-0 transition-transform duration-[1200ms] ease-out group-hover:scale-105">
+                  <div className="absolute inset-0 transition-transform duration-[1200ms] ease-out motion-safe:group-hover:scale-105">
                     <ProjectCover project={p} sizes="(max-width: 768px) 100vw, 33vw" />
                   </div>
                   <div className="absolute left-4 top-4">
@@ -57,7 +57,7 @@ export function Projects() {
                       <span className="self-center pl-1 text-[13px] text-subtle">+{p.stack.length - 3}</span>
                     )}
                   </div>
-                  <span className="mt-auto pt-6 text-[17px] text-accent underline-offset-4 group-hover:underline">Learn more →</span>
+                  <span className="mt-auto pt-6 text-[17px] text-accent underline-offset-4 group-hover:underline">Learn more <span aria-hidden="true">→</span></span>
                 </div>
               </Link>
             </motion.div>

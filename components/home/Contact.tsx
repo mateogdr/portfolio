@@ -109,7 +109,7 @@ export function Contact() {
                     className="group flex items-center gap-4 rounded-2xl bg-frost p-4 transition-colors hover:bg-pebble"
                   >
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white">
-                      <Icon size={16} className="text-ink transition-colors group-hover:text-accent" />
+                      <Icon size={16} className="text-ink transition-colors group-hover:text-accent" aria-hidden="true" />
                     </div>
                     <div>
                       <p className="text-[15px] font-semibold text-ink">
@@ -132,10 +132,12 @@ export function Contact() {
               <motion.div
                 initial={{ opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
+                role="status"
+                aria-live="polite"
                 className="flex min-h-[320px] flex-1 flex-col items-center justify-center text-center"
               >
                 <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-accent-wash">
-                  <CheckCircle size={24} className="text-accent" />
+                  <CheckCircle size={24} className="text-accent" aria-hidden="true" />
                 </div>
                 <h3 className="text-xl font-semibold text-ink">
                   Message sent!
@@ -157,7 +159,7 @@ export function Contact() {
             ) : (
               <form onSubmit={handleSubmit} className="flex flex-1 flex-col gap-4">
                 {formState === "error" && (
-                  <div className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">
+                  <div role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">
                     Something went wrong. Please try emailing directly at{" "}
                     <a href={`mailto:${personalInfo.email}`} className="underline underline-offset-2">
                       {personalInfo.email}
@@ -226,6 +228,7 @@ export function Contact() {
                   variant="primary"
                   size="lg"
                   disabled={formState === "loading"}
+                  ariaLabel={formState === "loading" ? "Sending..." : "Send Message"}
                   icon={
                     formState === "loading" ? (
                       <svg

@@ -53,7 +53,7 @@ function Entry({ item, index, last }: { item: TimelineItem; index: number; last:
 
 export function Education() {
   return (
-    <section id="experience" className="scroll-mt-12 bg-paper py-24 sm:py-32">
+    <section id="education" className="scroll-mt-12 bg-paper py-24 sm:py-32">
       <div className="mx-auto max-w-[980px] px-5">
         <FadeIn>
           <Eyebrow index="04">Background</Eyebrow>

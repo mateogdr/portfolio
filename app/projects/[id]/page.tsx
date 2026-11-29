@@ -8,8 +8,10 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { TechBadge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
+import { RichText } from "@/components/ui/RichText";
 import { StatusPill } from "@/components/projects/ProjectCover";
 import { personalInfo, projects } from "@/lib/data";
+import { SITE_NAME } from "@/lib/site";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -24,10 +26,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = projects.find((p) => p.id === id);
   if (!project) return {};
   const title = `${project.title} — ${personalInfo.name}`;
+  // First sentence of the overview, without link markup.
+  const description = project.metaDescription ?? project.description.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").split(/(?<=\.)\s/)[0];
+  const url = `/projects/${project.id}`;
   return {
     title,
-    description: project.tagline,
-    openGraph: { title, description: project.tagline, type: "article" },
+    description,
+    keywords: project.keywords ?? project.stack,
+    alternates: { canonical: url },
+    openGraph: { title, description, type: "website", url, siteName: SITE_NAME, locale: "en_US" },
+    twitter: { card: "summary_large_image", title, description },
   };
 }
 
@@ -60,7 +68,7 @@ export default async function ProjectPage({ params }: Props) {
             href="/#projects"
             className="inline-flex items-center text-[15px] text-accent underline-offset-4 hover:underline"
           >
-            ← All projects
+            <span aria-hidden="true">←</span> All projects
           </Link>
 
           {/* Header */}
@@ -81,7 +89,7 @@ export default async function ProjectPage({ params }: Props) {
               <section>
                 <h2 className="flex items-center gap-2 text-xl font-semibold tracking-display text-ink"><span className="text-sm font-semibold text-accent">01</span>Overview</h2>
                 <p className="mt-4 text-[17px] leading-relaxed text-muted">
-                  {project.description}
+                  <RichText text={project.description} />
                 </p>
               </section>
 
@@ -92,7 +100,9 @@ export default async function ProjectPage({ params }: Props) {
                     {project.details.map((d) => (
                       <li key={d} className="flex gap-3 text-[17px] leading-relaxed text-muted">
                         <span className="mt-[11px] h-1.5 w-1.5 shrink-0 rounded-full bg-accent"> </span>
-                        <span>{d}</span>
+                        <span>
+                          <RichText text={d} />
+                        </span>
                       </li>
                     ))}
                   </ul>
@@ -115,7 +125,8 @@ export default async function ProjectPage({ params }: Props) {
 
               <section className="rounded-2xl bg-frost p-5">
                 <h2 className="text-[13px] font-semibold text-accent">Problem solved</h2>
-                <p className="mt-3 text-sm leading-relaxed text-muted">{project.problem}</p>
+                <p className="mt-3 text-sm leading-relaxed text-muted"><RichText text={project.problem} />
+                </p>
               </section>
             </div>
 
@@ -125,7 +136,7 @@ export default async function ProjectPage({ params }: Props) {
                   <ul className="space-y-2.5">
                     {project.metrics.map((m) => (
                       <li key={m} className="flex items-start gap-2 text-sm text-muted">
-                        <Zap size={13} className="mt-0.5 shrink-0 text-accent" />
+                        <Zap size={13} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
                         {m}
                       </li>
                     ))}
@@ -186,6 +197,7 @@ export default async function ProjectPage({ params }: Props) {
                 <p className="mt-0.5 text-sm text-muted">{next.tagline}</p>
               </div>
               <ArrowRight
+                aria-hidden="true"
                 size={20}
                 className="shrink-0 text-subtle transition-transform duration-200 group-hover:translate-x-1 group-hover:text-accent"
               />

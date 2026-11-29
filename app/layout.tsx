@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import { MotionProvider } from "@/components/MotionProvider";
 import { personalInfo } from "@/lib/data";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -16,22 +18,29 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  // Absolute base for OG image and icon URLs.
+  metadataBase: new URL(SITE_URL),
   title: `${personalInfo.name} — ${personalInfo.title}`,
   description: personalInfo.subtitle,
   keywords: [
+    personalInfo.name,
+    "data systems engineering",
     "data engineering",
     "data science",
     "machine learning",
-    "time series",
     "Python",
     "SQL",
-    "portfolio",
+    "ETSIT-UPM",
+    "Madrid",
   ],
   authors: [{ name: personalInfo.name }],
+  alternates: { canonical: "/" },
   openGraph: {
     title: personalInfo.name,
     description: personalInfo.subtitle,
     type: "website",
+    url: "/",
+    siteName: SITE_NAME,
     locale: "en_US",
   },
   twitter: {
@@ -57,7 +66,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${inter.variable} ${mono.variable}`}>
-      <body className="bg-paper font-sans text-ink antialiased">{children}</body>
+      <body className="bg-paper font-sans text-ink antialiased">
+        <MotionProvider>{children}</MotionProvider>
+      </body>
     </html>
   );
 }

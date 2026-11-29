@@ -2,6 +2,7 @@
 
 import { Fragment, useRef } from "react";
 import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
+import { usePrefersReducedMotion } from "@/lib/useReducedMotion";
 import { personalInfo, skills, skillCategories } from "@/lib/data";
 import { TechBadge } from "@/components/ui/Badge";
 import { FadeIn } from "@/components/animations/FadeIn";
@@ -30,6 +31,15 @@ function ScrollRevealText({ text }: { text: string }) {
   const ref = useRef<HTMLParagraphElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.85", "end 0.45"] });
   const words = text.split(" ");
+  const reduce = usePrefersReducedMotion();
+  if (reduce) {
+    // No word-by-word reveal: show the paragraph fully.
+    return (
+      <p ref={ref} className="text-[28px] font-semibold leading-[1.2] tracking-display text-ink sm:text-[40px]">
+        {text}
+      </p>
+    );
+  }
   return (
     <p ref={ref} className="text-[28px] font-semibold leading-[1.2] tracking-display text-ink sm:text-[40px]">
       {/* Real spaces between words so screen readers and search engines read normal text. */}
@@ -51,7 +61,7 @@ export function About() {
 
   return (
     <>
-      <section id="about" className="scroll-mt-12 bg-paper py-24 sm:py-36">
+      <section id="about" className="scroll-mt-12 bg-paper pb-24 pt-20 sm:pb-36 sm:pt-28">
         <div className="mx-auto max-w-[980px] px-5">
           <FadeIn>
             <Eyebrow index="01">About</Eyebrow>
