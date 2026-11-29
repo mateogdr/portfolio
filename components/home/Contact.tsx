@@ -228,7 +228,7 @@ export function Contact() {
                   variant="primary"
                   size="lg"
                   disabled={formState === "loading"}
-                  ariaLabel={formState === "loading" ? "Sending message…" : "Send message"}
+                  ariaLabel={formState === "loading" ? "Sending..." : "Send Message"}
                   icon={
                     formState === "loading" ? (
                       <svg

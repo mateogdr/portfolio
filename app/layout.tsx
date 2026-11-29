@@ -3,6 +3,7 @@ import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { MotionProvider } from "@/components/MotionProvider";
 import { personalInfo } from "@/lib/data";
+import { SITE_URL } from "@/lib/site";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -18,7 +19,7 @@ const mono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   // Absolute base for OG image and icon URLs.
-  metadataBase: new URL("https://portfolio-mateo-garrido-s-projects.vercel.app"),
+  metadataBase: new URL(SITE_URL),
   title: `${personalInfo.name} — ${personalInfo.title}`,
   description: personalInfo.subtitle,
   keywords: [
