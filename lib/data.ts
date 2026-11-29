@@ -53,22 +53,21 @@ export const projects: Project[] = [
     title: "EURIChallenge 2026",
     tagline: "Hackathon · Computer vision for rehabilitation",
     description:
-      "A computer vision system that watches a patient do rehabilitation exercises and evaluates how well they are performed, built in 48 hours at the EURIChallenge 2026 hackathon at ETSIT-UPM.",
+      "A computer vision system that watches a patient do rehabilitation exercises and evaluates how well they are performed, built in 48 hours by a team of three at the EURIChallenge 2026 hackathon at ETSIT-UPM.",
     problem:
       "Patients doing rehabilitation exercises at home have no one checking their form. The system detects the exercise from video and evaluates how it is performed.",
     context: "Eurielec & EESTEC LC Madrid · ETSIT-UPM",
     period: "Nov 2026",
     details: [
-      "Worked in a team of three during a 48-hour hackathon.",
-      "Built a computer vision system that detects and evaluates two rehabilitation exercises: shoulder abduction and squat.",
-      "Used MediaPipe and OpenCV in Python, and packaged the system with Docker.",
+      "Adapted and improved the code so our software correctly captured the physical movements in both exercises: shoulder abduction and squat.",
+      "Packaged the app with Docker.",
     ],
     stack: ["Python", "MediaPipe", "OpenCV", "Docker"],
     image: "/projects/eurichallenge-logo.png",
     imageFit: "logo",
     logoBackground: "dark",
     featured: true,
-    metrics: ["Built in 48 hours", "Team of three", "Packaged with Docker"],
+    metrics: ["Two exercises: shoulder abduction & squat", "Pose tracking with MediaPipe and OpenCV"],
     status: "completed",
   },
   {
