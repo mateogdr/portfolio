@@ -33,6 +33,11 @@ export function Hero() {
         style={{ background: "radial-gradient(closest-side, #533afd, #8b7bff 55%, transparent)" }}
         aria-hidden="true"
       />
+      {/* Fade the glow into the white About section so it never ends in a hard edge. */}
+      <div
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-56 bg-gradient-to-b from-transparent to-paper"
+        aria-hidden="true"
+      />
       <motion.div
         variants={container}
         initial="hidden"
@@ -76,7 +81,7 @@ export function Hero() {
       </motion.div>
 
       {/* "Product shot": the profile terminal */}
-      <div className="relative mx-auto mt-16 max-w-[880px] px-5 pb-24 sm:mt-20 sm:pb-32" style={{ perspective: 1000 }}>
+      <div className="relative mx-auto mt-16 max-w-[880px] px-5 pb-10 sm:mt-20 sm:pb-14" style={{ perspective: 1000 }}>
         {/* Entrance on load, timed to follow the last hero item; the inner layer keeps the scroll tilt. */}
         <motion.div
           initial={{ opacity: 0, y: 60 }}

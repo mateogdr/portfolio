@@ -51,7 +51,7 @@ export function About() {
 
   return (
     <>
-      <section id="about" className="scroll-mt-12 bg-paper py-24 sm:py-36">
+      <section id="about" className="scroll-mt-12 bg-paper pb-24 pt-20 sm:pb-36 sm:pt-28">
         <div className="mx-auto max-w-[980px] px-5">
           <FadeIn>
             <Eyebrow index="01">About</Eyebrow>
