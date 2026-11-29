@@ -113,15 +113,6 @@ export const timeline: TimelineItem[] = [
     description:
       "Currently in third year. Key coursework: Relational Databases, NoSQL and Distributed Databases, Programming for Big Data, Massive Data Processing Architectures, Cloud Computing, Machine Learning, Statistical Inference and Time Series, and Optimisation.",
   },
-  {
-    id: "bachillerato",
-    type: "education",
-    title: "Bachillerato Tecnológico",
-    organization: "Madrid",
-    period: "2022 — 2024",
-    description:
-      "Graduated with a 9.1/10 average. Scientific and technological track with focus on mathematics, physics, and technology.",
-  },
   // ── Certificates & courses ────────────────────────────────────────────────
   {
     id: "ielts",
