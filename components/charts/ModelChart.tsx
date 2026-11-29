@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
+import { usePrefersReducedMotion } from "@/lib/useReducedMotion";
 import { bicimadModels } from "@/lib/bicimad";
 import { cn } from "@/lib/utils";
 
@@ -11,6 +12,7 @@ const SCALE = 14; // % MAPE at full bar width
 export function ModelChart({ className }: { className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-40px" });
+  const reduce = usePrefersReducedMotion(); // bars appear at full width, no growth animation
 
   return (
     <div ref={ref} className={cn("space-y-4", className)}>
@@ -23,9 +25,9 @@ export function ModelChart({ className }: { className?: string }) {
           <div className="h-2.5 overflow-hidden rounded-full bg-frost">
             <motion.div
               className={cn("h-full rounded-full", m.best ? "bg-accent" : "bg-line")}
-              initial={{ width: 0 }}
-              animate={inView ? { width: `${(m.mape / SCALE) * 100}%` } : {}}
-              transition={{ duration: 0.9, delay: 0.15 * i, ease: [0.21, 0.47, 0.32, 0.98] }}
+              initial={reduce ? false : { width: 0 }}
+              animate={inView || reduce ? { width: `${(m.mape / SCALE) * 100}%` } : {}}
+              transition={reduce ? { duration: 0 } : { duration: 0.9, delay: 0.15 * i, ease: [0.21, 0.47, 0.32, 0.98] }}
             />
           </div>
         </div>

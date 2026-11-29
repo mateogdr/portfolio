@@ -2,6 +2,7 @@
 
 import { useMemo, useRef, useState } from "react";
 import { motion, useInView, useMotionValue, useTransform, type MotionValue } from "framer-motion";
+import { usePrefersReducedMotion } from "@/lib/useReducedMotion";
 import { bicimadDailyTrips, bicimadStart } from "@/lib/bicimad";
 import { cn } from "@/lib/utils";
 
@@ -44,6 +45,10 @@ export function TripsChart({
 
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-60px" });
+  // With reduced motion the chart is shown fully drawn, without scroll-driven drawing.
+  const reduce = usePrefersReducedMotion();
+  const prog = reduce ? undefined : progress;
+  const shown = inView || !!reduce;
   const [hover, setHover] = useState<number | null>(null);
 
   const x = (i: number) => pad.l + (i / (n - 1)) * (W - pad.l - pad.r);
@@ -68,16 +73,16 @@ export function TripsChart({
 
   // Scroll-driven values (fall back to a constant when not scroll-driven).
   const fallback = useMotionValue(1);
-  const drive = progress ?? fallback;
+  const drive = prog ?? fallback;
   const peakOpacity = useTransform(drive, [0.9, 1], [0, 1]);
   const areaOpacity = useTransform(drive, [0.6, 1], [0, 1]);
 
-  const draw = progress
-    ? { style: { pathLength: progress } }
+  const draw = prog
+    ? { style: { pathLength: prog } }
     : {
-        initial: { pathLength: 0 },
-        animate: inView ? { pathLength: 1 } : {},
-        transition: { duration: 2.2, ease: "easeInOut" as const },
+        initial: reduce ? false : { pathLength: 0 },
+        animate: shown ? { pathLength: 1 } : {},
+        transition: reduce ? { duration: 0 } : { duration: 2.2, ease: "easeInOut" as const },
       };
 
   const onMove = (clientX: number) => {
@@ -119,24 +124,24 @@ export function TripsChart({
         ))}
 
         <motion.path d={daily} fill="none" stroke="#8b7bff" strokeOpacity={0.28} strokeWidth={1} {...draw} />
-        {progress ? (
+        {prog ? (
           <motion.path d={area} fill="url(#trips-fill)" style={{ opacity: areaOpacity }} />
         ) : (
           <motion.path
             d={area}
             fill="url(#trips-fill)"
-            initial={{ opacity: 0 }}
-            animate={inView ? { opacity: 1 } : {}}
-            transition={{ duration: 1, delay: 1.6 }}
+            initial={reduce ? false : { opacity: 0 }}
+            animate={shown ? { opacity: 1 } : {}}
+            transition={reduce ? { duration: 0 } : { duration: 1, delay: 1.6 }}
           />
         )}
         <motion.path d={avg} fill="none" stroke="#533afd" strokeWidth={2.25} strokeLinejoin="round" {...draw} />
 
         <motion.g
-          style={progress ? { opacity: peakOpacity } : undefined}
-          initial={progress ? undefined : { opacity: 0 }}
-          animate={progress ? undefined : inView ? { opacity: 1 } : {}}
-          transition={{ delay: 2.2 }}
+          style={prog ? { opacity: peakOpacity } : undefined}
+          initial={prog || reduce ? false : { opacity: 0 }}
+          animate={prog ? undefined : shown ? { opacity: 1 } : {}}
+          transition={reduce ? { duration: 0 } : { delay: 2.2 }}
         >
           <circle cx={x(peak)} cy={y(data[peak])} r={4.5} fill="#ffffff" stroke="#533afd" strokeWidth={2} />
         </motion.g>
@@ -171,11 +176,11 @@ export function TripsChart({
           style={{
             left: `${(x(peak) / W) * 100}%`,
             top: `${(y(data[peak]) / H) * 100}%`,
-            ...(progress ? { opacity: peakOpacity } : {}),
+            ...(prog ? { opacity: peakOpacity } : {}),
           }}
-          initial={progress ? undefined : { opacity: 0 }}
-          animate={progress ? undefined : inView ? { opacity: 1 } : {}}
-          transition={{ delay: 2.2 }}
+          initial={prog || reduce ? false : { opacity: 0 }}
+          animate={prog ? undefined : shown ? { opacity: 1 } : {}}
+          transition={reduce ? { duration: 0 } : { delay: 2.2 }}
         >
           Peak {fmt.format(data[peak])}
         </motion.span>

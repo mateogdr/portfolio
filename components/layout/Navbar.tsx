@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/lib/useReducedMotion";
 import { Download, Menu, X } from "lucide-react";
 import { personalInfo } from "@/lib/data";
 import { cn } from "@/lib/utils";
@@ -19,6 +20,7 @@ export function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const reduceMotion = usePrefersReducedMotion();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -56,9 +58,10 @@ export function Navbar() {
             href="/cv.pdf"
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="Download CV (PDF, opens in a new tab)"
             className="group inline-flex items-center gap-1.5 rounded-md bg-ink px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-black"
           >
-            <Download size={12} className="transition-transform group-hover:translate-y-px" />
+            <Download size={12} className="transition-transform group-hover:translate-y-px" aria-hidden="true" />
             Download CV
           </a>
           <button
@@ -67,7 +70,7 @@ export function Navbar() {
             aria-label="Toggle menu"
             aria-expanded={open}
           >
-            {open ? <X size={18} /> : <Menu size={18} />}
+            {open ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
           </button>
         </div>
       </nav>
@@ -78,7 +81,7 @@ export function Navbar() {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.25 }}
+            transition={{ duration: reduceMotion ? 0 : 0.25 }}
             className="overflow-hidden md:hidden"
           >
             <div className="flex flex-col px-5 pb-6 pt-2">

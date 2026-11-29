@@ -16,6 +16,8 @@ interface ButtonProps {
   type?: "button" | "submit";
   icon?: React.ReactNode;
   iconPosition?: "left" | "right";
+  /** Accessible name; should start with the visible text. */
+  ariaLabel?: string;
 }
 
 const variants = {
@@ -42,6 +44,7 @@ export function Button({
   type = "button",
   icon,
   iconPosition = "right",
+  ariaLabel,
 }: ButtonProps) {
   const baseClasses = cn(
     "inline-flex items-center justify-center group font-medium rounded-lg transition-all duration-150 ease-in-out cursor-pointer select-none whitespace-nowrap",
@@ -55,11 +58,11 @@ export function Button({
   const content = (
     <>
       {icon && iconPosition === "left" && (
-        <span className="shrink-0">{icon}</span>
+        <span className="shrink-0" aria-hidden="true">{icon}</span>
       )}
       {children}
       {icon && iconPosition === "right" && (
-        <span className="shrink-0 transition-transform duration-200 group-hover:translate-x-0.5">{icon}</span>
+        <span className="shrink-0 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">{icon}</span>
       )}
     </>
   );
@@ -72,6 +75,7 @@ export function Button({
           target="_blank"
           rel="noopener noreferrer"
           className={baseClasses}
+          aria-label={ariaLabel}
           whileTap={{ scale: 0.97 }}
         >
           {content}
@@ -80,7 +84,7 @@ export function Button({
     }
     return (
       <motion.div whileTap={{ scale: 0.97 }}>
-        <Link href={href} className={baseClasses}>
+        <Link href={href} className={baseClasses} aria-label={ariaLabel}>
           {content}
         </Link>
       </motion.div>
@@ -93,6 +97,7 @@ export function Button({
       onClick={onClick}
       disabled={disabled}
       className={baseClasses}
+          aria-label={ariaLabel}
       whileTap={{ scale: 0.97 }}
     >
       {content}

@@ -7,8 +7,8 @@ export const og = {
   frost: "#f5f5f7",
   line: "#d2d2d7",
   ink: "#1d1d1f",
-  muted: "#6e6e73",
-  subtle: "#86868b",
+  muted: "#68686d",
+  subtle: "#707075",
   accent: "#533afd",
   accentSoft: "#8b7bff",
 } as const;

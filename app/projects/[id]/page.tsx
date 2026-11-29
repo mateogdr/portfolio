@@ -61,7 +61,7 @@ export default async function ProjectPage({ params }: Props) {
             href="/#projects"
             className="inline-flex items-center text-[15px] text-accent underline-offset-4 hover:underline"
           >
-            ← All projects
+            <span aria-hidden="true">←</span> All projects
           </Link>
 
           {/* Header */}
@@ -129,7 +129,7 @@ export default async function ProjectPage({ params }: Props) {
                   <ul className="space-y-2.5">
                     {project.metrics.map((m) => (
                       <li key={m} className="flex items-start gap-2 text-sm text-muted">
-                        <Zap size={13} className="mt-0.5 shrink-0 text-accent" />
+                        <Zap size={13} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
                         {m}
                       </li>
                     ))}
@@ -190,6 +190,7 @@ export default async function ProjectPage({ params }: Props) {
                 <p className="mt-0.5 text-sm text-muted">{next.tagline}</p>
               </div>
               <ArrowRight
+                aria-hidden="true"
                 size={20}
                 className="shrink-0 text-subtle transition-transform duration-200 group-hover:translate-x-1 group-hover:text-accent"
               />

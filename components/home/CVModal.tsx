@@ -38,7 +38,7 @@ export function CVModal({ onClose }: { onClose: () => void }) {
       >
         <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-3">
           <div className="flex min-w-0 items-center gap-2.5">
-            <FileText size={14} className="shrink-0 text-accent" />
+            <FileText size={14} className="shrink-0 text-accent" aria-hidden="true" />
             <span className="truncate text-sm font-medium text-ink">{personalInfo.name} — cv.pdf</span>
           </div>
           <div className="flex items-center gap-2">
@@ -50,7 +50,7 @@ export function CVModal({ onClose }: { onClose: () => void }) {
               className="ml-1 rounded-full p-2 text-muted transition-colors hover:bg-frost hover:text-ink"
               aria-label="Close"
             >
-              <X size={16} />
+              <X size={16} aria-hidden="true" />
             </button>
           </div>
         </div>

@@ -56,6 +56,28 @@ img {
   }
 }
 
+/* Hero entrance: CSS only, so the content is visible even before JavaScript runs. */
+@keyframes heroIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, var(--y, 24px), 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero-in {
+  animation: heroIn var(--dur, 0.8s) cubic-bezier(0.21, 0.47, 0.32, 0.98) var(--d, 0s) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-in {
+    animation: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -16,7 +16,7 @@ export function ProfileTerminal({ className }: { className?: string }) {
   const prompt = (
     <>
       <span className="text-[#64d2ff]">mateo@upm</span>
-      <span className="text-white/40">:~$ </span>
+      <span className="text-white/50">:~$ </span>
     </>
   );
 
@@ -37,9 +37,9 @@ export function ProfileTerminal({ className }: { className?: string }) {
         {rows.map(([k, v], i) => (
           <p key={k} className="break-words pl-5">
             <span className="text-[#ff9f0a]">&quot;{k}&quot;</span>
-            <span className="text-white/40">: </span>
+            <span className="text-white/50">: </span>
             <span className={k === "open_to" ? "text-[#30d158]" : "text-white"}>{v}</span>
-            {i < rows.length - 1 && <span className="text-white/40">,</span>}
+            {i < rows.length - 1 && <span className="text-white/50">,</span>}
           </p>
         ))}
         <p className="text-white/60">{"}"}</p>

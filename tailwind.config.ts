@@ -29,8 +29,8 @@ const config: Config = {
         pebble: "#e8e8ed", // pill fills
         line: "#d2d2d7", // hairlines
         ink: "#1d1d1f", // primary text
-        muted: "#6e6e73", // secondary text
-        subtle: "#86868b", // captions
+        muted: "#68686d", // secondary text (AA on white, frost and pebble)
+        subtle: "#707075", // captions (AA on white and frost)
         night: "#000000", // dark "product" surfaces
         accent: {
           DEFAULT: "#533afd", // indigo: links, charts, status

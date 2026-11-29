@@ -108,7 +108,7 @@ export function BicimadStory() {
                 ))}
               </div>
               <Link href="/projects/bicimad-forecast" className="text-[17px] text-accent underline-offset-4 hover:underline">
-                Read the case study →
+                Read the case study <span aria-hidden="true">→</span>
               </Link>
             </div>
           </div>
