@@ -29,7 +29,7 @@ export const projects: Project[] = [
     context: "Personal project",
     period: "Nov 2026",
     details: [
-      "Built a 973-day dataset (Feb 2024 – Sep 2026) joining daily BiciMAD trips from [EMT open data](https://datos.madrid.es), [Open-Meteo](https://open-meteo.com) weather and Madrid [holidays](https://pypi.org/project/holidays/).",
+      "Built a 973-day dataset (Feb 2024 – Sep 2026) joining daily BiciMAD trips from [EMT open data](https://datos.madrid.es/dataset/900043-0-viajes-diario-bicimad/resource/900043-1-viajes-diario-bicimad), [Open-Meteo](https://open-meteo.com) weather and Madrid [holidays](https://pypi.org/project/holidays/).",
       "Checked the data for gaps, duplicates and nulls before modelling.",
       "Used a temporal train/test split and lagged features so the model never sees the future.",
       "Forecast horizon: one day ahead, using lagged features from 7 days before and the previous week's average.",
