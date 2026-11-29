@@ -16,6 +16,8 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  // Absolute base for OG image and icon URLs.
+  metadataBase: new URL("https://portfolio-mateo-garrido-s-projects.vercel.app"),
   title: `${personalInfo.name} — ${personalInfo.title}`,
   description: personalInfo.subtitle,
   keywords: [
