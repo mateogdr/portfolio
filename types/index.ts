@@ -6,6 +6,8 @@ export interface Project {
   problem: string;
   /** Shown on the project page under "What I did". */
   details?: string[];
+  /** Shown on the project page under "Results", after "What I did". */
+  results?: string[];
   /** e.g. "Personal project" or the organiser of a hackathon. */
   context?: string;
   period?: string;

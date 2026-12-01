@@ -58,6 +58,14 @@ export default async function ProjectPage({ params }: Props) {
   const project = projects[index];
   const next = projects[(index + 1) % projects.length];
   const meta = [project.context, project.period].filter(Boolean).join(" · ");
+  // Section numbers follow the sections this project actually has.
+  const sections = [
+    "overview",
+    project.details?.length && "details",
+    project.results?.length && "results",
+    project.id === "bicimad-forecast" && "data",
+  ].filter(Boolean);
+  const num = (id: string) => String(sections.indexOf(id) + 1).padStart(2, "0");
 
   return (
     <>
@@ -87,7 +95,7 @@ export default async function ProjectPage({ params }: Props) {
           <div className="mt-12 grid gap-12 md:grid-cols-[2fr_1fr] md:gap-16">
             <div className="space-y-12">
               <section>
-                <h2 className="flex items-center gap-2 text-xl font-semibold tracking-display text-ink"><span className="text-sm font-semibold text-accent">01</span>Overview</h2>
+                <h2 className="flex items-center gap-2 text-xl font-semibold tracking-display text-ink"><span className="text-sm font-semibold text-accent">{num("overview")}</span>Overview</h2>
                 <p className="mt-4 text-[17px] leading-relaxed text-muted">
                   <RichText text={project.description} />
                 </p>
@@ -95,7 +103,7 @@ export default async function ProjectPage({ params }: Props) {
 
               {project.details && project.details.length > 0 && (
                 <section>
-                  <h2 className="flex items-center gap-2 text-xl font-semibold tracking-display text-ink"><span className="text-sm font-semibold text-accent">02</span>What I did</h2>
+                  <h2 className="flex items-center gap-2 text-xl font-semibold tracking-display text-ink"><span className="text-sm font-semibold text-accent">{num("details")}</span>What I did</h2>
                   <ul className="mt-4 space-y-3">
                     {project.details.map((d) => (
                       <li key={d} className="flex gap-3 text-[17px] leading-relaxed text-muted">
@@ -109,10 +117,26 @@ export default async function ProjectPage({ params }: Props) {
                 </section>
               )}
 
+              {project.results && project.results.length > 0 && (
+                <section>
+                  <h2 className="flex items-center gap-2 text-xl font-semibold tracking-display text-ink"><span className="text-sm font-semibold text-accent">{num("results")}</span>Results</h2>
+                  <ul className="mt-4 space-y-3">
+                    {project.results.map((r) => (
+                      <li key={r} className="flex gap-3 text-[17px] leading-relaxed text-muted">
+                        <span className="mt-[11px] h-1.5 w-1.5 shrink-0 rounded-full bg-accent"> </span>
+                        <span>
+                          <RichText text={r} />
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+
               {project.id === "bicimad-forecast" && (
                 <section>
                   <h2 className="flex items-center gap-2 text-xl font-semibold tracking-display text-ink">
-                    <span className="text-sm font-semibold text-accent">03</span>The data
+                    <span className="text-sm font-semibold text-accent">{num("data")}</span>The data
                   </h2>
                   <div className="mt-4 rounded-2xl bg-frost p-4 sm:p-5">
                     <TripsChart />

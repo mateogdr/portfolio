@@ -54,24 +54,31 @@ export const projects: Project[] = [
     title: "EURIChallenge 2026",
     tagline: "Hackathon · Computer vision for rehabilitation",
     description:
-      "A computer vision system that watches a patient do rehabilitation exercises and evaluates how well they are performed, built in 48 hours by a team of three at the EURIChallenge 2026 hackathon at ETSIT-UPM.",
+      "A real-time rehabilitation monitor built in 48 hours by a team of three at EURIChallenge 2026 (ETSIT-UPM). Using only a webcam and MediaPipe Pose, it counts shoulder abductions and squats and detects trunk compensations. We worked on top of the organisers' base repository and rewrote the exercise engine that is scored automatically on test videos.",
     problem:
       "Patients doing rehabilitation exercises at home have no one checking their form. The system detects the exercise from video and evaluates how it is performed.",
     context: "Eurielec & EESTEC LC Madrid · ETSIT-UPM",
     period: "Nov 2026",
     details: [
-      "Adapted and improved the code so our software correctly captured the physical movements in both exercises: shoulder abduction and squat.",
-      "Packaged the app with Docker.",
+      "Made the shoulder-abduction counter reliable with three simultaneous checks (straight elbow, arm elevation and a z-axis check that rejects forward raises), held for 0.3 s and counted on the way down.",
+      "Solved front-facing squat counting, where the knee angle barely changes on camera, by tracking how the thigh shortens relative to the shin, plus a feet-level check that stops kicks from counting.",
+      "Built trunk-compensation detection with EMA filtering and hysteresis (15° in, 10° out), measured only when the person faces the camera.",
+      "Led the development and debugging of the engine during the hackathon and presented the phase 1 solution to the jury.",
     ],
-    stack: ["Python", "MediaPipe", "OpenCV", "Docker"],
+    results: [
+      "In simulated tests, front-facing squats went from 0/6 with the starting code to 6/6, and forward raises and bent-elbow raises from 6 false counts to 0.",
+      "On our own 2-minute test video, the engine counted 9 abductions, 10 squats and 2 compensations.",
+    ],
+    stack: ["Python", "MediaPipe", "OpenCV", "NumPy", "Docker"],
     metaDescription:
-      "A computer vision system that detects and evaluates rehabilitation exercises, built in 48 hours at the EURIChallenge 2026 hackathon at ETSIT-UPM.",
-    keywords: ["EURIChallenge", "hackathon", "computer vision", "pose estimation", "rehabilitation", "MediaPipe", "OpenCV", "Docker", "Python"],
+      "A real-time rehabilitation monitor built in 48 hours at EURIChallenge 2026 that counts shoulder abductions and squats from a webcam with MediaPipe Pose.",
+    keywords: ["EURIChallenge", "hackathon", "computer vision", "pose estimation", "rehabilitation", "MediaPipe", "OpenCV", "NumPy", "Docker", "Python"],
     image: "/projects/eurichallenge-logo.png",
     imageFit: "logo",
     logoBackground: "dark",
     featured: true,
-    metrics: ["Two exercises: shoulder abduction & squat", "Pose tracking with MediaPipe and OpenCV"],
+    githubUrl: "https://github.com/mateogdr/EuriChallenge2026",
+    metrics: ["Built in 48 hours · team of three", "Rewritten exercise engine (3 phases)", "Packaged with Docker"],
     status: "completed",
   },
   {
