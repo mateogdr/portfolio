@@ -1,7 +1,7 @@
 # Portfolio
 
 Personal portfolio built with Next.js 15, TypeScript, and Tailwind CSS.
-Live at [portfolio-mateo-garrido-s-projects.vercel.app](https://portfolio-mateo-garrido-s-projects.vercel.app)
+Live at [mateogarrido.vercel.app](https://mateogarrido.vercel.app)
 
 ## Tech stack
 
