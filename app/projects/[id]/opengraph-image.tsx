@@ -14,7 +14,7 @@ export function generateStaticParams() {
 export async function generateImageMetadata({ params }: { params: Promise<{ id: string }> | { id: string } }) {
   const { id } = await params;
   const project = projects.find((p) => p.id === id);
-  return [{ id: "og", alt: project ? `${project.title} — ${project.tagline}` : personalInfo.name, size, contentType }];
+  return [{ id: "card", alt: project ? `${project.title} — ${project.tagline}` : personalInfo.name, size, contentType }];
 }
 
 /** Weekly averages of the real BiciMAD series, drawn as a small line chart. */
