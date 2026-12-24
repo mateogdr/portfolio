@@ -28,6 +28,8 @@ npm install
 RESEND_API_KEY=your_key_here
 ```
 
+The key is only used to send the contact form. Without a [Resend](https://resend.com) account, any placeholder such as `re_dummy` lets the site run and build, but messages will not be sent.
+
 3. Start the dev server:
 
 ```bash
@@ -44,3 +46,17 @@ Open http://localhost:3000 to view it locally.
 | `npm run build` | Build for production |
 | `npm run start` | Start production server |
 | `npm run lint` | Run ESLint |
+
+## Project structure
+
+| Path | Content |
+|---|---|
+| `app/` | Pages, project pages, contact API route, sitemap and social images |
+| `components/` | Interface components, by section |
+| `lib/data.ts` | Profile, projects, education and skills shown on the site |
+| `lib/` | Helpers: site URL, contact form rate limit and HTML escaping |
+| `public/` | CV and project images |
+
+---
+
+**Author:** Mateo Garrido, Data Systems Engineering student at ETSIT-UPM
