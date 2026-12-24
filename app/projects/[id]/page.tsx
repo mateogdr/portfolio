@@ -74,7 +74,7 @@ export default async function ProjectPage({ params }: Props) {
         <article className="relative mx-auto max-w-[1024px] px-5">
           <Link
             href="/#projects"
-            className="inline-flex items-center text-[15px] text-accent underline-offset-4 hover:underline"
+            className="inline-flex items-center gap-1 text-[15px] text-accent underline-offset-4 hover:underline"
           >
             <span aria-hidden="true">←</span> All projects
           </Link>

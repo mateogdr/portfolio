@@ -7,7 +7,7 @@ export const personalInfo = {
     "Third-year student at ETSIT-UPM building end-to-end data projects in Python and SQL, from collecting and cleaning open data to modelling and evaluating it.",
   bio: [
     "I'm a third-year Data Systems Engineering student at ETSIT, Universidad Politécnica de Madrid. My coursework covers relational and NoSQL databases, big data processing, cloud computing, machine learning, and statistical inference and time series.",
-    "I like building data projects end to end: collecting and cleaning open data, joining sources, and modelling it with an evaluation I can trust. My latest is a daily demand forecast for BiciMAD, Madrid's public bike system, that reaches 8.3% MAPE. Just before that, at the EURIChallenge 2026 hackathon, my team of three built a computer vision system for rehabilitation exercises in 48 hours.",
+    "I like building data projects end to end: collecting and cleaning open data, joining sources, and modelling it with an evaluation I can trust. Recently I built a daily demand forecast for BiciMAD, Madrid's public bike system, that reaches 8.3% MAPE. Just before that, at the EURIChallenge 2026 hackathon, my team of three built a computer vision system for rehabilitation exercises in 48 hours.",
     "I'm especially interested in data platforms, machine learning and quantitative finance. Away from the keyboard, I've played tennis for 11 years (5 of them competing) and I've been strength training for 6.",
   ],
   email: "mategdr@gmail.com",
@@ -18,6 +18,36 @@ export const personalInfo = {
 };
 
 export const projects: Project[] = [
+  {
+    id: "moodle-mcp",
+    title: "Moodle MCP",
+    tagline: "Read-only MCP server that gives AI assistants access to your Moodle",
+    description:
+      "An open-source MCP server that lets Claude, or any other MCP client, read your own Moodle account: courses, deadlines, grades, announcements and files. It uses Moodle's official web services instead of scraping, and it cannot submit, edit or delete anything.",
+    problem:
+      "Course information is spread across many Moodle pages, so a question like \"what do I have to hand in this week?\" means clicking through every course. With this server an AI assistant answers it straight from your account, without your password and without being able to change anything.",
+    context: "Personal project · Open source (MIT)",
+    period: "Dec 2026",
+    details: [
+      "Implemented the MCP protocol (JSON-RPC over stdio) from scratch in a single Python file of about 370 lines, with one dependency: keyring.",
+      "Exposed 9 tools: courses, course contents, assignments and their status, upcoming deadlines, grades, announcements, wikis and file downloads.",
+      "Made it read-only by design: only 12 allow-listed Moodle web-service functions can be called, and none of them submits or edits.",
+      "Protected the access key: kept in the system credential store, sent in the body of HTTPS requests and never in URLs, logs or results, with redirects blocked so it cannot reach another site.",
+      "Added safeguards for downloads (cleaned file names, no overwrites, only files from the configured site) and told the client to treat course content as data, not instructions.",
+      "Wrote 16 unit tests with invented data, run in CI on Linux, macOS and Windows with Python 3.10 and 3.14.",
+    ],
+    results: [
+      "Tested with a real student account on the Moodle of Universidad Politécnica de Madrid.",
+      "Installs with one command (uv tool install) and is set up with moodle-mcp setup, which only saves a key that works.",
+    ],
+    stack: ["Python", "MCP", "JSON-RPC", "Moodle Web Services", "keyring", "GitHub Actions"],
+    keywords: ["Moodle MCP", "Model Context Protocol", "MCP server", "Moodle", "AI assistant", "Claude", "Python", "JSON-RPC", "open source"],
+    highlight: { value: "9 tools", label: "Read-only Moodle access for AI assistants" },
+    featured: true,
+    githubUrl: "https://github.com/mateogdr/moodle-mcp",
+    metrics: ["9 read-only tools", "Single Python file, 1 dependency", "16 tests on 3 operating systems"],
+    status: "completed",
+  },
   {
     id: "bicimad-forecast",
     title: "BiciMAD Demand Forecast",

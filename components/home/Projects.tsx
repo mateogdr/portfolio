@@ -24,7 +24,7 @@ export function Projects() {
           </p>
         </FadeIn>
 
-        <div className="mt-14 grid gap-5 md:grid-cols-3">
+        <div className="mt-14 grid gap-5 md:grid-cols-2">
           {projects.map((p, i) => (
             <motion.div
               key={p.id}
