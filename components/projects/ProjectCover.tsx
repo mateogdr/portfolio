@@ -63,11 +63,11 @@ export function ProjectCover({
   }
 
   return (
-    <div className="absolute inset-0 flex flex-col items-start justify-end bg-night p-6 transition-transform duration-500 group-hover:scale-[1.03] sm:p-8">
+    <div className="absolute inset-0 flex flex-col items-start justify-end bg-night p-5 transition-transform duration-500 group-hover:scale-[1.03]">
       {project.highlight && (
         <div className="relative">
           <p
-            className="text-5xl font-semibold tracking-tight text-white"
+            className="text-4xl font-semibold tracking-tight text-white"
           >
             {project.highlight.value}
           </p>

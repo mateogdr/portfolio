@@ -47,6 +47,14 @@ img {
     text-wrap: balance;
   }
 
+  /* Horizontal scrollers without a visible scrollbar (still scrollable by touch, trackpad and keyboard). */
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
   /* Faint dot grid that fades out towards the edges. */
   .dot-grid {
     background-image: radial-gradient(rgba(29, 29, 31, 0.13) 1px, transparent 1px);

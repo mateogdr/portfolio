@@ -12,7 +12,7 @@ const EASE: [number, number, number, number] = [0.21, 0.47, 0.32, 0.98];
 
 export function Projects() {
   return (
-    <section id="projects" className="scroll-mt-12 bg-frost py-24 sm:py-32">
+    <section id="projects" className="scroll-mt-12 bg-frost py-20 sm:py-28">
       <div className="mx-auto max-w-[1180px] px-5">
         <FadeIn>
           <Eyebrow index="03" className="text-center">Projects</Eyebrow>
@@ -24,10 +24,12 @@ export function Projects() {
           </p>
         </FadeIn>
 
-        <div className="mt-14 grid gap-5 md:grid-cols-2">
+        {/* All projects side by side: 4 across on desktop, a swipeable row on tablet and mobile. */}
+        <div className="no-scrollbar -mx-5 mt-10 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 lg:mx-0 lg:grid lg:grid-cols-4 lg:overflow-visible lg:px-0 lg:pb-0">
           {projects.map((p, i) => (
             <motion.div
               key={p.id}
+              className="w-[78%] shrink-0 snap-start sm:w-[44%] lg:w-auto"
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
@@ -35,29 +37,29 @@ export function Projects() {
             >
               <Link
                 href={`/projects/${p.id}`}
-                className="group flex h-full flex-col overflow-hidden rounded-[28px] bg-white transition-transform duration-500 motion-safe:hover:-translate-y-1 motion-safe:hover:scale-[1.01]"
+                className="group flex h-full flex-col overflow-hidden rounded-3xl bg-white transition-transform duration-500 motion-safe:hover:-translate-y-1 motion-safe:hover:scale-[1.01]"
               >
-                <div className="relative h-56 overflow-hidden sm:h-60">
+                <div className="relative aspect-[16/10] overflow-hidden">
                   <div className="absolute inset-0 transition-transform duration-[1200ms] ease-out motion-safe:group-hover:scale-105">
-                    <ProjectCover project={p} sizes="(max-width: 768px) 100vw, 33vw" />
+                    <ProjectCover project={p} sizes="(max-width: 640px) 80vw, (max-width: 1024px) 45vw, 300px" />
                   </div>
-                  <div className="absolute left-4 top-4">
+                  <div className="absolute left-3 top-3">
                     <StatusPill status={p.status} />
                   </div>
                 </div>
-                <div className="flex flex-1 flex-col p-6 sm:p-7">
+                <div className="flex flex-1 flex-col p-5">
                   {p.period && <p className="text-xs font-semibold uppercase tracking-wide text-subtle">{p.period}</p>}
-                  <h3 className="mt-1.5 text-2xl font-semibold tracking-display text-ink">{p.title}</h3>
-                  <p className="mt-2 text-[15px] leading-snug text-muted">{p.tagline}</p>
-                  <div className="mt-5 flex flex-wrap gap-1.5">
-                    {p.stack.slice(0, 3).map((t) => (
+                  <h3 className="mt-1 text-lg font-semibold leading-snug tracking-display text-ink">{p.title}</h3>
+                  <p className="mt-1.5 line-clamp-2 text-sm leading-snug text-muted">{p.tagline}</p>
+                  <div className="mt-4 flex flex-wrap gap-1.5">
+                    {p.stack.slice(0, 2).map((t) => (
                       <TechBadge key={t} name={t} />
                     ))}
-                    {p.stack.length > 3 && (
-                      <span className="self-center pl-1 text-[13px] text-subtle">+{p.stack.length - 3}</span>
+                    {p.stack.length > 2 && (
+                      <span className="self-center pl-1 text-[13px] text-subtle">+{p.stack.length - 2}</span>
                     )}
                   </div>
-                  <span className="mt-auto pt-6 text-[17px] text-accent underline-offset-4 group-hover:underline">Learn more <span aria-hidden="true">→</span></span>
+                  <span className="mt-auto pt-4 text-[15px] text-accent underline-offset-4 group-hover:underline">Learn more <span aria-hidden="true">→</span></span>
                 </div>
               </Link>
             </motion.div>
