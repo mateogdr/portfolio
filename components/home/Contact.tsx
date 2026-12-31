@@ -1,37 +1,21 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
-import { Send, Github, Linkedin, Mail, CheckCircle } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { Send, CheckCircle } from "lucide-react";
 import { personalInfo } from "@/lib/data";
 import { Button } from "@/components/ui/Button";
-import { FadeIn, StaggerContainer, StaggerItem } from "@/components/animations/FadeIn";
+import { FadeIn } from "@/components/animations/FadeIn";
 import { cn } from "@/lib/utils";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { StatusBadge } from "@/components/ui/Badge";
+import { CVModal } from "@/components/home/CVModal";
+import { CVSheet } from "@/components/home/CVSheet";
 
-const socialLinks = [
-  {
-    label: "GitHub",
-    value: "@mateogdr",
-    href: personalInfo.github,
-    icon: Github,
-    description: "Code & open source",
-  },
-  {
-    label: "LinkedIn",
-    value: "Mateo Garrido",
-    href: personalInfo.linkedin,
-    icon: Linkedin,
-    description: "Professional profile",
-  },
-  {
-    label: "Email",
-    value: personalInfo.email,
-    href: `mailto:${personalInfo.email}`,
-    icon: Mail,
-    description: "Best way to reach me",
-  },
+const links = [
+  { label: "Email", value: personalInfo.email, href: `mailto:${personalInfo.email}` },
+  { label: "LinkedIn", value: "Mateo Garrido", href: personalInfo.linkedin },
+  { label: "GitHub", value: "@mateogdr", href: personalInfo.github },
 ];
 
 type FormState = "idle" | "loading" | "success" | "error";
@@ -44,6 +28,7 @@ interface FormData {
 
 export function Contact() {
   const [formState, setFormState] = useState<FormState>("idle");
+  const [cvOpen, setCvOpen] = useState(false);
   const [form, setForm] = useState<FormData>({ name: "", email: "", message: "" });
 
   const handleChange = (
@@ -78,8 +63,8 @@ export function Contact() {
   return (
     <section id="contact" className="scroll-mt-12 bg-paper py-24 sm:py-32">
       <div className="mx-auto grid max-w-[1024px] gap-12 px-5 lg:grid-cols-2 lg:gap-14">
-        {/* Left: heading + socials */}
-        <div>
+        {/* Left: heading, CV and links */}
+        <div className="flex flex-col">
           <FadeIn>
             <Eyebrow index="05">Contact</Eyebrow>
             <h2 className="mt-3 text-4xl font-semibold tracking-display text-ink sm:text-[56px] sm:leading-[1.07]">
@@ -97,32 +82,35 @@ export function Contact() {
             </div>
           </FadeIn>
 
-          <StaggerContainer className="space-y-3">
-            {socialLinks.map((link) => {
-              const Icon = link.icon;
-              return (
-                <StaggerItem key={link.label}>
-                  <a
-                    href={link.href}
-                    target={link.href.startsWith("mailto") ? undefined : "_blank"}
-                    rel="noopener noreferrer"
-                    className="group flex items-center gap-4 rounded-2xl bg-frost p-4 transition-colors hover:bg-pebble"
-                  >
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white">
-                      <Icon size={16} className="text-ink transition-colors group-hover:text-accent" aria-hidden="true" />
+          {/* CV preview, with the contact links next to it */}
+          <FadeIn delay={0.15} className="lg:mt-auto">
+            <div id="cv" className="grid scroll-mt-20 items-center gap-14 pt-4 sm:grid-cols-[220px_1fr] sm:gap-12">
+              <CVSheet onOpen={() => setCvOpen(true)} />
+              <div>
+                <Button href="/cv.pdf" external variant="primary" size="lg">
+                  Download CV
+                </Button>
+                <p className="mt-3 text-sm text-subtle">Last updated: Nov 2026</p>
+                <dl className="mt-7 space-y-4">
+                  {links.map((link) => (
+                    <div key={link.label}>
+                      <dt className="text-[13px] text-muted">{link.label}</dt>
+                      <dd>
+                        <a
+                          href={link.href}
+                          target={link.href.startsWith("mailto") ? undefined : "_blank"}
+                          rel="noopener noreferrer"
+                          className="text-[17px] text-accent hover:underline"
+                        >
+                          {link.value}
+                        </a>
+                      </dd>
                     </div>
-                    <div>
-                      <p className="text-[15px] font-semibold text-ink">
-                        {link.label}
-                      </p>
-                      <p className="text-[13px] text-muted">{link.description}</p>
-                    </div>
-                    <p className="ml-auto text-[13px] text-accent sm:text-[15px]">{link.value}</p>
-                  </a>
-                </StaggerItem>
-              );
-            })}
-          </StaggerContainer>
+                  ))}
+                </dl>
+              </div>
+            </div>
+          </FadeIn>
         </div>
 
         {/* Right: contact form */}
@@ -265,6 +253,7 @@ export function Contact() {
           </div>
         </FadeIn>
       </div>
+      <AnimatePresence>{cvOpen && <CVModal onClose={() => setCvOpen(false)} />}</AnimatePresence>
     </section>
   );
 }

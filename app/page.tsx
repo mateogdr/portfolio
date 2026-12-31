@@ -5,7 +5,6 @@ import { About } from "@/components/home/About";
 import { BicimadStory } from "@/components/home/BicimadStory";
 import { Projects } from "@/components/home/Projects";
 import { Education } from "@/components/home/Education";
-import { CVBlock } from "@/components/home/CVBlock";
 import { Contact } from "@/components/home/Contact";
 
 export default function Home() {
@@ -18,7 +17,6 @@ export default function Home() {
         <BicimadStory />
         <Projects />
         <Education />
-        <CVBlock />
         <Contact />
       </main>
       <Footer />
