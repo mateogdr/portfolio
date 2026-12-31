@@ -1,162 +1,82 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
-/** Site palette, mirrored from tailwind.config.ts for next/og images. */
-export const og = {
-  paper: "#ffffff",
-  frost: "#f5f5f7",
-  line: "#d2d2d7",
-  ink: "#1d1d1f",
-  muted: "#68686d",
-  subtle: "#707075",
-  accent: "#533afd",
-  accentSoft: "#8b7bff",
-} as const;
-
-/** Inter (the site's fallback for SF Pro) and JetBrains Mono, bundled in assets/fonts. */
+/** Mona Sans, the site's typeface, bundled in assets/fonts (the medium weight is the wide one of the headings). */
 export async function loadFonts() {
-  const dir = join(process.cwd(), "assets/fonts");
-  const [inter400, inter600, mono400] = await Promise.all([
-    readFile(join(dir, "inter-latin-400-normal.woff")),
-    readFile(join(dir, "inter-latin-600-normal.woff")),
-    readFile(join(dir, "jetbrains-mono-latin-400-normal.woff")),
-  ]);
-  return [
-    { name: "Inter", data: inter400, weight: 400 as const, style: "normal" as const },
-    { name: "Inter", data: inter600, weight: 600 as const, style: "normal" as const },
-    { name: "JetBrains Mono", data: mono400, weight: 400 as const, style: "normal" as const },
-  ];
+  const font = async (weight: 400 | 500) => ({
+    name: "Mona Sans",
+    data: await readFile(join(process.cwd(), `assets/fonts/mona-sans-${weight}.woff`)),
+    weight,
+    style: "normal" as const,
+  });
+  return Promise.all([font(400), font(500)]);
 }
 
-/** "MG" on the accent colour; used by the favicon, Apple icon and OG images. */
-export function Monogram({ size, radius }: { size: number; radius: number }) {
+/** An image of assets/og, or nothing if the project has none yet. */
+async function loadPicture(name: string) {
+  const file = await readFile(join(process.cwd(), "assets/og", `${name}.png`)).catch(() => null);
+  return file && `data:image/png;base64,${file.toString("base64")}`;
+}
+
+const base = {
+  width: "100%",
+  height: "100%",
+  display: "flex",
+  position: "relative",
+  background: "#000",
+  color: "#a1a1a8",
+  fontFamily: "Mona Sans",
+} as const;
+const heading = { display: "flex", color: "#f5f5f7", fontWeight: 500, letterSpacing: "-0.03em", lineHeight: 1.05 } as const;
+
+/** 1200×630, home: the name and the open block. */
+export async function homeCard({ title, subtitle, footer }: { title: string; subtitle: string; footer: string }) {
+  const block = await loadPicture("home");
   return (
-    <div
-      style={{
-        width: size,
-        height: size,
-        borderRadius: radius,
-        background: og.accent,
-        color: "#ffffff",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        fontFamily: "Inter",
-        fontWeight: 600,
-        fontSize: size * 0.46,
-        letterSpacing: "-0.04em",
-      }}
-    >
-      MG
+    <div style={base}>
+      {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
+      {block && <img src={block} width={545} height={630} style={{ position: "absolute", right: 24, top: 0 }} />}
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "space-between",
+          padding: "80px 0 72px 72px",
+          width: 660,
+        }}
+      >
+        <div style={{ display: "flex", flexDirection: "column" }}>
+          <div style={{ ...heading, fontSize: 74 }}>{title}</div>
+          <div style={{ display: "flex", marginTop: 28, fontSize: 30, lineHeight: 1.4, maxWidth: 520 }}>{subtitle}</div>
+        </div>
+        <div style={{ display: "flex", fontSize: 26, color: "#f5f5f7" }}>{footer}</div>
+      </div>
     </div>
   );
 }
 
-/**
- * 1200×630 card in the site's style: white canvas, soft indigo glow, mono
- * eyebrow, large title, muted subtitle and a footer.
- */
-export function OgCard({
-  eyebrow,
+/** 1200×630, project: its title over its technical drawing (assets/og/<id>.png). */
+export async function projectCard({
+  id,
   title,
   subtitle,
   footer,
-  aside,
 }: {
-  eyebrow: string;
+  id: string;
   title: string;
   subtitle: string;
   footer: string;
-  aside?: React.ReactNode;
 }) {
+  const plan = await loadPicture(id);
   return (
-    <div
-      style={{
-        width: "100%",
-        height: "100%",
-        display: "flex",
-        position: "relative",
-        background: og.paper,
-        fontFamily: "Inter",
-        color: og.ink,
-      }}
-    >
-      {/* Indigo glow (solid stops: next/og renders translucent gradients poorly) */}
-      <div
-        style={{
-          position: "absolute",
-          right: -260,
-          bottom: -340,
-          width: 1000,
-          height: 820,
-          display: "flex",
-          backgroundImage: "radial-gradient(circle at center, #e3ddff 0%, #f0edff 35%, #ffffff 70%)",
-        }}
-      />
-
-      <div
-        style={{
-          position: "relative",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          width: "100%",
-          height: "100%",
-          padding: "72px 80px",
-        }}
-      >
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-          <div
-            style={{
-              display: "flex",
-              fontFamily: "JetBrains Mono",
-              fontSize: 22,
-              letterSpacing: "0.08em",
-              textTransform: "uppercase",
-              color: og.subtle,
-            }}
-          >
-            <span style={{ color: og.accent }}>MG</span>
-            <span style={{ margin: "0 14px" }}>—</span>
-            <span>{eyebrow}</span>
-          </div>
-          <Monogram size={64} radius={16} />
-        </div>
-
-        <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 48 }}>
-          <div style={{ display: "flex", flexDirection: "column", maxWidth: aside ? 660 : 1040 }}>
-            <div
-              style={{
-                display: "flex",
-                fontSize: aside ? 64 : title.length > 24 ? 72 : 88,
-                fontWeight: 600,
-                letterSpacing: "-0.035em",
-                lineHeight: 1.04,
-              }}
-            >
-              {title}
-            </div>
-            <div style={{ display: "flex", marginTop: 20, fontSize: aside ? 28 : 32, color: og.muted, lineHeight: 1.3 }}>
-              {subtitle}
-            </div>
-          </div>
-          {aside}
-        </div>
-
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            borderTop: `1px solid ${og.line}`,
-            paddingTop: 24,
-            fontSize: 22,
-            color: og.subtle,
-          }}
-        >
-          <span>{footer}</span>
-          <span style={{ color: og.accent }}>Madrid, Spain</span>
-        </div>
+    <div style={{ ...base, flexDirection: "column", justifyContent: "space-between", padding: "52px 64px 48px" }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
+        <div style={{ ...heading, fontSize: 60 }}>{title}</div>
+        <div style={{ display: "flex", fontSize: 24, paddingBottom: 6 }}>{footer}</div>
       </div>
+      <div style={{ display: "flex", fontSize: 26 }}>{subtitle}</div>
+      {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
+      {plan && <img src={plan} width={1072} height={370} />}
     </div>
   );
 }

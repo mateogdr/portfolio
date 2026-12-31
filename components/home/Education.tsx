@@ -1,97 +1,81 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useScroll, useSpring } from "framer-motion";
+import { useEffect, useState } from "react";
 import { timeline } from "@/lib/data";
-import type { TimelineItem } from "@/types";
-import { cn } from "@/lib/utils";
-import { FadeIn } from "@/components/animations/FadeIn";
-import { Eyebrow } from "@/components/ui/Eyebrow";
 
-const groups: { label: string; types: TimelineItem["type"][] }[] = [
-  { label: "Education", types: ["education", "achievement"] },
-  { label: "Certificates & courses", types: ["course"] },
-];
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const START = Date.UTC(2024, 8, 1); // Sep 2024
+const END = Date.UTC(2028, 6, 1); // end of Jun 2028
+const at = (t: number) => Math.min(100, Math.max(0, ((t - START) / (END - START)) * 100));
+/** "Nov 2026" → timestamp of mid-month. */
+const parse = (period: string) => {
+  const [m, y] = period.split(" ");
+  return Date.UTC(Number(y), MONTHS.indexOf(m), 15);
+};
 
-/** Connector between two dots: an accent line that draws itself as the entry scrolls past. */
-function Connector() {
-  const ref = useRef<HTMLSpanElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.8", "end 0.55"] });
-  const scaleY = useSpring(scrollYProgress, { stiffness: 120, damping: 24 });
+const degree = timeline.find((t) => t.current)!;
+const courses = timeline.filter((t) => t.type === "course").sort((a, b) => parse(a.period) - parse(b.period));
+
+/** The degree as a track filled up to today, with the certificates on it. */
+export function Education({ builtAt }: { builtAt: number }) {
+  // Rendered with the build date, then corrected to the visitor's date.
+  const [now, setNow] = useState(builtAt);
+  useEffect(() => setNow(Date.now()), []);
+  const done = at(now);
+
   return (
-    <span ref={ref} className="relative mt-2 w-px flex-1 bg-line">
-      <motion.span
-        style={{ scaleY }}
-        className="absolute inset-y-0 -left-[0.5px] w-[2px] origin-top rounded-full bg-accent motion-reduce:![transform:none]"
-      />
-    </span>
-  );
-}
+    <section id="education" className="bp-shell pt-32 lg:pt-48">
+      <div className="grid gap-10 lg:grid-cols-[1fr_1.7fr] lg:gap-20">
+        <h2 className="bp-heading">Education</h2>
+        <div>
+          <h3 className="bp-title flex flex-wrap items-center gap-x-5 gap-y-2">
+            {degree.title}
+            <span className="inline-flex items-center gap-2 text-[15px] tracking-normal">
+              <span className="h-2 w-2 rounded-full bg-beam" aria-hidden="true" />
+              Current
+            </span>
+          </h3>
+          <p className="mt-3 text-[19px] text-silk">{degree.organization}</p>
+          <p className="mt-4 max-w-[66ch] text-pretty text-[17px] leading-[1.65]">{degree.description}</p>
 
-function Entry({ item, index, last }: { item: TimelineItem; index: number; last: boolean }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, x: -24, filter: "blur(6px)" }}
-      whileInView={{ opacity: 1, x: 0, filter: "blur(0px)" }}
-      viewport={{ once: true, margin: "-40px" }}
-      transition={{ duration: 0.5, delay: index * 0.08 }}
-      className="relative flex gap-5"
-    >
-      <div className="relative flex flex-col items-center pt-[7px]">
-        <span
-          className={cn(
-            "relative z-10 flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full",
-            item.current ? "bg-accent/15" : "bg-pebble",
-          )}
-        >
-          <span className={cn("h-2 w-2 rounded-full", item.current ? "animate-pulse-dot bg-accent" : "bg-subtle")} />
-        </span>
-        {!last && <Connector />}
-      </div>
+          {/* The degree as a dimension line, filled up to today; a tick for each certificate. */}
+          <div className="mt-14" aria-hidden="true">
+            <div className="relative h-6">
+              <span className="absolute inset-x-0 top-1/2 h-px bg-[#54555c]" />
+              <span className="absolute left-0 top-0 h-full w-px bg-[#8d8e96]" />
+              <span className="absolute right-0 top-0 h-full w-px bg-[#8d8e96]" />
+              <span className="absolute left-0 top-1/2 h-0.5 -translate-y-1/2 bg-beam" style={{ width: `${done}%` }} />
+              {courses.map((c) => (
+                <span
+                  key={c.id}
+                  className="absolute top-1/2 h-3 w-px -translate-y-1/2 bg-silk"
+                  style={{ left: `${at(parse(c.period))}%` }}
+                />
+              ))}
+              <span className="absolute top-0 h-full w-0.5 -translate-x-1/2 bg-beam" style={{ left: `${done}%` }} />
+            </div>
+            <div className="relative mt-3 flex justify-between text-[15px]">
+              <span>Sep 2024</span>
+              <span className="absolute -translate-x-1/2 text-silk" style={{ left: `${done}%` }}>
+                Today
+              </span>
+              <span>Jun 2028</span>
+            </div>
+          </div>
 
-      <div className={cn("flex-1", last ? "pb-0" : "pb-10")}>
-        <p className="text-sm text-subtle">{item.period}</p>
-        <div className="mt-1 flex flex-wrap items-center gap-2">
-          <h3 className="text-[21px] font-semibold tracking-display text-ink">{item.title}</h3>
-          {item.current && (
-            <span className="rounded-full bg-accent-wash px-2.5 py-0.5 text-xs font-medium text-accent">Current</span>
-          )}
-        </div>
-        <p className="mt-0.5 text-[15px] text-muted">
-          {item.organization}
-          {item.location && <span> · {item.location}</span>}
-        </p>
-        <p className="mt-2 text-[15px] leading-relaxed text-muted">{item.description}</p>
-      </div>
-    </motion.div>
-  );
-}
-
-export function Education() {
-  return (
-    <section id="education" className="scroll-mt-12 bg-paper py-24 sm:py-32">
-      <div className="mx-auto max-w-[980px] px-5">
-        <FadeIn>
-          <Eyebrow index="04">Background</Eyebrow>
-          <h2 className="mt-3 text-4xl font-semibold tracking-display text-ink sm:text-[56px] sm:leading-[1.07]">
-            Education &amp; certificates.
-          </h2>
-          <p className="mt-4 text-[21px] font-light text-muted">What I&apos;m studying and what I&apos;ve learned along the way.</p>
-        </FadeIn>
-
-        <div className="mt-14 grid gap-14 md:grid-cols-2 md:gap-12">
-          {groups.map((g) => {
-            const items = timeline.filter((i) => g.types.includes(i.type));
-            if (!items.length) return null;
-            return (
-              <div key={g.label}>
-                <p className="mb-6 border-b border-line pb-3 text-[17px] font-semibold text-ink">{g.label}</p>
-                {items.map((item, i) => (
-                  <Entry key={item.id} item={item} index={i} last={i === items.length - 1} />
-                ))}
-              </div>
-            );
-          })}
+          <ul className="mt-14 grid gap-9 md:grid-cols-3">
+            {courses.map((c) => (
+              <li key={c.id}>
+                <p className="text-[15px]">{c.period}</p>
+                <h3 className="mt-2 text-pretty text-[19px] font-medium leading-snug text-silk">
+                  {c.title.replace(" · ", ", ")}
+                </h3>
+                <p className="mt-2 text-[15px] leading-relaxed">
+                  {c.organization}. {c.description}
+                </p>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

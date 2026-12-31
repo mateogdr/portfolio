@@ -1,13 +1,9 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { cn } from "@/lib/utils";
 import Link from "next/link";
+import { cn } from "@/lib/utils";
 
 interface ButtonProps {
   children: React.ReactNode;
-  variant?: "primary" | "secondary" | "ghost";
-  size?: "sm" | "md" | "lg";
+  size?: "sm" | "md";
   href?: string;
   external?: boolean;
   onClick?: () => void;
@@ -15,26 +11,17 @@ interface ButtonProps {
   disabled?: boolean;
   type?: "button" | "submit";
   icon?: React.ReactNode;
-  iconPosition?: "left" | "right";
   /** Accessible name; should start with the visible text. */
   ariaLabel?: string;
 }
 
-const variants = {
-  primary: "bg-ink text-white border border-ink hover:bg-black hover:border-black",
-  secondary: "bg-white text-ink border border-line hover:border-subtle hover:bg-frost",
-  ghost: "bg-transparent text-accent border border-transparent hover:underline underline-offset-4",
-};
-
 const sizes = {
-  sm: "px-3.5 py-1.5 text-sm gap-1.5",
-  md: "px-4 py-2 text-[15px] gap-1.5",
-  lg: "px-5 py-2.5 text-[17px] gap-2",
+  sm: "min-h-10 px-[18px] text-sm gap-1.5",
+  md: "min-h-12 px-6 text-[17px] gap-2",
 };
 
 export function Button({
   children,
-  variant = "primary",
   size = "md",
   href,
   external,
@@ -43,64 +30,42 @@ export function Button({
   disabled,
   type = "button",
   icon,
-  iconPosition = "right",
   ariaLabel,
 }: ButtonProps) {
-  const baseClasses = cn(
-    "inline-flex items-center justify-center group font-medium rounded-lg transition-all duration-150 ease-in-out cursor-pointer select-none whitespace-nowrap",
-    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2",
-    "disabled:opacity-50 disabled:cursor-not-allowed",
-    variants[variant],
+  const classes = cn(
+    "inline-flex select-none items-center justify-center whitespace-nowrap rounded-full bg-silk font-medium tracking-[-0.01em] text-black transition-colors duration-500 hover:bg-[#cfdcfb]",
+    "disabled:cursor-not-allowed disabled:opacity-60",
     sizes[size],
     className,
   );
-
   const content = (
     <>
-      {icon && iconPosition === "left" && (
-        <span className="shrink-0" aria-hidden="true">{icon}</span>
+      {icon && (
+        <span className="shrink-0" aria-hidden="true">
+          {icon}
+        </span>
       )}
       {children}
-      {icon && iconPosition === "right" && (
-        <span className="shrink-0 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">{icon}</span>
-      )}
     </>
   );
 
-  if (href) {
-    if (external) {
-      return (
-        <motion.a
-          href={href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={baseClasses}
-          aria-label={ariaLabel}
-          whileTap={{ scale: 0.97 }}
-        >
-          {content}
-        </motion.a>
-      );
-    }
+  if (href && external) {
     return (
-      <motion.div whileTap={{ scale: 0.97 }}>
-        <Link href={href} className={baseClasses} aria-label={ariaLabel}>
-          {content}
-        </Link>
-      </motion.div>
+      <a href={href} target="_blank" rel="noopener noreferrer" className={classes} aria-label={ariaLabel}>
+        {content}
+      </a>
     );
   }
-
+  if (href) {
+    return (
+      <Link href={href} className={classes} aria-label={ariaLabel}>
+        {content}
+      </Link>
+    );
+  }
   return (
-    <motion.button
-      type={type}
-      onClick={onClick}
-      disabled={disabled}
-      className={baseClasses}
-          aria-label={ariaLabel}
-      whileTap={{ scale: 0.97 }}
-    >
+    <button type={type} onClick={onClick} disabled={disabled} className={classes} aria-label={ariaLabel}>
       {content}
-    </motion.button>
+    </button>
   );
 }

@@ -1,27 +1,20 @@
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
-import { Hero } from "@/components/home/Hero";
 import { About } from "@/components/home/About";
-import { BicimadStory } from "@/components/home/BicimadStory";
-import { Projects } from "@/components/home/Projects";
-import { Education } from "@/components/home/Education";
-import { CVBlock } from "@/components/home/CVBlock";
 import { Contact } from "@/components/home/Contact";
+import { Education } from "@/components/home/Education";
+import { Hero } from "@/components/home/Hero";
+import { Projects } from "@/components/home/Projects";
 
 export default function Home() {
   return (
-    <>
-      <Navbar />
-      <main>
-        <Hero />
-        <About />
-        <BicimadStory />
-        <Projects />
-        <Education />
-        <CVBlock />
-        <Contact />
-      </main>
-      <Footer />
-    </>
+    <main>
+      <Hero />
+      <Projects />
+      <About />
+      <Education builtAt={Date.now()} />
+      <Contact />
+      <noscript>
+        <style>{`.bp-hero{height:100svh}.bp-plan[data-drawn]{height:auto}`}</style>
+      </noscript>
+    </main>
   );
 }

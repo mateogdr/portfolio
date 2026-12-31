@@ -1,21 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Mona_Sans } from "next/font/google";
 import "./globals.css";
+import { Footer } from "@/components/layout/Footer";
+import { Header } from "@/components/layout/Header";
 import { MotionProvider } from "@/components/MotionProvider";
 import { personalInfo } from "@/lib/data";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-  display: "swap",
-});
+const mona = Mona_Sans({ subsets: ["latin"], axes: ["wdth"], variable: "--font-mona", display: "swap" });
 
 export const metadata: Metadata = {
   // Absolute base for OG image and icon URLs.
@@ -28,6 +20,7 @@ export const metadata: Metadata = {
     "data engineering",
     "data science",
     "machine learning",
+    "AI tools",
     "Python",
     "SQL",
     "ETSIT-UPM",
@@ -55,19 +48,19 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
-  colorScheme: "light",
+  themeColor: "#000000",
+  colorScheme: "dark",
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${mono.variable}`}>
-      <body className="bg-paper font-sans text-ink antialiased">
-        <MotionProvider>{children}</MotionProvider>
+    <html lang="en" className={mona.variable}>
+      <body className="bg-black font-sans text-ash antialiased">
+        <MotionProvider>
+          <Header />
+          {children}
+          <Footer />
+        </MotionProvider>
       </body>
     </html>
   );

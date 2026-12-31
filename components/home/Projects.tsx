@@ -1,75 +1,102 @@
 "use client";
 
+import { useCallback, useRef } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { hasPlan, Plan } from "@/components/plan";
+import { LightCard } from "@/components/ui/LightCard";
+import { RichText } from "@/components/ui/RichText";
 import { projects } from "@/lib/data";
-import { TechBadge } from "@/components/ui/Badge";
-import { FadeIn } from "@/components/animations/FadeIn";
-import { Eyebrow } from "@/components/ui/Eyebrow";
-import { ProjectCover, StatusPill } from "@/components/projects/ProjectCover";
-import { Tilt } from "@/components/effects/Tilt";
+import { useScrub } from "@/lib/useScrub";
+import type { Project } from "@/types";
 
-const EASE: [number, number, number, number] = [0.21, 0.47, 0.32, 0.98];
+/** What to read next to the problem: the known limitation, the results or the key facts, whichever the project has. */
+function secondCard({ details = [], results, metrics = [] }: Project): { title: string; items: string[] } {
+  const limitation = details.find((d) => d.startsWith("Known limitation"));
+  if (limitation) {
+    const [title, text] = limitation.split(/: (.*)/);
+    return { title, items: [text[0].toUpperCase() + text.slice(1)] };
+  }
+  if (results) return { title: "Results", items: results };
+  return { title: "At a glance", items: metrics };
+}
+
+function ProjectPlan({ project }: { project: Project }) {
+  const section = useRef<HTMLElement>(null);
+  useScrub(
+    section,
+    useCallback((p) => section.current?.style.setProperty("--p", p.toFixed(4)), []),
+  );
+  const drawn = hasPlan(project.id);
+  const second = secondCard(project);
+
+  return (
+    <article aria-labelledby={project.id}>
+      <section ref={section} className="bp-plan" data-drawn={drawn || undefined}>
+        <div data-pin className="bp-plan-pin">
+          <div className="bp-shell">
+            <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+              <div>
+                <h2 id={project.id} className="bp-heading">
+                  {project.title}
+                </h2>
+                <p className="mt-4 max-w-[36ch] text-pretty text-[17px] leading-[1.5] lg:max-w-none lg:text-[21px]">
+                  {project.tagline}
+                </p>
+              </div>
+              <div className="flex shrink-0 items-center gap-7">
+                <Link href={`/projects/${project.id}`} className="bp-button" aria-label={`Read more about ${project.title}`}>
+                  Read more
+                </Link>
+                {project.githubUrl && (
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="bp-link"
+                    aria-label={`Code of ${project.title} on GitHub (opens in a new tab)`}
+                  >
+                    Code
+                  </a>
+                )}
+              </div>
+            </div>
+            {drawn && (
+              <div data-track className="mt-14 lg:mt-[clamp(2rem,7svh,4.5rem)]">
+                <Plan id={project.id} />
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      <div className="bp-shell grid gap-5 pb-10 pt-20 lg:grid-cols-12 lg:pb-24 lg:pt-6">
+        <LightCard className="lg:col-span-7">
+          <h3 className="bp-subheading">The problem</h3>
+          <p className="mt-4 text-pretty text-[17px] leading-[1.6]">
+            <RichText text={project.problem} />
+          </p>
+        </LightCard>
+        <LightCard className="lg:col-span-5">
+          <h3 className="bp-subheading">{second.title}</h3>
+          <div className="mt-4 space-y-3 text-pretty text-[17px] leading-[1.6]">
+            {second.items.map((item) => (
+              <p key={item}>
+                <RichText text={item.replace(" · ", ", ")} />
+              </p>
+            ))}
+          </div>
+        </LightCard>
+      </div>
+    </article>
+  );
+}
 
 export function Projects() {
   return (
-    <section id="projects" className="scroll-mt-12 bg-frost py-20 sm:py-28">
-      <div className="mx-auto max-w-[1180px] px-5">
-        <FadeIn>
-          <Eyebrow index="03" className="text-center">Projects</Eyebrow>
-          <h2 className="mt-3 text-center text-4xl font-semibold tracking-display text-ink sm:text-[56px] sm:leading-[1.07]">
-            What I&apos;ve built.
-          </h2>
-          <p className="mx-auto mt-4 max-w-xl text-center text-[21px] font-light leading-snug text-muted">
-            Data, machine learning and full-stack projects, each one built end to end.
-          </p>
-        </FadeIn>
-
-        {/* All projects side by side: 4 across on desktop, a swipeable row on tablet and mobile. */}
-        <div className="no-scrollbar -mx-5 mt-10 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 lg:mx-0 lg:grid lg:grid-cols-4 lg:overflow-visible lg:px-0 lg:pb-0">
-          {projects.map((p, i) => (
-            <motion.div
-              key={p.id}
-              className="w-[78%] shrink-0 snap-start sm:w-[44%] lg:w-auto"
-              initial={{ opacity: 0, y: 60, rotateX: 18, scale: 0.94 }}
-              whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
-              style={{ transformPerspective: 1000, transformOrigin: "50% 100%" }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.7, delay: i * 0.12, ease: EASE }}
-            >
-              <Tilt max={7} className="h-full">
-              <Link
-                href={`/projects/${p.id}`}
-                className="group flex h-full flex-col overflow-hidden rounded-3xl bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-shadow duration-500 hover:shadow-[0_30px_60px_-24px_rgba(29,20,120,0.35)]"
-              >
-                <div className="relative aspect-[16/10] overflow-hidden">
-                  <div className="absolute inset-0 transition-transform duration-[1200ms] ease-out motion-safe:group-hover:scale-105">
-                    <ProjectCover project={p} sizes="(max-width: 640px) 80vw, (max-width: 1024px) 45vw, 300px" />
-                  </div>
-                  <div className="absolute left-3 top-3">
-                    <StatusPill status={p.status} />
-                  </div>
-                </div>
-                <div className="flex flex-1 flex-col p-5">
-                  {p.period && <p className="text-xs font-semibold uppercase tracking-wide text-subtle">{p.period}</p>}
-                  <h3 className="mt-1 text-lg font-semibold leading-snug tracking-display text-ink">{p.title}</h3>
-                  <p className="mt-1.5 line-clamp-2 text-sm leading-snug text-muted">{p.tagline}</p>
-                  <div className="mt-4 flex flex-wrap gap-1.5">
-                    {p.stack.slice(0, 2).map((t) => (
-                      <TechBadge key={t} name={t} />
-                    ))}
-                    {p.stack.length > 2 && (
-                      <span className="self-center pl-1 text-[13px] text-subtle">+{p.stack.length - 2}</span>
-                    )}
-                  </div>
-                  <span className="mt-auto pt-4 text-[15px] text-accent underline-offset-4 group-hover:underline">Learn more <span aria-hidden="true">→</span></span>
-                </div>
-              </Link>
-              </Tilt>
-            </motion.div>
-          ))}
-        </div>
-      </div>
-    </section>
+    <div id="projects" className="bp-projects">
+      {projects.map((p) => (
+        <ProjectPlan key={p.id} project={p} />
+      ))}
+    </div>
   );
 }

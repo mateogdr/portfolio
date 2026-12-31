@@ -1,17 +1,16 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, ExternalLink, Github, Zap } from "lucide-react";
 import { TripsChart } from "@/components/charts/TripsChart";
 import { ModelChart } from "@/components/charts/ModelChart";
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
-import { TechBadge } from "@/components/ui/Badge";
-import { Button } from "@/components/ui/Button";
+import { hasPlan, Plan } from "@/components/plan";
+import { LightCard } from "@/components/ui/LightCard";
 import { RichText } from "@/components/ui/RichText";
-import { StatusPill } from "@/components/projects/ProjectCover";
+import { BeatModel } from "@/components/projects/BeatModel";
 import { personalInfo, projects } from "@/lib/data";
 import { SITE_NAME } from "@/lib/site";
+import { cn } from "@/lib/utils";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -25,9 +24,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const project = projects.find((p) => p.id === id);
   if (!project) return {};
-  const title = `${project.title} — ${personalInfo.name}`;
+  const title = `${project.title} | ${personalInfo.name}`;
   // First sentence of the overview, without link markup.
-  const description = project.metaDescription ?? project.description.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").split(/(?<=\.)\s/)[0];
+  const description =
+    project.metaDescription ?? project.description.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").split(/(?<=\.)\s/)[0];
   const url = `/projects/${project.id}`;
   return {
     title,
@@ -39,14 +39,27 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-function SidebarBlock({ title, children }: { title: string; children: React.ReactNode }) {
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div>
-      <p className="mb-3 text-[13px] font-semibold text-ink">
-        {title}
-      </p>
-      {children}
-    </div>
+    <section>
+      <h2 className="bp-title">{title}</h2>
+      <div className="mt-5 max-w-[66ch] text-pretty text-[17px] leading-[1.65] lg:text-lg lg:leading-[1.65]">{children}</div>
+    </section>
+  );
+}
+
+function List({ items }: { items: string[] }) {
+  return (
+    <ul className="space-y-5">
+      {items.map((d) => (
+        <li key={d} className="flex gap-5">
+          <span aria-hidden="true" className="mt-[0.8em] h-px w-5 shrink-0 bg-beam" />
+          <span>
+            <RichText text={d} />
+          </span>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -56,180 +69,148 @@ export default async function ProjectPage({ params }: Props) {
   if (index === -1) notFound();
 
   const project = projects[index];
-  const next = projects[(index + 1) % projects.length];
-  const meta = [project.context, project.period].filter(Boolean).join(" · ");
-  // Section numbers follow the sections this project actually has.
-  const sections = [
-    "overview",
-    project.details?.length && "details",
-    project.results?.length && "results",
-    project.id === "bicimad-forecast" && "data",
-  ].filter(Boolean);
-  const num = (id: string) => String(sections.indexOf(id) + 1).padStart(2, "0");
+  const others = projects.filter((p) => p.id !== project.id);
+  const isBicimad = project.id === "bicimad-forecast";
+  const facts = [
+    ["Date", project.period],
+    ["Context", project.context?.replace(" · ", ", ")],
+    ["Built with", project.stack.join(", ")],
+  ].filter((f): f is [string, string] => Boolean(f[1]));
 
   return (
-    <>
-      <Navbar />
-      <main className="relative pb-24 pt-28 md:pt-32">
-        <article className="relative mx-auto max-w-[1024px] px-5">
-          <Link
-            href="/#projects"
-            className="inline-flex items-center gap-1 text-[15px] text-accent underline-offset-4 hover:underline"
-          >
-            <span aria-hidden="true">←</span> All projects
-          </Link>
-
-          {/* Header */}
-          <header className="mt-8 max-w-3xl">
-            <div className="flex flex-wrap items-center gap-3">
-              <StatusPill status={project.status} />
-              {meta && <span className="text-sm text-subtle">{meta}</span>}
+    <main>
+      <article>
+        <header className="bp-shell pt-32 lg:pt-40">
+          <div className="flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+            <div>
+              <h1 className="bp-display">{project.title}</h1>
+              <p className="mt-5 max-w-[44ch] text-pretty text-[19px] leading-[1.45] lg:text-[22px]">{project.tagline}</p>
             </div>
-            <h1 className="mt-5 text-4xl font-semibold tracking-display text-ink sm:text-6xl">
-              {project.title}
-            </h1>
-            <p className="mt-4 text-[21px] font-light text-muted">{project.tagline}</p>
-          </header>
-
-          {/* Body */}
-          <div className="mt-12 grid gap-12 md:grid-cols-[2fr_1fr] md:gap-16">
-            <div className="space-y-12">
-              <section>
-                <h2 className="flex items-center gap-2 text-xl font-semibold tracking-display text-ink"><span className="text-sm font-semibold text-accent">{num("overview")}</span>Overview</h2>
-                <p className="mt-4 text-[17px] leading-relaxed text-muted">
-                  <RichText text={project.description} />
-                </p>
-              </section>
-
-              {project.details && project.details.length > 0 && (
-                <section>
-                  <h2 className="flex items-center gap-2 text-xl font-semibold tracking-display text-ink"><span className="text-sm font-semibold text-accent">{num("details")}</span>What I did</h2>
-                  <ul className="mt-4 space-y-3">
-                    {project.details.map((d) => (
-                      <li key={d} className="flex gap-3 text-[17px] leading-relaxed text-muted">
-                        <span className="mt-[11px] h-1.5 w-1.5 shrink-0 rounded-full bg-accent"> </span>
-                        <span>
-                          <RichText text={d} />
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              )}
-
-              {project.results && project.results.length > 0 && (
-                <section>
-                  <h2 className="flex items-center gap-2 text-xl font-semibold tracking-display text-ink"><span className="text-sm font-semibold text-accent">{num("results")}</span>Results</h2>
-                  <ul className="mt-4 space-y-3">
-                    {project.results.map((r) => (
-                      <li key={r} className="flex gap-3 text-[17px] leading-relaxed text-muted">
-                        <span className="mt-[11px] h-1.5 w-1.5 shrink-0 rounded-full bg-accent"> </span>
-                        <span>
-                          <RichText text={r} />
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              )}
-
-              {project.id === "bicimad-forecast" && (
-                <section>
-                  <h2 className="flex items-center gap-2 text-xl font-semibold tracking-display text-ink">
-                    <span className="text-sm font-semibold text-accent">{num("data")}</span>The data
-                  </h2>
-                  <div className="mt-4 rounded-2xl bg-frost p-4 sm:p-5">
-                    <TripsChart />
-                  </div>
-                  <div className="mt-3 rounded-2xl bg-frost p-4 sm:p-5">
-                    <ModelChart />
-                  </div>
-                </section>
-              )}
-
-              <section className="rounded-2xl bg-frost p-5">
-                <h2 className="text-[13px] font-semibold text-accent">Problem solved</h2>
-                <p className="mt-3 text-sm leading-relaxed text-muted"><RichText text={project.problem} />
-                </p>
-              </section>
+            {(project.githubUrl || project.liveUrl) && (
+              <div className="flex shrink-0 flex-wrap items-center gap-x-7 gap-y-2">
+                {project.liveUrl && (
+                  <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="bp-button">
+                    Open the project
+                  </a>
+                )}
+                {project.githubUrl && (
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={project.liveUrl ? "bp-link" : "bp-button"}
+                  >
+                    Source code on GitHub
+                  </a>
+                )}
+              </div>
+            )}
+          </div>
+          {hasPlan(project.id) && (
+            <div className="mt-16 lg:mt-24">
+              <Plan id={project.id} timed />
             </div>
+          )}
+        </header>
 
-            <aside className="h-fit space-y-8 rounded-2xl bg-frost p-6 md:sticky md:top-24">
-              {project.metrics && project.metrics.length > 0 && (
-                <SidebarBlock title="Highlights">
-                  <ul className="space-y-2.5">
-                    {project.metrics.map((m) => (
-                      <li key={m} className="flex items-start gap-2 text-sm text-muted">
-                        <Zap size={13} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
-                        {m}
-                      </li>
-                    ))}
-                  </ul>
-                </SidebarBlock>
-              )}
+        {project.metrics && project.metrics.length > 0 && (
+          <div className="bp-shell pt-20 lg:pt-28">
+            <LightCard>
+              <ul className="grid gap-5 md:grid-cols-3 md:gap-10">
+                {project.metrics.map((m) => (
+                  <li key={m} className="bp-subheading text-pretty">
+                    {m.replace(" · ", ", ")}
+                  </li>
+                ))}
+              </ul>
+            </LightCard>
+          </div>
+        )}
 
-              <SidebarBlock title="Stack">
-                <div className="flex flex-wrap gap-1.5">
-                  {project.stack.map((tech) => (
-                    <TechBadge key={tech} name={tech} />
-                  ))}
-                </div>
-              </SidebarBlock>
-
-              {(project.githubUrl || project.liveUrl) && (
-                <SidebarBlock title="Links">
-                  <div className="flex flex-wrap gap-2">
-                    {project.liveUrl && (
-                      <Button
-                        href={project.liveUrl}
-                        external
-                        variant="primary"
-                        size="sm"
-                        icon={<ExternalLink size={13} />}
-                      >
-                        Live Demo
-                      </Button>
-                    )}
-                    {project.githubUrl && (
-                      <Button
-                        href={project.githubUrl}
-                        external
-                        variant="secondary"
-                        size="sm"
-                        icon={<Github size={13} />}
-                      >
-                        Source code
-                      </Button>
-                    )}
-                  </div>
-                </SidebarBlock>
-              )}
-            </aside>
+        <div className="bp-shell grid gap-14 pt-20 lg:grid-cols-[1.9fr_1fr] lg:gap-24 lg:pt-28">
+          <div className="space-y-16 lg:space-y-20">
+            <Section title="Overview">
+              <p>
+                <RichText text={project.description} />
+              </p>
+            </Section>
+            <Section title="The problem">
+              <p>
+                <RichText text={project.problem} />
+              </p>
+            </Section>
+            {project.details && project.details.length > 0 && (
+              <Section title="What I did">
+                <List items={project.details} />
+              </Section>
+            )}
+            {project.results && project.results.length > 0 && (
+              <Section title="Results">
+                <List items={project.results} />
+              </Section>
+            )}
           </div>
 
-          {/* Next project */}
-          {next.id !== project.id && (
-            <Link
-              href={`/projects/${next.id}`}
-              className="group mt-20 flex items-center justify-between gap-6 rounded-2xl bg-frost p-6 transition-colors hover:bg-pebble"
-            >
-              <div>
-                <p className="text-[13px] font-semibold text-ink">
-                  Next project
-                </p>
-                <p className="mt-2 text-lg font-medium text-ink">{next.title}</p>
-                <p className="mt-0.5 text-sm text-muted">{next.tagline}</p>
+          <div className="h-fit lg:sticky lg:top-28">
+            <dl className="space-y-6">
+              {facts.map(([k, v]) => (
+                <div key={k}>
+                  <dt className="text-[15px]">{k}</dt>
+                  <dd className="mt-1 text-[17px] leading-snug text-silk">{v}</dd>
+                </div>
+              ))}
+            </dl>
+            {project.image && (
+              <div
+                className={cn(
+                  "relative mt-9 aspect-[16/9] max-w-md overflow-hidden rounded-2xl",
+                  project.imageFit === "logo" && (project.logoBackground === "dark" ? "bg-[#17181b]" : "bg-white"),
+                )}
+              >
+                <Image
+                  src={project.image}
+                  alt=""
+                  fill
+                  sizes="(min-width: 1024px) 400px, 100vw"
+                  className={project.imageFit === "logo" ? "object-contain p-9" : "object-cover brightness-[.8]"}
+                />
               </div>
-              <ArrowRight
-                aria-hidden="true"
-                size={20}
-                className="shrink-0 text-subtle transition-transform duration-200 group-hover:translate-x-1 group-hover:text-accent"
-              />
-            </Link>
-          )}
-        </article>
-      </main>
-      <Footer />
-    </>
+            )}
+          </div>
+        </div>
+
+        {isBicimad && (
+          <div className="bp-shell space-y-5 pt-20 lg:pt-28">
+            <div className="grid gap-5 lg:grid-cols-[1.6fr_1fr]">
+              <LightCard>
+                <h2 className="bp-subheading">Daily BiciMAD trip totals</h2>
+                <p className="mb-6 mt-2 text-[15px]">February 2024 to September 2026. The strong line is the 7-day average.</p>
+                <TripsChart />
+              </LightCard>
+              <LightCard>
+                <h2 className="bp-subheading mb-7">Error of each model</h2>
+                <ModelChart />
+              </LightCard>
+            </div>
+            <BeatModel />
+          </div>
+        )}
+
+        <nav aria-label="Other projects" className="bp-shell pt-24 lg:pt-36">
+          <ul className="grid gap-5 md:grid-cols-3">
+            {others.map((p) => (
+              <li key={p.id}>
+                <LightCard className="h-full">
+                  <Link href={`/projects/${p.id}`} className="bp-subheading after:absolute after:-inset-[clamp(24px,3vw,40px)]">
+                    {p.title}
+                  </Link>
+                  <p className="mt-2 text-pretty text-[15px] leading-relaxed">{p.tagline}</p>
+                </LightCard>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </article>
+    </main>
   );
 }

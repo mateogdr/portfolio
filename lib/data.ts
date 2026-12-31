@@ -4,11 +4,11 @@ export const personalInfo = {
   name: "Mateo Garrido del Río",
   title: "Data Systems Engineering Student",
   subtitle:
-    "Third-year student at ETSIT-UPM building end-to-end data projects in Python and SQL, from collecting and cleaning open data to modelling and evaluating it.",
+    "Third-year Data Systems Engineering student at ETSIT-UPM in Madrid. I build forecasting models and tools for AI assistants, and I want to grow into data platforms and quantitative finance.",
   bio: [
     "I'm a third-year Data Systems Engineering student at ETSIT, Universidad Politécnica de Madrid. My coursework covers relational and NoSQL databases, big data processing, cloud computing, machine learning, and statistical inference and time series.",
-    "I like building data projects end to end: collecting and cleaning open data, joining sources, and modelling it with an evaluation I can trust. Recently I built a daily demand forecast for BiciMAD, Madrid's public bike system, that reaches 8.3% MAPE. Just before that, at the EURIChallenge 2026 hackathon, my team of three built a computer vision system for rehabilitation exercises in 48 hours.",
-    "I'm especially interested in data platforms, machine learning and quantitative finance. Away from the keyboard, I've played tennis for 11 years (5 of them competing) and I've been strength training for 6.",
+    "I like building data projects end to end: collecting and cleaning open data, joining sources, and modelling it with an evaluation I can trust. Recently I built a daily demand forecast for BiciMAD, Madrid's public bike system, with an 8.3% average error when tested on past days with their observed weather. Just before that, at the EURIChallenge 2026 hackathon, my team of three built a computer vision system for rehabilitation exercises in 48 hours.",
+    "I'm especially interested in data platforms, machine learning and quantitative finance.",
   ],
   email: "mategdr@gmail.com",
   github: "https://github.com/mateogdr",
@@ -17,7 +17,11 @@ export const personalInfo = {
   available: true,
 };
 
-export const projects: Project[] = [
+/**
+ * Every project, in display order. A project with `retiredBy` is hidden (home, its page,
+ * sitemap) as soon as a project with that id is added: Mundo Tenis goes when Nasdaq-100 arrives.
+ */
+const allProjects: Project[] = [
   {
     id: "moodle-mcp",
     title: "Moodle MCP",
@@ -53,16 +57,17 @@ export const projects: Project[] = [
     title: "BiciMAD Demand Forecast",
     tagline: "Daily demand forecast for Madrid's public bike system",
     description:
-      "An end-to-end forecasting project that predicts daily BiciMAD trips in Madrid using only open data: EMT trip records, weather and public holidays. The model beats a naive same-weekday-last-week baseline.",
+      "An end-to-end forecasting project that predicts daily BiciMAD trip totals in Madrid using only open data: EMT daily totals, weather and public holidays. The model beats a naive same-weekday-last-week baseline.",
     problem:
       "A random forest can't extrapolate a growing trend. Predicting the ratio to last week's average instead of raw trips fixed it, cutting the error from 9.7% to 8.3% MAPE. Linear regression came close (8.9%); I kept the random forest because it had the lowest error on both MAPE and MAE (4,303 vs 4,470 trips), although the two are practically tied.",
     context: "Personal project",
     period: "Nov 2026",
     details: [
-      "Built a 973-day dataset (Feb 2024 – Sep 2026) joining daily BiciMAD trips from [EMT open data](https://datos.madrid.es/dataset/900043-0-viajes-diario-bicimad/resource/900043-1-viajes-diario-bicimad), [Open-Meteo](https://open-meteo.com) weather and Madrid [holidays](https://pypi.org/project/holidays/).",
+      "Built a 973-day dataset (Feb 2024 – Sep 2026) joining daily BiciMAD trip totals from [EMT open data](https://datos.madrid.es/dataset/900043-0-viajes-diario-bicimad/resource/900043-1-viajes-diario-bicimad), [Open-Meteo](https://open-meteo.com) weather and Madrid [holidays](https://pypi.org/project/holidays/).",
       "Checked the data for gaps, duplicates and nulls before modelling.",
-      "Used a temporal train/test split and lagged features so the model never sees the future.",
-      "Forecast horizon: one day ahead, using lagged features from 7 days before and the previous week's average.",
+      "Split train and test by date and used only past trip counts as features, so no future trips reach the model.",
+      "Forecast horizon: one day ahead, using trip counts from 7 days before and the previous week's average.",
+      "Known limitation: the weather features are the observed weather of the day being predicted, not a weather forecast. The 8.3% is therefore a best case; in live use, with forecast weather, the error would be higher.",
       "Reached 8.3% MAPE against 13.2% for a same-weekday-last-week baseline.",
       "Fixed the random forest's failure to extrapolate the trend by predicting the ratio to last week's average (9.7% → 8.3% MAPE).",
     ],
@@ -75,7 +80,7 @@ export const projects: Project[] = [
     metrics: [
       "8.3% MAPE vs 13.2% baseline",
       "973 days of joined open data",
-      "Temporal split, no leakage",
+      "Tested on 183 later days, with observed weather",
     ],
     status: "completed",
   },
@@ -113,6 +118,7 @@ export const projects: Project[] = [
   },
   {
     id: "mundo-tenis",
+    retiredBy: "nasdaq-100",
     title: "Mundo Tenis",
     tagline: "Full-stack web app to build your own tennis archive",
     description:
@@ -142,6 +148,10 @@ export const projects: Project[] = [
   },
 ];
 
+export const projects: Project[] = allProjects.filter(
+  (p) => !allProjects.some((other) => other.id === p.retiredBy),
+);
+
 export const timeline: TimelineItem[] = [
   // ── Education ─────────────────────────────────────────────────────────────
   {
@@ -163,14 +173,16 @@ export const timeline: TimelineItem[] = [
     organization: "Madrid",
     period: "Oct 2026",
     description: "Official English exam, overall band score 7.0 (C1 level).",
-  },  {
+  },
+  {
     id: "agent-skills",
     type: "course",
     title: "Introduction to Agent Skills",
     organization: "Anthropic",
     period: "Aug 2026",
     description: "10-hour course.",
-  },  {
+  },
+  {
     id: "genai-llms",
     type: "course",
     title: "Introduction to Generative AI through Large Language Models",

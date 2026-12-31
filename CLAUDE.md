@@ -11,3 +11,13 @@
 ## CV
 - Al cambiar `public/cv.pdf`, regenera también la imagen de la vista previa:
   `pdftoppm -png -r 220 -singlefile public/cv.pdf /tmp/cvprev` y convierte `/tmp/cvprev.png` a `public/cv-preview.webp` (ancho ~1800 px). Actualiza `width`/`height` en `components/home/CVModal.tsx` si cambian.
+
+## Proyectos
+- El orden de `lib/data.ts` es el de la web. Mundo Tenis va siempre el último y tiene `retiredBy: "nasdaq-100"`: desaparece solo al añadir un proyecto con ese id.
+- Cada proyecto nuevo necesita su plano técnico en `components/plan/` (versión ancha y versión móvil, registrado en `components/plan/index.tsx`) y su imagen para la tarjeta social (`scripts/og-plans.js`). El plano solo dibuja lo que ya diga `lib/data.ts` o el repositorio del proyecto. Sin plano, el proyecto se muestra solo con texto.
+- BiciMAD: los datos son totales diarios, no viajes individuales, y el 8,3 % se obtiene con la meteorología observada del día, no con una previsión. No lo presentes de otra forma.
+
+## Diseño
+- Fondo negro, un solo color de acento (`beam`, `#7fa8ff`) y una sola tipografía (Mona Sans, ancha en los títulos). Los estilos comunes están en `app/globals.css`.
+- Movimientos lentos, sin rebotes. Con movimiento reducido o sin JavaScript todo se ve completo.
+- El bloque de la portada son fotogramas de Blender: `scripts/block/scene.py` explica cómo volver a generarlos.
