@@ -25,10 +25,10 @@ export function Hero() {
   return (
     // Fills the visible height (the navbar floats over it) and grows if the content needs more.
     // The space above and below the content is the same, so it stays centred.
-    <section className="relative z-10 flex min-h-screen flex-col bg-paper pt-[72px] supports-[height:100svh]:min-h-[100svh]">
+    <section className="relative z-10 flex min-h-screen flex-col bg-frost pt-[72px] supports-[height:100svh]:min-h-[100svh]">
       {/*
        * The colour fills the whole hero. It runs on into the empty top padding of the
-       * About section (pt-20 / sm:pt-28) and fades out there, so there is no edge.
+       * Projects section (pt-20 / sm:pt-28) and fades out there, so there is no edge.
        */}
       <div
         className="pointer-events-none absolute inset-x-0 -bottom-20 top-0 overflow-hidden [mask-image:linear-gradient(to_top,transparent,rgb(0_0_0/0.12)_24px,rgb(0_0_0/0.5)_56px,rgb(0_0_0/0.88)_88px,#000_120px)] sm:-bottom-28 sm:[mask-image:linear-gradient(to_top,transparent,rgb(0_0_0/0.12)_32px,rgb(0_0_0/0.5)_80px,rgb(0_0_0/0.88)_128px,#000_170px)]"
@@ -109,8 +109,8 @@ export function Hero() {
       {/* In the normal flow, so it can never sit on top of the content. */}
       <div className="hero-in relative flex h-[72px] shrink-0 items-center justify-center" style={delay(5)}>
         <a
-          href="#about"
-          aria-label="Go to the About section"
+          href="#projects"
+          aria-label="Go to the Projects section"
           className="grid h-11 w-11 place-items-center rounded-full text-ink/65 transition-colors hover:text-ink"
         >
           <ArrowDown size={18} strokeWidth={1.75} className="animate-nudge motion-reduce:animate-none" aria-hidden="true" />

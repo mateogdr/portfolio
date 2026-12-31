@@ -46,15 +46,10 @@ const config: Config = {
         product: "0 5px 30px rgba(0, 0, 0, 0.18)",
       },
       animation: {
-        blink: "blink 1.1s step-end infinite",
         nudge: "nudge 2.8s ease-in-out infinite",
         "pulse-dot": "pulseDot 2s ease-in-out infinite",
       },
       keyframes: {
-        blink: {
-          "0%, 100%": { opacity: "1" },
-          "50%": { opacity: "0" },
-        },
         nudge: {
           "0%, 100%": { transform: "translateY(-2px)" },
           "50%": { transform: "translateY(3px)" },

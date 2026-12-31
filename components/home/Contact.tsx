@@ -66,7 +66,7 @@ export function Contact() {
         {/* Left: heading, CV and links */}
         <div className="flex flex-col">
           <FadeIn>
-            <Eyebrow index="05">Contact</Eyebrow>
+            <Eyebrow index="04">Contact</Eyebrow>
             <h2 className="mt-3 text-4xl font-semibold tracking-display text-ink sm:text-[56px] sm:leading-[1.07]">
               Let&apos;s work together.
             </h2>

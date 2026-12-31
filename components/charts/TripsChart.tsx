@@ -1,10 +1,9 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
-import { motion, useInView, useMotionValue, useTransform, type MotionValue } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { usePrefersReducedMotion } from "@/lib/useReducedMotion";
 import { bicimadDailyTrips, bicimadStart } from "@/lib/bicimad";
-import { cn } from "@/lib/utils";
 
 const MAX = 90000;
 // Up to the top of the scale so the 85,882 peak sits inside the axis.
@@ -23,31 +22,19 @@ function label(d: Date) {
 
 /**
  * Real daily BiciMAD trips (973 days): a faint daily line plus a 7-day
- * average. It draws itself either when scrolled into view or, if `progress`
- * is given (0–1), in step with the scroll. Hover shows the exact day.
+ * average. It draws itself when scrolled into view. Hover shows the exact day.
  */
-export function TripsChart({
-  progress,
-  showYAxis = true,
-  interactive = true,
-  className,
-}: {
-  progress?: MotionValue<number>;
-  showYAxis?: boolean;
-  interactive?: boolean;
-  className?: string;
-}) {
+export function TripsChart() {
   const W = 800;
   const H = 320;
-  const pad = { l: showYAxis ? 36 : 4, r: 8, t: 24, b: 26 };
+  const pad = { l: 36, r: 8, t: 24, b: 26 };
   const data = bicimadDailyTrips;
   const n = data.length;
 
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-60px" });
-  // With reduced motion the chart is shown fully drawn, without scroll-driven drawing.
+  // With reduced motion the chart is shown fully drawn from the start.
   const reduce = usePrefersReducedMotion();
-  const prog = reduce ? undefined : progress;
   const shown = inView || !!reduce;
   const [hover, setHover] = useState<number | null>(null);
 
@@ -69,24 +56,15 @@ export function TripsChart({
       .map(({ i, d }) => ({ i, year: d.getUTCFullYear() }));
     return { daily: line(data), avg, area, avgValues, peak: data.indexOf(Math.max(...data)), years };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [showYAxis]);
+  }, []);
 
-  // Scroll-driven values (fall back to a constant when not scroll-driven).
-  const fallback = useMotionValue(1);
-  const drive = prog ?? fallback;
-  const peakOpacity = useTransform(drive, [0.9, 1], [0, 1]);
-  const areaOpacity = useTransform(drive, [0.6, 1], [0, 1]);
-
-  const draw = prog
-    ? { style: { pathLength: prog } }
-    : {
-        initial: reduce ? false : { pathLength: 0 },
-        animate: shown ? { pathLength: 1 } : {},
-        transition: reduce ? { duration: 0 } : { duration: 2.2, ease: "easeInOut" as const },
-      };
+  const draw = {
+    initial: reduce ? false : { pathLength: 0 },
+    animate: shown ? { pathLength: 1 } : {},
+    transition: reduce ? { duration: 0 } : { duration: 2.2, ease: "easeInOut" as const },
+  };
 
   const onMove = (clientX: number) => {
-    if (!interactive) return;
     const box = ref.current?.getBoundingClientRect();
     if (!box) return;
     const px = ((clientX - box.left) / box.width) * W;
@@ -97,7 +75,7 @@ export function TripsChart({
   return (
     <div
       ref={ref}
-      className={cn("relative select-none", className)}
+      className="relative select-none"
       onMouseMove={(e) => onMove(e.clientX)}
       onMouseLeave={() => setHover(null)}
       onTouchMove={(e) => onMove(e.touches[0].clientX)}
@@ -124,23 +102,18 @@ export function TripsChart({
         ))}
 
         <motion.path d={daily} fill="none" stroke="#8b7bff" strokeOpacity={0.28} strokeWidth={1} {...draw} />
-        {prog ? (
-          <motion.path d={area} fill="url(#trips-fill)" style={{ opacity: areaOpacity }} />
-        ) : (
-          <motion.path
-            d={area}
-            fill="url(#trips-fill)"
-            initial={reduce ? false : { opacity: 0 }}
-            animate={shown ? { opacity: 1 } : {}}
-            transition={reduce ? { duration: 0 } : { duration: 1, delay: 1.6 }}
-          />
-        )}
+        <motion.path
+          d={area}
+          fill="url(#trips-fill)"
+          initial={reduce ? false : { opacity: 0 }}
+          animate={shown ? { opacity: 1 } : {}}
+          transition={reduce ? { duration: 0 } : { duration: 1, delay: 1.6 }}
+        />
         <motion.path d={avg} fill="none" stroke="#533afd" strokeWidth={2.25} strokeLinejoin="round" {...draw} />
 
         <motion.g
-          style={prog ? { opacity: peakOpacity } : undefined}
-          initial={prog || reduce ? false : { opacity: 0 }}
-          animate={prog ? undefined : shown ? { opacity: 1 } : {}}
+          initial={reduce ? false : { opacity: 0 }}
+          animate={shown ? { opacity: 1 } : {}}
           transition={reduce ? { duration: 0 } : { delay: 2.2 }}
         >
           <circle cx={x(peak)} cy={y(data[peak])} r={4.5} fill="#ffffff" stroke="#533afd" strokeWidth={2} />
@@ -157,12 +130,11 @@ export function TripsChart({
 
       {/* Labels in HTML so they keep a readable size at any width. */}
       <div className="pointer-events-none absolute inset-0 text-[11px] text-subtle sm:text-xs" aria-hidden="true">
-        {showYAxis &&
-          TICKS.map((v) => (
-            <span key={v} className="absolute left-0 -translate-y-1/2" style={{ top: `${(y(v) / H) * 100}%` }}>
-              {v / 1000}k
-            </span>
-          ))}
+        {TICKS.map((v) => (
+          <span key={v} className="absolute left-0 -translate-y-1/2" style={{ top: `${(y(v) / H) * 100}%` }}>
+            {v / 1000}k
+          </span>
+        ))}
         <span className="absolute bottom-0" style={{ left: `${(pad.l / W) * 100}%` }}>
           Feb 2024
         </span>
@@ -176,10 +148,9 @@ export function TripsChart({
           style={{
             left: `${(x(peak) / W) * 100}%`,
             top: `${(y(data[peak]) / H) * 100}%`,
-            ...(prog ? { opacity: peakOpacity } : {}),
           }}
-          initial={prog || reduce ? false : { opacity: 0 }}
-          animate={prog ? undefined : shown ? { opacity: 1 } : {}}
+          initial={reduce ? false : { opacity: 0 }}
+          animate={shown ? { opacity: 1 } : {}}
           transition={reduce ? { duration: 0 } : { delay: 2.2 }}
         >
           Peak {fmt.format(data[peak])}

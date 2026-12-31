@@ -21,7 +21,7 @@ export function Stack() {
   const others = used.filter((t) => !listed.has(t));
 
   return (
-    <section id="stack" className="scroll-mt-12 bg-frost pb-20 pt-4 sm:pb-28 sm:pt-6">
+    <section id="stack" className="scroll-mt-12 bg-frost py-20 sm:py-28">
       <div className="mx-auto max-w-[1180px] px-5">
         <FadeIn>
           <h2 className="text-center text-4xl font-semibold tracking-display text-ink sm:text-[56px] sm:leading-[1.07]">

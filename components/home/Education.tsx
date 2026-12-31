@@ -72,7 +72,7 @@ export function Education() {
     <section id="education" className="scroll-mt-12 bg-paper pb-16 pt-24 sm:pb-20 sm:pt-32">
       <div className="mx-auto max-w-[980px] px-5">
         <FadeIn>
-          <Eyebrow index="04">Background</Eyebrow>
+          <Eyebrow index="03">Background</Eyebrow>
           <h2 className="mt-3 text-4xl font-semibold tracking-display text-ink sm:text-[56px] sm:leading-[1.07]">
             Education &amp; certificates.
           </h2>
