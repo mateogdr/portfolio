@@ -14,7 +14,8 @@ export const personalInfo = {
   github: "https://github.com/mateogdr",
   linkedin: "https://www.linkedin.com/in/mateogarridodelrio",
   location: "Madrid, Spain",
-  available: true,
+  /** The only place where availability is written. */
+  availability: "Open to part-time data internships in Madrid or remote · Berlin from October 2027",
 };
 
 /**

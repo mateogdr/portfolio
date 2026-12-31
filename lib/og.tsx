@@ -12,7 +12,7 @@ export async function loadFonts() {
   ];
 }
 
-/** A still of one of the site's 3D forms, 760×760 (assets/og). */
+/** A still of one of the site's 3D forms with its labels, 1200×1200 (assets/og). Made by scripts/forms.js. */
 async function loadForm(shape: ShapeId) {
   const file = await readFile(join(process.cwd(), "assets/og", `${shape}.png`));
   return `data:image/png;base64,${file.toString("base64")}`;
@@ -31,7 +31,7 @@ export async function ogCard({
   shape: ShapeId;
 }) {
   const form = await loadForm(shape);
-  const side = shape === "ribbon" ? 640 : 760; // the ribbon is wider than the rest
+  const side = 600;
   return (
     <div
       style={{
@@ -45,19 +45,14 @@ export async function ogCard({
       }}
     >
       {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
-      <img
-        src={form}
-        width={side}
-        height={side}
-        style={{ position: "absolute", right: shape === "ribbon" ? -10 : -70, top: (630 - side) / 2 }}
-      />
+      <img src={form} width={side} height={side} style={{ position: "absolute", right: 0, top: (630 - side) / 2 }} />
       <div
         style={{
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "76px 0 68px 72px",
-          width: 650,
+          width: 640,
         }}
       >
         <div style={{ display: "flex", flexDirection: "column" }}>
@@ -72,8 +67,8 @@ export async function ogCard({
   );
 }
 
-/** The site's mark: one lit sphere. */
-export function OrbMark({ size, padding }: { size: number; padding: number }) {
+/** The site's mark: one piece of the 3D form. */
+export function PieceMark({ size, padding }: { size: number; padding: number }) {
   const d = size - padding * 2;
   return (
     <div
@@ -90,9 +85,9 @@ export function OrbMark({ size, padding }: { size: number; padding: number }) {
         style={{
           width: d,
           height: d,
-          borderRadius: d,
+          borderRadius: d * 0.3,
           display: "flex",
-          backgroundImage: "radial-gradient(circle at 34% 28%, #ffffff 0%, #ffcbb9 16%, #7aa2ff 48%, #2a2bff 88%)",
+          backgroundImage: "linear-gradient(150deg, #ffb8a3 0%, #7aa2ff 45%, #2a2bff 100%)",
         }}
       />
     </div>

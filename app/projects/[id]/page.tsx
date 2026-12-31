@@ -9,8 +9,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Button } from "@/components/ui/Button";
 import { RichText } from "@/components/ui/RichText";
 import { BeatModel } from "@/components/projects/BeatModel";
-import { ProjectForm } from "@/components/projects/ProjectForm";
-import { Orb } from "@/components/ui/Orb";
+import { Form } from "@/components/three/Form";
 import { personalInfo, projects } from "@/lib/data";
 import { projectTheme } from "@/lib/projectTheme";
 import { SITE_NAME } from "@/lib/site";
@@ -52,12 +51,12 @@ function Section({ title, children }: { title: string; children: React.ReactNode
   );
 }
 
-function List({ items, id }: { items: string[]; id: string }) {
+function List({ items }: { items: string[] }) {
   return (
     <ul className="space-y-4">
       {items.map((d) => (
         <li key={d} className="flex gap-4">
-          <Orb id={id} className="mt-[9px] h-3 w-3" />
+          <span aria-hidden="true" className="mt-[13px] h-0.5 w-3 shrink-0 rounded-full bg-ink/40" />
           <span>
             <RichText text={d} />
           </span>
@@ -73,7 +72,6 @@ export default async function ProjectPage({ params }: Props) {
   if (index === -1) notFound();
 
   const project = projects[index];
-  const theme = projectTheme(project.id);
   const others = projects.filter((p) => p.id !== project.id);
   const isBicimad = project.id === "bicimad-forecast";
   const facts = [
@@ -87,38 +85,34 @@ export default async function ProjectPage({ params }: Props) {
       <Navbar />
       <main>
         <article>
-          <header className="relative overflow-hidden">
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 [--x:50%] [--y:28%] lg:[--x:72%] lg:[--y:50%]"
-              style={{ background: `radial-gradient(46rem 40rem at var(--x) var(--y), ${theme.tint}, transparent 72%)` }}
-            />
-            <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-ground" />
-            <ProjectForm shape={theme.shape} colors={theme.colors} />
-            <div className="shell pointer-events-none relative flex min-h-[88svh] flex-col justify-end pb-12 lg:min-h-[86svh] lg:justify-center lg:pb-0 lg:pt-16">
-              <div className="pointer-events-auto max-w-[580px]">
-                <h1 className="settle text-balance text-[clamp(2.6rem,11vw,3.4rem)] font-medium leading-none tracking-[-0.05em] text-ink md:text-7xl md:leading-none">
-                  {project.title}
-                </h1>
-                <p className="settle mt-6 max-w-[36ch] text-pretty text-xl leading-relaxed text-muted [animation-delay:.1s] md:text-2xl md:leading-snug">
-                  {project.tagline}
-                </p>
-                {(project.githubUrl || project.liveUrl) && (
-                  <div className="settle mt-8 flex flex-wrap gap-3 [animation-delay:.2s]">
-                    {project.liveUrl && (
-                      <Button href={project.liveUrl} external size="lg">
-                        Open the project
-                      </Button>
-                    )}
-                    {project.githubUrl && (
-                      <Button href={project.githubUrl} external size="lg">
-                        Source code on GitHub
-                      </Button>
-                    )}
-                  </div>
-                )}
-              </div>
+          <header className="mx-auto max-w-[1480px] px-6 pt-24 md:px-10 lg:grid lg:min-h-[92svh] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.12fr)] lg:items-center lg:pr-0 lg:pt-0">
+            <div className="lg:pt-16">
+              <h1 className="settle text-balance text-[clamp(2.4rem,10.5vw,3.4rem)] font-medium leading-none tracking-[-0.05em] text-ink lg:text-[clamp(3.4rem,5vw,4.5rem)] lg:leading-none">
+                {project.title}
+              </h1>
+              <p className="settle mt-5 max-w-[36ch] text-pretty text-xl leading-relaxed text-muted [animation-delay:.1s] md:text-2xl md:leading-snug">
+                {project.tagline}
+              </p>
+              {(project.githubUrl || project.liveUrl) && (
+                <div className="settle mt-7 flex flex-wrap gap-3 [animation-delay:.2s]">
+                  {project.liveUrl && (
+                    <Button href={project.liveUrl} external size="lg">
+                      Open the project
+                    </Button>
+                  )}
+                  {project.githubUrl && (
+                    <Button href={project.githubUrl} external size="lg">
+                      Source code on GitHub
+                    </Button>
+                  )}
+                </div>
+              )}
             </div>
+            <Form
+              theme={projectTheme(project.id)}
+              fromIntro
+              className="-mx-6 mt-6 h-[min(56svh,104vw)] md:-mx-10 lg:mx-0 lg:mt-[72px] lg:h-[calc(92svh-72px)]"
+            />
           </header>
 
           {project.metrics && project.metrics.length > 0 && (
@@ -147,12 +141,12 @@ export default async function ProjectPage({ params }: Props) {
               </Section>
               {project.details && project.details.length > 0 && (
                 <Section title="What I did">
-                  <List items={project.details} id={project.id} />
+                  <List items={project.details} />
                 </Section>
               )}
               {project.results && project.results.length > 0 && (
                 <Section title="Results">
-                  <List items={project.results} id={project.id} />
+                  <List items={project.results} />
                 </Section>
               )}
             </div>
@@ -212,8 +206,16 @@ export default async function ProjectPage({ params }: Props) {
                     href={`/projects/${p.id}`}
                     className="card group flex h-full flex-col p-7 transition-transform duration-300 ease-out hover:-translate-y-1.5"
                   >
-                    <Orb id={p.id} className="h-10 w-10 transition-transform duration-500 ease-out group-hover:scale-110" />
-                    <span className="mt-8 text-xl font-medium tracking-snug text-ink">{p.title}</span>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={`/forms/${projectTheme(p.id).shape}.webp`}
+                      alt=""
+                      width={900}
+                      height={900}
+                      loading="lazy"
+                      className="mx-auto w-full max-w-[210px]"
+                    />
+                    <span className="mt-4 text-xl font-medium tracking-snug text-ink">{p.title}</span>
                     <span className="mt-1.5 text-pretty text-[15px] leading-relaxed text-muted">{p.tagline}</span>
                   </Link>
                 </li>

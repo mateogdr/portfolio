@@ -1,7 +1,7 @@
 /** The 3D form each project takes. See components/three/shapes.ts. */
-export type ShapeId = "days" | "network" | "ribbon" | "figure" | "ball";
+export type ShapeId = "order" | "tools" | "chart" | "figure" | "court";
 
-interface ProjectTheme {
+export interface ProjectTheme {
   shape: ShapeId;
   /** Gradient of the 3D form and of the project's marker: dark to light. */
   colors: [string, string, string];
@@ -10,16 +10,16 @@ interface ProjectTheme {
 }
 
 export const introTheme: ProjectTheme = {
-  shape: "days",
+  shape: "order",
   colors: ["#2a2bff", "#7aa2ff", "#ffb8a3"],
   tint: "#cdd6ff",
 };
 
 const themes: Record<string, ProjectTheme> = {
-  "moodle-mcp": { shape: "network", colors: ["#f58a07", "#ffb52e", "#ffe6a6"], tint: "#ffe9bd" },
-  "bicimad-forecast": { shape: "ribbon", colors: ["#1a2ffb", "#4f9bff", "#ffb08f"], tint: "#c6dcff" },
+  "moodle-mcp": { shape: "tools", colors: ["#f58a07", "#ffb52e", "#ffe6a6"], tint: "#ffe9bd" },
+  "bicimad-forecast": { shape: "chart", colors: ["#1a2ffb", "#4f9bff", "#ffb08f"], tint: "#c6dcff" },
   "eurichallenge-2026": { shape: "figure", colors: ["#e8235f", "#ff6f91", "#ffc0a8"], tint: "#ffd0dc" },
-  "mundo-tenis": { shape: "ball", colors: ["#c9431f", "#f0743f", "#ffb36b"], tint: "#ffd8c4" },
+  "mundo-tenis": { shape: "court", colors: ["#c9431f", "#f0743f", "#ffb36b"], tint: "#ffd8c4" },
 };
 
 export const projectTheme = (id: string): ProjectTheme => themes[id] ?? introTheme;

@@ -44,18 +44,7 @@ html {
   }
 }
 
-/* A small lit sphere in a project's gradient: its mark wherever it is mentioned. */
-.orb {
-  display: inline-block;
-  flex-shrink: 0;
-  border-radius: 999px;
-  background:
-    radial-gradient(circle at 32% 26%, rgb(255 255 255 / 0.9), transparent 38%),
-    radial-gradient(circle at 36% 30%, var(--c), var(--b) 45%, var(--a) 95%);
-  box-shadow: 0 0.35em 0.6em -0.25em var(--a);
-}
-
-/* ── Load: the text settles in once, while the spheres gather. ── */
+/* ── Load: the text settles in once, while the pieces gather. ── */
 @keyframes settle {
   from {
     opacity: 0;
@@ -67,7 +56,7 @@ html {
   animation: settle 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
 }
 
-/* ── Project list ── */
+/* ── Mobile menu ── */
 .reveal {
   display: grid;
   grid-template-rows: 0fr;
@@ -86,6 +75,26 @@ html {
 }
 .reveal > * {
   overflow: hidden;
+}
+
+/* ── 3D form ── */
+.form-canvas {
+  /* Pieces that fly past the edge fade out instead of being cut. */
+  mask-image:
+    linear-gradient(transparent, #000 4%, #000 96%, transparent),
+    linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+  mask-composite: intersect;
+}
+.form-labels {
+  animation: settle-labels 0.6s ease-out 1s backwards;
+}
+.form-labels[data-still] {
+  animation: none;
+}
+@keyframes settle-labels {
+  from {
+    opacity: 0;
+  }
 }
 
 /* ── Range input used to forecast ── */

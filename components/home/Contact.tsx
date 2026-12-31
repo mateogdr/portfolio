@@ -57,8 +57,7 @@ export function Contact() {
         <div className="flex flex-col">
           <h2 className="h-section">Let&apos;s work together</h2>
           <p className="mt-6 max-w-[50ch] text-pretty text-lg leading-relaxed text-muted md:text-xl md:leading-relaxed">
-            I&apos;m looking for internships and junior roles in data engineering, data science and machine learning. Based in
-            Madrid and open to on-site, hybrid or remote roles.
+            {personalInfo.availability}
           </p>
           <div id="cv" className="mt-14 grid scroll-mt-28 items-center gap-12 sm:grid-cols-[250px_1fr] lg:mt-auto lg:pt-14">
             <CVSheet onOpen={() => setCvOpen(true)} />
