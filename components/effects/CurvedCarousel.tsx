@@ -7,10 +7,10 @@ import { usePrefersReducedMotion } from "@/lib/useReducedMotion";
 import { cn } from "@/lib/utils";
 
 /** Degrees between neighbouring cards on the cylinder. */
-const STEP = 34;
+const STEP = 18;
 const rad = (deg: number) => (deg * Math.PI) / 180;
 /** Distance to a neighbour, in card widths. */
-const SPACING = 0.95;
+const SPACING = 1.04;
 /** Radius of the cylinder, in card widths. */
 const RADIUS = SPACING / Math.sin(rad(STEP));
 const mod = (n: number, m: number) => ((n % m) + m) % m;
