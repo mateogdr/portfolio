@@ -95,7 +95,7 @@ export function Projects() {
             const on = chosen === p.id;
             const { problem, results, limitation } = p.summary;
             return (
-              <article
+              <div
                 key={p.id}
                 id={p.id}
                 role="tabpanel"
@@ -142,7 +142,7 @@ export function Projects() {
                       ),
                   )}
                 </div>
-              </article>
+              </div>
             );
           })}
         </div>

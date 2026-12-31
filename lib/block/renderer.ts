@@ -34,11 +34,13 @@ export interface BlockRenderer {
   /** p: 0 closed, 1 open. sway: extra turn, in radians. */
   draw(p: number, sway: number): void;
   resize(width: number, height: number): void;
+  /** Milliseconds that a whole frame takes, waiting for the graphics card. */
+  time(): number;
   dispose(): void;
 }
 
 /** Null when there is no WebGL 2 or it would run without a graphics card: the caller shows a still picture. */
-export function createBlock(canvas: HTMLCanvasElement): BlockRenderer | null {
+export async function createBlock(canvas: HTMLCanvasElement): Promise<BlockRenderer | null> {
   const gl = canvas.getContext("webgl2", {
     alpha: true,
     antialias: true,
@@ -58,6 +60,10 @@ export function createBlock(canvas: HTMLCanvasElement): BlockRenderer | null {
     gl.attachShader(program, shader);
   }
   gl.linkProgram(program);
+  // Where it can be done, the shader is compiled without stopping the page.
+  const parallel = gl.getExtension("KHR_parallel_shader_compile");
+  while (parallel && !gl.isContextLost() && !gl.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR))
+    await new Promise((next) => setTimeout(next, 20));
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
   gl.useProgram(program);
   const at = (name: string) => gl.getUniformLocation(program, name);
@@ -81,7 +87,7 @@ export function createBlock(canvas: HTMLCanvasElement): BlockRenderer | null {
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   gl.enable(gl.DEPTH_TEST);
 
-  return {
+  const block: BlockRenderer = {
     draw(p, sway) {
       const state = pose(p);
       gl.uniform4fv(heights, state.z);
@@ -103,8 +109,20 @@ export function createBlock(canvas: HTMLCanvasElement): BlockRenderer | null {
       canvas.height = height;
       gl.viewport(0, 0, width, height);
     },
+    time() {
+      const pixel = new Uint8Array(4);
+      const frame = () => {
+        const start = performance.now();
+        block.draw(0, 0);
+        gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
+        return performance.now() - start;
+      };
+      frame(); // the first one includes the preparation
+      return frame();
+    },
     dispose() {
       gl.getExtension("WEBGL_lose_context")?.loseContext();
     },
   };
+  return block;
 }

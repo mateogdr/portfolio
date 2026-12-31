@@ -13,7 +13,14 @@ const { chromium } = require("playwright");
   });
   for (const id of ids) {
     await page.goto(`${site}/projects/${id}`, { waitUntil: "networkidle" });
-    await page.locator(".bp-drawing svg").first().screenshot({ path: `assets/og/${id}.png` });
+    // Only the lines: the card has its own background.
+    await page.addStyleTag({
+      content: "*, *::before, *::after { background: transparent !important } .bp-header { display: none !important }",
+    });
+    await page
+      .locator(".bp-drawing svg")
+      .first()
+      .screenshot({ path: `assets/og/${id}.png`, omitBackground: true });
   }
   await browser.close();
 })();

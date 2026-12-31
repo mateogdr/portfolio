@@ -247,7 +247,7 @@ html {
   padding-top: 92px;
 }
 .bp-block {
-  --size: min(85vw, 440px); /* width; the picture is 3:4 */
+  --size: min(80vw, 440px); /* width; the picture is 3:4 */
   position: relative;
   width: var(--size);
   height: calc(var(--size) * 4 / 3);

@@ -23,8 +23,9 @@ const base = {
   height: "100%",
   display: "flex",
   position: "relative",
-  background: "#000",
-  color: "#a1a1a8",
+  backgroundColor: "#161c28",
+  backgroundImage: "radial-gradient(circle at 78% 50%, #2c3a57, #161c28 62%)",
+  color: "#aab0be",
   fontFamily: "Mona Sans",
 } as const;
 const heading = { display: "flex", color: "#f5f5f7", fontWeight: 500, letterSpacing: "-0.03em", lineHeight: 1.05 } as const;
@@ -35,7 +36,7 @@ export async function homeCard({ title, subtitle, footer }: { title: string; sub
   return (
     <div style={base}>
       {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
-      {block && <img src={block} width={545} height={630} style={{ position: "absolute", right: 24, top: 0 }} />}
+      {block && <img src={block} width={380} height={560} style={{ position: "absolute", right: 56, top: 35 }} />}
       <div
         style={{
           display: "flex",
