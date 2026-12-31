@@ -13,8 +13,8 @@ export const personalInfo = {
     "Third-year student at ETSIT-UPM building end-to-end data projects in Python and SQL, from collecting and cleaning open data to modelling and evaluating it.",
   bio: [
     "I'm a third-year Data Systems Engineering student at ETSIT, Universidad Politécnica de Madrid. My coursework covers relational and NoSQL databases, big data processing, cloud computing, machine learning, and statistical inference and time series.",
-    "I like building data projects end to end: collecting and cleaning open data, joining sources, and modelling it with an evaluation I can trust. Recently I built a daily demand forecast for BiciMAD, Madrid's public bike system, that reaches 8.3% MAPE. Just before that, at the EURIChallenge 2026 hackathon, my team of three built a computer vision system for rehabilitation exercises in 48 hours.",
-    "I'm especially interested in data platforms, machine learning and quantitative finance. Away from the keyboard, I've played tennis for 11 years (5 of them competing) and I've been strength training for 6.",
+    "I like building data projects end to end: collecting and cleaning open data, joining sources, and modelling it with an evaluation I can trust. Recently I built a daily demand forecast for BiciMAD, Madrid's public bike system, with an 8.3% average error when tested on past days with their observed weather. Just before that, at the EURIChallenge 2026 hackathon, my team of three built a computer vision system for rehabilitation exercises in 48 hours.",
+    "I'm especially interested in data platforms, machine learning and quantitative finance.",
   ],
   email: "mategdr@gmail.com",
   github: "https://github.com/mateogdr",
