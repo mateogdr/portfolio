@@ -21,7 +21,7 @@ export function Projects() {
             What I&apos;ve built.
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-center text-[21px] font-light leading-snug text-muted">
-            Data, machine learning and full-stack projects, each one built end to end.
+            Data, machine learning, cloud and full-stack projects, from first idea to working system.
           </p>
         </FadeIn>
 
