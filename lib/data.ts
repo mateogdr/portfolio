@@ -3,6 +3,12 @@ import type { Project, TimelineItem, Skill } from "@/types";
 export const personalInfo = {
   name: "Mateo Garrido del Río",
   title: "Data Systems Engineering Student",
+  /** Label at the top of the hero. */
+  availability: "Open to part-time data internships · Madrid or remote",
+  /** Hero paragraph. */
+  intro:
+    "I build data and AI tools for real problems, from forecasting bike demand in Madrid to connecting AI assistants with Moodle. Third-year student at ETSIT-UPM, aiming for tech, fintech and applied AI.",
+  /** Description for search engines and shared links. */
   subtitle:
     "Third-year student at ETSIT-UPM building end-to-end data projects in Python and SQL, from collecting and cleaning open data to modelling and evaluating it.",
   bio: [
