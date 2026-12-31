@@ -1,6 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useScroll, useSpring } from "framer-motion";
 import { timeline } from "@/lib/data";
 import type { TimelineItem } from "@/types";
 import { cn } from "@/lib/utils";
@@ -12,11 +13,26 @@ const groups: { label: string; types: TimelineItem["type"][] }[] = [
   { label: "Certificates & courses", types: ["course"] },
 ];
 
+/** Connector between two dots: an accent line that draws itself as the entry scrolls past. */
+function Connector() {
+  const ref = useRef<HTMLSpanElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.8", "end 0.55"] });
+  const scaleY = useSpring(scrollYProgress, { stiffness: 120, damping: 24 });
+  return (
+    <span ref={ref} className="relative mt-2 w-px flex-1 bg-line">
+      <motion.span
+        style={{ scaleY }}
+        className="absolute inset-y-0 -left-[0.5px] w-[2px] origin-top rounded-full bg-accent motion-reduce:![transform:none]"
+      />
+    </span>
+  );
+}
+
 function Entry({ item, index, last }: { item: TimelineItem; index: number; last: boolean }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, x: -24, filter: "blur(6px)" }}
+      whileInView={{ opacity: 1, x: 0, filter: "blur(0px)" }}
       viewport={{ once: true, margin: "-40px" }}
       transition={{ duration: 0.5, delay: index * 0.08 }}
       className="relative flex gap-5"
@@ -30,7 +46,7 @@ function Entry({ item, index, last }: { item: TimelineItem; index: number; last:
         >
           <span className={cn("h-2 w-2 rounded-full", item.current ? "animate-pulse-dot bg-accent" : "bg-subtle")} />
         </span>
-        {!last && <span className="mt-2 w-px flex-1 bg-line" />}
+        {!last && <Connector />}
       </div>
 
       <div className={cn("flex-1", last ? "pb-0" : "pb-10")}>

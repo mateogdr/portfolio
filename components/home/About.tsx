@@ -112,8 +112,18 @@ export function About() {
                   <div className="flex flex-wrap gap-2">
                     {skills
                       .filter((s) => s.category === c)
-                      .map((s) => (
-                        <TechBadge key={s.name} name={s.name} />
+                      .map((s, j) => (
+                        <motion.span
+                          key={s.name}
+                          initial={{ opacity: 0, y: 12, scale: 0.85 }}
+                          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                          viewport={{ once: true, margin: "-40px" }}
+                          transition={{ type: "spring", stiffness: 260, damping: 20, delay: 0.15 + j * 0.04 }}
+                          whileHover={{ y: -3 }}
+                          className="inline-flex"
+                        >
+                          <TechBadge name={s.name} />
+                        </motion.span>
                       ))}
                   </div>
                 </div>

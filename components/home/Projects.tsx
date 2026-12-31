@@ -7,6 +7,7 @@ import { TechBadge } from "@/components/ui/Badge";
 import { FadeIn } from "@/components/animations/FadeIn";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { ProjectCover, StatusPill } from "@/components/projects/ProjectCover";
+import { Tilt } from "@/components/effects/Tilt";
 
 const EASE: [number, number, number, number] = [0.21, 0.47, 0.32, 0.98];
 
@@ -30,14 +31,16 @@ export function Projects() {
             <motion.div
               key={p.id}
               className="w-[78%] shrink-0 snap-start sm:w-[44%] lg:w-auto"
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, y: 60, rotateX: 18, scale: 0.94 }}
+              whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
+              style={{ transformPerspective: 1000, transformOrigin: "50% 100%" }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.7, delay: i * 0.12, ease: EASE }}
             >
+              <Tilt max={7} className="h-full">
               <Link
                 href={`/projects/${p.id}`}
-                className="group flex h-full flex-col overflow-hidden rounded-3xl bg-white transition-transform duration-500 motion-safe:hover:-translate-y-1 motion-safe:hover:scale-[1.01]"
+                className="group flex h-full flex-col overflow-hidden rounded-3xl bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-shadow duration-500 hover:shadow-[0_30px_60px_-24px_rgba(29,20,120,0.35)]"
               >
                 <div className="relative aspect-[16/10] overflow-hidden">
                   <div className="absolute inset-0 transition-transform duration-[1200ms] ease-out motion-safe:group-hover:scale-105">
@@ -62,6 +65,7 @@ export function Projects() {
                   <span className="mt-auto pt-4 text-[15px] text-accent underline-offset-4 group-hover:underline">Learn more <span aria-hidden="true">→</span></span>
                 </div>
               </Link>
+              </Tilt>
             </motion.div>
           ))}
         </div>

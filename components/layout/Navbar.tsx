@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { usePrefersReducedMotion } from "@/lib/useReducedMotion";
 import { Download, Menu, X } from "lucide-react";
 import { personalInfo } from "@/lib/data";
@@ -21,6 +21,8 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const reduceMotion = usePrefersReducedMotion();
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 200, damping: 30, restDelta: 0.001 });
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -40,6 +42,12 @@ export function Navbar() {
         scrolled && "border-b border-line/70",
       )}
     >
+      {/* Reading progress: a hairline of accent across the top of the bar. */}
+      <motion.div
+        aria-hidden="true"
+        style={{ scaleX: progress }}
+        className="absolute inset-x-0 top-0 h-[2px] origin-left bg-gradient-to-r from-accent to-accent-soft"
+      />
       <nav className="mx-auto flex h-12 max-w-[1024px] items-center justify-between px-5">
         <Link href="/" className="text-sm font-semibold text-ink" onClick={() => setOpen(false)}>
           {personalInfo.name.split(" ").slice(0, 2).join(" ")}

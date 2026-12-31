@@ -19,7 +19,7 @@ export function FadeIn({
   children,
   className,
   delay = 0,
-  duration = 0.5,
+  duration = 0.7,
   direction = "up",
   once = true,
 }: FadeInProps) {
@@ -27,17 +27,17 @@ export function FadeIn({
   const isInView = useInView(ref, { once, margin: "-80px" });
 
   const directionMap = {
-    up: { y: 20, x: 0 },
-    down: { y: -20, x: 0 },
-    left: { x: 20, y: 0 },
-    right: { x: -20, y: 0 },
+    up: { y: 32, x: 0 },
+    down: { y: -32, x: 0 },
+    left: { x: 32, y: 0 },
+    right: { x: -32, y: 0 },
     none: { x: 0, y: 0 },
   };
 
-  const initial = { opacity: 0, ...directionMap[direction] };
-  const animate = isInView
-    ? { opacity: 1, x: 0, y: 0 }
-    : { opacity: 0, ...directionMap[direction] };
+  // Blur-to-sharp on top of the slide: content comes into focus as it arrives.
+  const hidden = { opacity: 0, filter: "blur(8px)", ...directionMap[direction] };
+  const initial = hidden;
+  const animate = isInView ? { opacity: 1, x: 0, y: 0, filter: "blur(0px)" } : hidden;
 
   return (
     <motion.div
