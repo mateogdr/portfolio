@@ -10,7 +10,9 @@ import { cn } from "@/lib/utils";
 const STEP = 18;
 const rad = (deg: number) => (deg * Math.PI) / 180;
 /** Distance to a neighbour, in card widths. */
-const SPACING = 1.04;
+const SPACING = 1.02;
+/** How much smaller each card is than the one in front of it, on top of the perspective. */
+const SHRINK = 0.07;
 /** Radius of the cylinder, in card widths. */
 const RADIUS = SPACING / Math.sin(rad(STEP));
 const mod = (n: number, m: number) => ((n % m) + m) % m;
@@ -29,7 +31,7 @@ function Slide({ index, count, position, children }: { index: number; count: num
     const angle = Math.max(-90, Math.min(90, o * STEP));
     const x = RADIUS * Math.sin(rad(angle));
     const z = RADIUS * (Math.cos(rad(angle)) - 1);
-    return `translate3d(calc(var(--card) * ${x.toFixed(4)}), 0, calc(var(--card) * ${z.toFixed(4)})) rotateY(${angle.toFixed(2)}deg)`;
+    return `translate3d(calc(var(--card) * ${x.toFixed(4)}), 0, calc(var(--card) * ${z.toFixed(4)})) rotateY(${angle.toFixed(2)}deg) scale(${(1 - SHRINK * Math.abs(o)).toFixed(4)})`;
   });
   // Distance blurs the far cards. The blur moves in a few steps and sits on an inner element, so it is
   // painted a handful of times per slide instead of on every frame.
