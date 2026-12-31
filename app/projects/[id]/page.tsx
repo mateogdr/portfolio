@@ -57,12 +57,16 @@ export default async function ProjectPage({ params }: Props) {
 
   const project = projects[index];
   const next = projects[(index + 1) % projects.length];
-  const meta = [project.context, project.period].filter(Boolean).join(" · ");
+  const inProgress = project.status === "in-progress";
+  const period = project.period && inProgress ? `${project.period} – present` : project.period;
+  const meta = [project.context, period].filter(Boolean).join(" · ");
+  const upcoming = inProgress ? project.upcoming : undefined;
   // Section numbers follow the sections this project actually has.
   const sections = [
     "overview",
     project.details?.length && "details",
     project.results?.length && "results",
+    upcoming?.length && "upcoming",
     project.id === "bicimad-forecast" && "data",
   ].filter(Boolean);
   const num = (id: string) => String(sections.indexOf(id) + 1).padStart(2, "0");
@@ -103,7 +107,7 @@ export default async function ProjectPage({ params }: Props) {
 
               {project.details && project.details.length > 0 && (
                 <section>
-                  <h2 className="flex items-center gap-2 text-xl font-semibold tracking-display text-ink"><span className="text-sm font-semibold text-accent">{num("details")}</span>What I did</h2>
+                  <h2 className="flex items-center gap-2 text-xl font-semibold tracking-display text-ink"><span className="text-sm font-semibold text-accent">{num("details")}</span>{inProgress ? "What's working so far" : "What I did"}</h2>
                   <ul className="mt-4 space-y-3">
                     {project.details.map((d) => (
                       <li key={d} className="flex gap-3 text-[17px] leading-relaxed text-muted">
@@ -126,6 +130,22 @@ export default async function ProjectPage({ params }: Props) {
                         <span className="mt-[11px] h-1.5 w-1.5 shrink-0 rounded-full bg-accent"> </span>
                         <span>
                           <RichText text={r} />
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+
+              {upcoming && upcoming.length > 0 && (
+                <section>
+                  <h2 className="flex items-center gap-2 text-xl font-semibold tracking-display text-ink"><span className="text-sm font-semibold text-accent">{num("upcoming")}</span>What&apos;s next</h2>
+                  <ul className="mt-4 space-y-3">
+                    {upcoming.map((u) => (
+                      <li key={u} className="flex gap-3 text-[17px] leading-relaxed text-muted">
+                        <span className="mt-[11px] h-1.5 w-1.5 shrink-0 rounded-full bg-accent"> </span>
+                        <span>
+                          <RichText text={u} />
                         </span>
                       </li>
                     ))}

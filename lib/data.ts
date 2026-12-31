@@ -18,6 +18,37 @@ export const personalInfo = {
 };
 
 export const projects: Project[] = [
+  // When finished: status "completed", final date in `period`, and `upcoming` becomes `results`.
+  {
+    id: "neighbourhood-climate-monitoring",
+    title: "Neighbourhood Climate Monitoring",
+    tagline: "Kubernetes monitoring for two Madrid neighbourhoods",
+    description:
+      "A monitoring system for temperature and humidity in two Madrid neighbourhoods, Valdebernardo and Canillas. Each one runs on its own Minikube cluster. Simulated sensors send readings to Pushgateway, Prometheus collects them and computes averages, Grafana displays them and Alertmanager handles the alerts. This is the final project for the Cloud Computing course, built in a team of two and still in progress.",
+    problem:
+      "Readings from sensors spread across a city are only useful if someone can see them together and is warned when something is wrong. This project brings them into one dashboard per neighbourhood and raises an alert when the averages leave the expected range.",
+    context: "Cloud Computing coursework · Team of two · ETSIT-UPM",
+    period: "Dec 2026",
+    details: [
+      "Deployed Pushgateway, Prometheus and Alertmanager on two separate Minikube clusters, one per neighbourhood, with Pushgateway running several replicas.",
+      "Wrote Prometheus rules that compute the average temperature and humidity of each neighbourhood, and two alerts per neighbourhood for abnormal values.",
+      "Exposed Prometheus through Ingress, using a hostname in one cluster and a path in the other.",
+      "Ran Grafana with Docker Compose and built one dashboard per neighbourhood.",
+      "Tested the first alert route: alerts from Valdebernardo reach a webhook.",
+    ],
+    upcoming: [
+      "Send the Canillas alerts to Telegram.",
+      "Expose Alertmanager through Ingress.",
+      "Deploy everything from scratch on a second machine.",
+    ],
+    stack: ["Kubernetes", "Minikube", "Docker", "Prometheus", "Pushgateway", "Grafana", "Alertmanager", "Ingress"],
+    cardStack: ["Kubernetes", "Prometheus", "Grafana", "Alertmanager", "Pushgateway", "Docker"],
+    keywords: ["Kubernetes", "Minikube", "Prometheus", "Grafana", "Alertmanager", "Pushgateway", "Docker", "monitoring", "cloud computing", "Madrid"],
+    highlight: { value: "2 clusters", label: "Temperature and humidity monitoring on Kubernetes" },
+    featured: true,
+    metrics: ["2 Kubernetes clusters", "6 simulated sensors", "4 alert rules"],
+    status: "in-progress",
+  },
   {
     id: "moodle-mcp",
     title: "Moodle MCP",
@@ -206,6 +237,8 @@ export const skills: Skill[] = [
   { name: "REST APIs", category: "backend" },
   { name: "Docker", category: "backend" },
   { name: "Kubernetes", category: "backend" },
+  { name: "Prometheus", category: "backend" },
+  { name: "Grafana", category: "backend" },
   { name: "Git/GitHub", category: "backend" },
   { name: "Linux", category: "backend" },
   { name: "Excel", category: "backend" },

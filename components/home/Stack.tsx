@@ -42,7 +42,7 @@ export function Stack() {
                   aria-pressed={chosen === p.id}
                   onClick={() => setChosen(p.id)}
                   className={cn(
-                    "min-h-11 rounded-full px-5 text-[15px] transition-colors duration-200 focus-visible:!rounded-full",
+                    "min-h-11 rounded-full px-[18px] text-[15px] transition-colors duration-200 focus-visible:!rounded-full",
                     chosen === p.id ? "bg-ink text-white" : "bg-frost text-ink hover:bg-pebble",
                   )}
                 >

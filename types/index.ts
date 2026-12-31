@@ -4,14 +4,19 @@ export interface Project {
   tagline: string;
   description: string;
   problem: string;
-  /** Shown on the project page under "What I did". */
+  /** Shown on the project page under "What I did", or "What's working so far" while in progress. */
   details?: string[];
   /** Shown on the project page under "Results", after "What I did". */
   results?: string[];
+  /** Shown under "What's next" while the project is in progress. */
+  upcoming?: string[];
   /** e.g. "Personal project" or the organiser of a hackathon. */
   context?: string;
+  /** While in progress, the project page adds "– present". */
   period?: string;
   stack: string[];
+  /** Tools on the home card, when they differ in order or number from `stack`. */
+  cardStack?: string[];
   /** Meta description when the overview's first sentence is too long (~160 chars max). */
   metaDescription?: string;
   /** SEO keywords for this project's page. */
@@ -27,7 +32,7 @@ export interface Project {
   liveUrl?: string;
   githubUrl?: string;
   metrics?: string[];
-  status: "live" | "completed" | "building" | "archived";
+  status: "live" | "completed" | "in-progress" | "archived";
 }
 
 export interface TimelineItem {
