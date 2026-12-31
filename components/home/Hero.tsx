@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, Download } from "lucide-react";
 import { personalInfo } from "@/lib/data";
 import { Button } from "@/components/ui/Button";
@@ -8,28 +8,6 @@ import { StatusBadge } from "@/components/ui/Badge";
 import { ProfileTerminal } from "@/components/home/ProfileTerminal";
 import { MeshGradient } from "@/components/effects/MeshGradient";
 import { Tilt } from "@/components/effects/Tilt";
-
-/** Small glass cards floating around the terminal at different depths (desktop only). */
-const chips = [
-  { k: "BiciMAD forecast", v: "8.3% MAPE vs 13.2% baseline", pos: "left-[-11%] top-[-7%]", speed: -90, float: "0s" },
-  { k: "Moodle MCP", v: "9 read-only tools", pos: "right-[-9%] top-[24%]", speed: -150, float: "-2s" },
-  { k: "EURIChallenge 2026", v: "Built in 48 hours", pos: "right-[-4%] bottom-[10%]", speed: -60, float: "-4s" },
-];
-
-function Chip({ chip, scrollY }: { chip: (typeof chips)[number]; scrollY: MotionValue<number> }) {
-  const y = useTransform(scrollY, [0, 600], [0, chip.speed]);
-  return (
-    <motion.div style={{ y }} className={`absolute z-10 hidden xl:block ${chip.pos}`}>
-      <div
-        className="float-slow rounded-2xl border border-white/70 bg-white/70 px-4 py-3 text-left shadow-[0_12px_40px_-12px_rgba(83,58,253,0.35)] backdrop-blur-xl"
-        style={{ "--fd": chip.float } as React.CSSProperties}
-      >
-        <p className="text-xs font-semibold uppercase tracking-wide text-accent">{chip.k}</p>
-        <p className="mt-0.5 text-[15px] font-medium text-ink">{chip.v}</p>
-      </div>
-    </motion.div>
-  );
-}
 
 /**
  * Entrance delays for the hero items. The entrance is pure CSS (`.hero-in` in
@@ -135,9 +113,6 @@ export function Hero() {
               <ProfileTerminal className="shadow-[0_30px_80px_-20px_rgba(29,20,120,0.45),0_5px_30px_rgba(0,0,0,0.18)]" />
             </Tilt>
           </motion.div>
-          {chips.map((c) => (
-            <Chip key={c.k} chip={c} scrollY={scrollY} />
-          ))}
         </div>
       </div>
     </section>
