@@ -20,7 +20,6 @@ export const personalInfo = {
   github: "https://github.com/mateogdr",
   linkedin: "https://www.linkedin.com/in/mateogarridodelrio",
   location: "Madrid, Spain",
-  available: true,
 };
 
 export const projects: Project[] = [

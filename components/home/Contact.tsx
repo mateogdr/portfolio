@@ -8,7 +8,6 @@ import { Button } from "@/components/ui/Button";
 import { FadeIn } from "@/components/animations/FadeIn";
 import { cn } from "@/lib/utils";
 import { Eyebrow } from "@/components/ui/Eyebrow";
-import { StatusBadge } from "@/components/ui/Badge";
 import { CVModal } from "@/components/home/CVModal";
 import { CVSheet } from "@/components/home/CVSheet";
 
@@ -71,19 +70,12 @@ export function Contact() {
               Let&apos;s work together.
             </h2>
             <p className="mt-4 text-[19px] font-light leading-relaxed text-muted">
-              I&apos;m looking for internships and junior roles in data engineering, data science and machine learning. Based in Madrid and open to on-site, hybrid or remote roles.
+              Open to part-time data internships in Madrid or remote, and in Berlin from October 2027.
             </p>
           </FadeIn>
 
-          {/* Availability indicator */}
-          <FadeIn delay={0.1}>
-            <div className="mb-8 mt-6">
-              <StatusBadge>Available for internships &amp; junior roles</StatusBadge>
-            </div>
-          </FadeIn>
-
           {/* CV preview, with the contact links next to it */}
-          <FadeIn delay={0.15} className="lg:mt-auto">
+          <FadeIn delay={0.15} className="mt-8 lg:mt-auto">
             <div id="cv" className="grid scroll-mt-20 items-center gap-14 pt-4 sm:grid-cols-[220px_1fr] sm:gap-12">
               <CVSheet onOpen={() => setCvOpen(true)} />
               <div>
