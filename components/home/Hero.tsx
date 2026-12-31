@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowRight, Download } from "lucide-react";
+import { ArrowDown, ArrowRight, Download } from "lucide-react";
 import { personalInfo } from "@/lib/data";
 import { Button } from "@/components/ui/Button";
 import { StatusBadge } from "@/components/ui/Badge";
@@ -23,26 +23,29 @@ export function Hero() {
   const textOpacity = useTransform(scrollY, [0, 450], [1, 0.25]);
 
   return (
-    <section className="relative overflow-hidden bg-paper pb-10 pt-28 sm:pb-20 sm:pt-36">
-      <motion.div style={{ y: bgY }} className="pointer-events-none absolute inset-0 motion-reduce:![transform:none]" aria-hidden="true">
-        {/* CSS glow as the fallback when WebGL is not available; the shader paints over it. */}
-        <div
-          className="absolute left-1/2 top-[58%] h-[520px] w-[820px] -translate-x-1/2 rounded-full opacity-[0.3] blur-[110px]"
-          style={{ background: "radial-gradient(closest-side, #533afd, #8b7bff 55%, transparent)" }}
-        />
-        <MeshGradient className="absolute inset-0" />
-        <div className="dot-grid absolute inset-0 opacity-60" />
-        {/* Clears the colour behind the text so it stays easy to read; the glow is left around it. */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_130%_62%_at_50%_62%,rgb(255_255_255/0.5)_55%,transparent)] sm:bg-[radial-gradient(ellipse_max(460px,34%)_56%_at_50%_60%,rgb(255_255_255/0.5)_58%,transparent)]" />
-      </motion.div>
-      {/* Fade the glow into the white About section so it never ends in a hard edge. */}
+    // Fills the visible height (the navbar floats over it) and grows if the content needs more.
+    // The space above and below the content is the same, so it stays centred.
+    <section className="relative z-10 flex min-h-screen flex-col bg-paper pt-[72px] supports-[height:100svh]:min-h-[100svh]">
+      {/*
+       * The colour fills the whole hero. It runs on into the empty top padding of the
+       * About section (pt-20 / sm:pt-28) and fades out there, so there is no edge.
+       */}
       <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-56 bg-gradient-to-b from-transparent via-paper/70 to-paper"
+        className="pointer-events-none absolute inset-x-0 -bottom-20 top-0 overflow-hidden [mask-image:linear-gradient(to_top,transparent,rgb(0_0_0/0.12)_24px,rgb(0_0_0/0.5)_56px,rgb(0_0_0/0.88)_88px,#000_120px)] sm:-bottom-28 sm:[mask-image:linear-gradient(to_top,transparent,rgb(0_0_0/0.12)_32px,rgb(0_0_0/0.5)_80px,rgb(0_0_0/0.88)_128px,#000_170px)]"
         aria-hidden="true"
-      />
+      >
+        <motion.div style={{ y: bgY }} className="absolute inset-0 motion-reduce:![transform:none]">
+          {/* Plain gradient as the fallback when WebGL is not available; the shader paints over it. */}
+          <div className="absolute inset-0 bg-gradient-to-b from-[#f3f0ff] via-[#e4deff] to-[#cfc6ff]" />
+          <MeshGradient className="absolute inset-0" />
+          <div className="dot-grid absolute inset-0 opacity-60" />
+          {/* Clears the colour behind the text so it stays easy to read; the glow is left around it. */}
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_130%_62%_at_50%_62%,rgb(255_255_255/0.5)_55%,transparent)] sm:bg-[radial-gradient(ellipse_max(460px,34%)_56%_at_50%_60%,rgb(255_255_255/0.5)_58%,transparent)]" />
+        </motion.div>
+      </div>
       <motion.div
         style={{ y: textY, opacity: textOpacity }}
-        className="relative mx-auto max-w-[980px] px-5 text-center motion-reduce:![opacity:1] motion-reduce:![transform:none]"
+        className="relative m-auto w-full max-w-[980px] px-5 text-center motion-reduce:![opacity:1] motion-reduce:![transform:none]"
       >
         <div className="hero-in" style={delay(0)}>
           <StatusBadge className="text-balance max-sm:gap-1.5 max-sm:text-[12px] max-sm:tracking-[-0.02em]">{personalInfo.availability}</StatusBadge>
@@ -60,9 +63,9 @@ export function Hero() {
           className="hero-in mx-auto mt-5 max-w-[720px] text-balance text-lg leading-relaxed text-ink/80 sm:text-[21px]"
           style={delay(3)}
         >
-          {/* "Third-year" must not break at its hyphen. */}
-          {personalInfo.intro.split(/(Third-year)/).map((part) =>
-            part === "Third-year" ? (
+          {/* These must not break at their hyphens. */}
+          {personalInfo.intro.split(/(Third-year|ETSIT-UPM)/).map((part) =>
+            part === "Third-year" || part === "ETSIT-UPM" ? (
               <span key={part} className="whitespace-nowrap">
                 {part}
               </span>
@@ -94,14 +97,25 @@ export function Hero() {
           </Button>
         </div>
         <div className="hero-in mt-5 flex justify-center gap-6 text-[15px]" style={delay(5)}>
-          <a href={personalInfo.github} target="_blank" rel="noopener noreferrer" className="text-accent underline-offset-4 hover:underline">
+          <a href={personalInfo.github} target="_blank" rel="noopener noreferrer" className="text-[#3a22d4] underline-offset-4 hover:underline">
             GitHub <span aria-hidden="true">→</span>
           </a>
-          <a href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer" className="text-accent underline-offset-4 hover:underline">
+          <a href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer" className="text-[#3a22d4] underline-offset-4 hover:underline">
             LinkedIn <span aria-hidden="true">→</span>
           </a>
         </div>
       </motion.div>
+
+      {/* In the normal flow, so it can never sit on top of the content. */}
+      <div className="hero-in relative flex h-[72px] shrink-0 items-center justify-center" style={delay(5)}>
+        <a
+          href="#about"
+          aria-label="Go to the About section"
+          className="grid h-11 w-11 place-items-center rounded-full text-ink/65 transition-colors hover:text-ink"
+        >
+          <ArrowDown size={18} strokeWidth={1.75} className="animate-nudge motion-reduce:animate-none" aria-hidden="true" />
+        </a>
+      </div>
     </section>
   );
 }

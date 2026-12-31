@@ -55,10 +55,10 @@ void main() {
   col = mix(col, u_c2, smoothstep(0.35, 0.95, length(q)) * 0.6);
   col = mix(col, u_c3, smoothstep(0.55, 1.0, r.x) * 0.55);
 
-  // Fade to white at the top and the edges so the text stays crisp.
-  float vfade = smoothstep(0.95, 0.25, uv.y);
-  float hfade = smoothstep(0.0, 0.25, uv.x) * smoothstep(1.0, 0.75, uv.x);
-  col = mix(vec3(1.0), col, vfade * mix(0.55, 1.0, hfade));
+  // Lighter at the top and the edges so the text stays crisp, but never empty.
+  float vfade = mix(0.45, 1.0, smoothstep(1.0, 0.3, uv.y));
+  float hfade = smoothstep(0.0, 0.35, uv.x) * smoothstep(1.0, 0.65, uv.x);
+  col = mix(vec3(1.0), col, vfade * mix(0.8, 1.0, hfade));
 
   col += (hash(gl_FragCoord.xy + fract(u_time)) - 0.5) * 0.035; // grain
   outColor = vec4(col, 1.0);

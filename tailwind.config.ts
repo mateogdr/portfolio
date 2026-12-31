@@ -47,12 +47,17 @@ const config: Config = {
       },
       animation: {
         blink: "blink 1.1s step-end infinite",
+        nudge: "nudge 2.8s ease-in-out infinite",
         "pulse-dot": "pulseDot 2s ease-in-out infinite",
       },
       keyframes: {
         blink: {
           "0%, 100%": { opacity: "1" },
           "50%": { opacity: "0" },
+        },
+        nudge: {
+          "0%, 100%": { transform: "translateY(-2px)" },
+          "50%": { transform: "translateY(3px)" },
         },
         pulseDot: {
           "0%, 100%": { opacity: "1", transform: "scale(1)" },
