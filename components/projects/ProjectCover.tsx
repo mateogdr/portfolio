@@ -11,7 +11,7 @@ export const statusLabel: Record<Project["status"], { label: string; dot: string
 
 export function StatusPill({ status }: { status: Project["status"] }) {
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1 text-xs font-medium text-ink shadow-sm backdrop-blur">
+    <span className="inline-flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1 text-xs font-medium text-ink shadow-sm">
       <span className={cn("h-1.5 w-1.5 rounded-full", statusLabel[status].dot)} />
       {statusLabel[status].label}
     </span>

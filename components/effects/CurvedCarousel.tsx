@@ -31,19 +31,27 @@ function Slide({ index, count, position, children }: { index: number; count: num
     const z = RADIUS * (Math.cos(rad(angle)) - 1);
     return `translate3d(calc(var(--card) * ${x.toFixed(4)}), 0, calc(var(--card) * ${z.toFixed(4)})) rotateY(${angle.toFixed(2)}deg)`;
   });
-  // Only the front card and its neighbours are seen; the rest wait behind.
-  const opacity = useTransform(offset, (o) => Math.max(0, Math.min(1, (1.75 - Math.abs(o)) / 0.6)));
+  // Distance blurs the far cards. The blur moves in a few steps and sits on an inner element, so it is
+  // painted a handful of times per slide instead of on every frame.
+  const filter = useTransform(offset, (o) => {
+    const blur = Math.round(Math.max(0, Math.min(1, Math.abs(o) - 1)) * 4) * 0.5;
+    return blur ? `blur(${blur}px)` : "none";
+  });
+  // Cards fade out only where the row loops, behind the far ones.
+  const opacity = useTransform(offset, (o) => Math.max(0, Math.min(1, (2.45 - Math.abs(o)) / 0.4)));
   const zIndex = useTransform(offset, (o) => 10 - Math.round(Math.abs(o) * 2));
-  const pointerEvents = useTransform(offset, (o) => (Math.abs(o) > 1.4 ? "none" : "auto"));
+  const pointerEvents = useTransform(offset, (o) => (Math.abs(o) > 2.3 ? "none" : "auto"));
   return (
-    <motion.li data-index={index} style={{ transform, opacity, zIndex, pointerEvents }} className="w-[var(--card)] [grid-area:1/1]">
-      {children}
+    <motion.li data-index={index} style={{ transform, opacity, zIndex, pointerEvents }} className="w-[var(--card)] will-change-transform [grid-area:1/1]">
+      <motion.div style={{ filter }} className="h-full">
+        {children}
+      </motion.div>
     </motion.li>
   );
 }
 
 /**
- * Cards on a curved row, one in front and its neighbours turning away at the sides.
+ * Cards on a curved row, one in front and the others turning away and blurring with distance.
  * Moves by dragging, sideways scrolling, the arrow keys, the buttons or a side card; it loops.
  */
 export function CurvedCarousel({ items, label, className }: { items: Item[]; label: string; className?: string }) {
@@ -143,7 +151,7 @@ export function CurvedCarousel({ items, label, className }: { items: Item[]; lab
         onClickCapture={onClickCapture}
         onFocus={onFocus}
         onDragStartCapture={(e) => e.preventDefault()}
-        className="grid cursor-grab touch-pan-y select-none justify-center [--card:clamp(250px,70vw,400px)] [perspective:1500px] active:cursor-grabbing"
+        className="grid cursor-grab touch-pan-y select-none justify-center [--card:clamp(250px,70vw,340px)] lg:[--card:clamp(300px,23.5vw,400px)] [perspective:1500px] active:cursor-grabbing"
       >
         {items.map((item, i) => (
           <Slide key={item.id} index={i} count={count} position={position}>
