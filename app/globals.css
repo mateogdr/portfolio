@@ -524,7 +524,8 @@ html {
   --stem: 14px;
   position: absolute;
   bottom: 12px;
-  display: block;
+  display: flex; /* a button would centre its number */
+  align-items: flex-start;
   width: 28px;
   height: calc(28px + var(--stem));
   margin-left: -14px;
@@ -581,12 +582,14 @@ html {
   background: var(--accent);
 }
 .bp-course {
+  margin-inline: -14px;
   border-radius: 18px;
-  padding: 18px 0;
+  padding: 18px 14px;
   transition: background-color 0.4s var(--slow);
 }
 @media (min-width: 768px) {
   .bp-course {
+    margin-inline: 0;
     padding: 20px;
   }
 }
