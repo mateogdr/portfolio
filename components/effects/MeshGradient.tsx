@@ -148,16 +148,11 @@ export function MeshGradient({ className, colors = ["#f6f4ff", "#b9adff", "#533a
       mouse.tx = e.clientX / window.innerWidth;
       mouse.ty = 1 - e.clientY / window.innerHeight;
     };
-    // The top 200px don't count: once only a strip is left under the navbar the
-    // gradient holds still, so it doesn't compete with the projects carousel.
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        visible = entry.isIntersecting;
-        if (visible) play();
-        else pause();
-      },
-      { rootMargin: "-200px 0px 0px 0px" },
-    );
+    const io = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible) play();
+      else pause();
+    });
     const onVis = () => (document.hidden ? pause() : play());
     const ro = new ResizeObserver(() => reduce && draw(performance.now()));
 

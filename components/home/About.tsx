@@ -11,7 +11,7 @@ export function About() {
     <section id="about" className="scroll-mt-12 bg-paper pb-24 pt-20 sm:pb-36 sm:pt-28">
       <div className="mx-auto max-w-[980px] px-5">
         <FadeIn>
-          <Eyebrow index="02">About</Eyebrow>
+          <Eyebrow index="01">About</Eyebrow>
           <h2 className="mt-3 text-balance text-4xl font-semibold tracking-display text-ink sm:text-[56px] sm:leading-[1.07]">
             From raw data to working models.
           </h2>

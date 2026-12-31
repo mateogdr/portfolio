@@ -10,8 +10,8 @@ import { personalInfo } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
 const links = [
-  { label: "Projects", id: "projects" },
   { label: "About", id: "about" },
+  { label: "Projects", id: "projects" },
   { label: "Education", id: "education" },
   { label: "Contact", id: "contact" },
 ];
