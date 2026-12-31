@@ -300,8 +300,10 @@ html {
 }
 @media (min-width: 1024px) {
   .bp-hero-grid {
-    position: relative;
+    display: flex;
     min-height: 110svh;
+    align-items: flex-start;
+    justify-content: space-between;
   }
   .bp-hero-text {
     display: flex;
@@ -313,11 +315,14 @@ html {
   }
   .bp-block {
     --size: min(66svh, 42vw, 660px);
-    position: absolute;
+    --rest: calc(63svh - var(--size) * 2 / 3);
+    /* Stays in view for the short scroll in which it opens, inside the hero; the page keeps moving.
+       The negative margin is the empty strip at the foot of the picture. */
+    position: sticky;
+    top: var(--rest);
     left: auto;
-    right: 118px;
-    top: calc(63svh - var(--size) * 2 / 3);
-    margin: 0;
+    flex-shrink: 0;
+    margin: var(--rest) calc(118px - clamp(20px, 5vw, 60px)) -70px 0;
   }
   .bp-block li {
     gap: 14px;

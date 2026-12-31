@@ -53,7 +53,10 @@ export function Block() {
     };
     const measure = () => {
       const r = el.getBoundingClientRect();
-      const middle = r.top + scrollY + r.height / 2;
+      // Where it rests before any scroll: on large screens it is sticky, so its own position moves.
+      const css = getComputedStyle(el);
+      const top = css.position === "sticky" ? el.parentElement!.getBoundingClientRect().top + parseFloat(css.marginTop) : r.top;
+      const middle = top + scrollY + r.height / 2;
       to = Math.max(60, middle - innerHeight * 0.42);
       from = Math.max(0, middle - innerHeight * 0.85);
       if (block) {
