@@ -1,8 +1,8 @@
 import type { Config } from "tailwindcss";
 
 /**
- * Light theme: white and #f5f5f7 canvases, near-black ink and buttons, one
- * indigo accent. Depth comes from surface shifts and hairlines.
+ * A pale lavender gallery: near-colourless interface, soft layered shadows, and
+ * the 3D form as the only saturated thing on the page.
  */
 const config: Config = {
   content: [
@@ -13,51 +13,32 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        // SF Pro on Apple devices, Inter everywhere else.
-        sans: [
-          "-apple-system",
-          "BlinkMacSystemFont",
-          "var(--font-inter)",
-          "system-ui",
-          "sans-serif",
-        ],
-        mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
+        sans: ["var(--font-geist)", "system-ui", "sans-serif"],
       },
       colors: {
-        paper: "#ffffff", // main canvas
-        frost: "#f5f5f7", // alternate sections, footer
-        pebble: "#e8e8ed", // pill fills
-        line: "#d2d2d7", // hairlines
-        ink: "#1d1d1f", // primary text
-        muted: "#68686d", // secondary text (AA on white, frost and pebble)
-        subtle: "#707075", // captions (AA on white and frost)
-        night: "#000000", // dark "product" surfaces
+        ground: "#f3f4fb", // page
+        paper: "#ffffff", // raised surfaces
+        haze: "#e5e7f2", // quiet fills, hairlines
+        ink: "#0d0f24", // text, primary buttons
+        muted: "#565a75", // secondary text (AA on ground and paper)
         accent: {
-          DEFAULT: "#533afd", // indigo: links, charts, status
-          soft: "#8b7bff", // lighter series, hovers
-          wash: "#f1efff", // tinted fills
+          DEFAULT: "#2a34f0",
+          soft: "#7aa2ff",
         },
       },
       letterSpacing: {
-        display: "-0.025em",
-        tightish: "-0.016em",
+        display: "-0.04em",
+        snug: "-0.02em",
+      },
+      borderRadius: {
+        card: "28px",
       },
       boxShadow: {
-        product: "0 5px 30px rgba(0, 0, 0, 0.18)",
-      },
-      animation: {
-        blink: "blink 1.1s step-end infinite",
-        "pulse-dot": "pulseDot 2s ease-in-out infinite",
-      },
-      keyframes: {
-        blink: {
-          "0%, 100%": { opacity: "1" },
-          "50%": { opacity: "0" },
-        },
-        pulseDot: {
-          "0%, 100%": { opacity: "1", transform: "scale(1)" },
-          "50%": { opacity: "0.45", transform: "scale(0.85)" },
-        },
+        // Tinted, layered: contact, ambient, distance.
+        float: "0 1px 2px rgba(24,28,84,.05), 0 8px 20px -6px rgba(24,28,84,.10)",
+        lift: "0 1px 2px rgba(24,28,84,.05), 0 12px 28px -10px rgba(24,28,84,.12), 0 44px 80px -32px rgba(24,28,84,.20)",
+        button: "0 1px 2px rgba(13,15,36,.3), 0 10px 22px -8px rgba(13,15,36,.45), inset 0 1px 0 rgba(255,255,255,.16)",
+        inset: "inset 0 1px 3px rgba(24,28,84,.10)",
       },
     },
   },

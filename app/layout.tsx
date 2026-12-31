@@ -1,19 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Geist } from "next/font/google";
 import "./globals.css";
 import { MotionProvider } from "@/components/MotionProvider";
 import { personalInfo } from "@/lib/data";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
-const inter = Inter({
+const geist = Geist({
   subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
+  variable: "--font-geist",
   display: "swap",
 });
 
@@ -28,6 +22,7 @@ export const metadata: Metadata = {
     "data engineering",
     "data science",
     "machine learning",
+    "AI tools",
     "Python",
     "SQL",
     "ETSIT-UPM",
@@ -55,7 +50,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#f3f4fb",
   colorScheme: "light",
 };
 
@@ -65,8 +60,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${mono.variable}`}>
-      <body className="bg-paper font-sans text-ink antialiased">
+    <html lang="en" className={geist.variable}>
+      <body className="bg-ground font-sans text-ink antialiased">
         <MotionProvider>{children}</MotionProvider>
       </body>
     </html>

@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { motion } from "framer-motion";
-import { Download, FileText, X } from "lucide-react";
+import { Download, X } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { personalInfo } from "@/lib/data";
 
@@ -25,7 +25,10 @@ export function CVModal({ onClose }: { onClose: () => void }) {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="fixed inset-0 z-[60] flex items-center justify-center bg-black/40 px-4 backdrop-blur-md"
+      role="dialog"
+      aria-modal="true"
+      aria-label="CV preview"
+      className="fixed inset-0 z-[60] flex items-center justify-center bg-ground/80 px-4 backdrop-blur-md"
       onClick={onClose}
     >
       <motion.div
@@ -33,21 +36,21 @@ export function CVModal({ onClose }: { onClose: () => void }) {
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.96, y: 16 }}
         transition={{ duration: 0.25, ease: EASE }}
-        className="relative flex w-full max-w-3xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl"
+        className="relative flex w-full max-w-3xl flex-col overflow-hidden rounded-card bg-white text-ink shadow-lift"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-3">
+        <div className="flex items-center justify-between gap-3 border-b border-haze px-5 py-3">
           <div className="flex min-w-0 items-center gap-2.5">
-            <FileText size={14} className="shrink-0 text-accent" aria-hidden="true" />
-            <span className="truncate text-sm font-medium text-ink">{personalInfo.name} — cv.pdf</span>
+            <span className="truncate text-sm font-medium text-ink">{personalInfo.name}, CV</span>
           </div>
           <div className="flex items-center gap-2">
-            <Button href="/cv.pdf" external variant="secondary" size="sm" icon={<Download size={13} />}>
+            <Button href="/cv.pdf" external size="sm" icon={<Download size={13} />}>
               Download PDF
             </Button>
             <button
               onClick={onClose}
-              className="ml-1 rounded-full p-2 text-muted transition-colors hover:bg-frost hover:text-ink"
+              autoFocus
+              className="ml-1 rounded-full p-2.5 text-muted transition-colors hover:bg-ground hover:text-ink"
               aria-label="Close"
             >
               <X size={16} aria-hidden="true" />

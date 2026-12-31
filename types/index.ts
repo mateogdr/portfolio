@@ -1,5 +1,7 @@
 export interface Project {
   id: string;
+  /** Hide this project once another project with this id exists. */
+  retiredBy?: string;
   title: string;
   tagline: string;
   description: string;

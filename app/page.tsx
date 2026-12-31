@@ -1,11 +1,8 @@
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { Hero } from "@/components/home/Hero";
+import { Stage } from "@/components/home/Stage";
 import { About } from "@/components/home/About";
-import { BicimadStory } from "@/components/home/BicimadStory";
-import { Projects } from "@/components/home/Projects";
 import { Education } from "@/components/home/Education";
-import { CVBlock } from "@/components/home/CVBlock";
 import { Contact } from "@/components/home/Contact";
 
 export default function Home() {
@@ -13,12 +10,9 @@ export default function Home() {
     <>
       <Navbar />
       <main>
-        <Hero />
+        <Stage />
         <About />
-        <BicimadStory />
-        <Projects />
-        <Education />
-        <CVBlock />
+        <Education builtAt={Date.now()} />
         <Contact />
       </main>
       <Footer />

@@ -22,7 +22,7 @@ function label(d: Date) {
 }
 
 /**
- * Real daily BiciMAD trips (973 days): a faint daily line plus a 7-day
+ * Real daily BiciMAD trip totals (973 days): a faint daily line plus a 7-day
  * average. It draws itself either when scrolled into view or, if `progress`
  * is given (0–1), in step with the scroll. Hover shows the exact day.
  */
@@ -107,35 +107,28 @@ export function TripsChart({
         viewBox={`0 0 ${W} ${H}`}
         className="h-auto w-full overflow-visible"
         role="img"
-        aria-label="Daily BiciMAD trips from February 2024 to September 2026, rising from about 20,000 to over 60,000 a day"
+        aria-label="Daily BiciMAD trip totals from February 2024 to September 2026, rising from about 20,000 to over 60,000 a day"
       >
-        <defs>
-          <linearGradient id="trips-fill" x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0%" stopColor="#533afd" stopOpacity="0.16" />
-            <stop offset="100%" stopColor="#533afd" stopOpacity="0" />
-          </linearGradient>
-        </defs>
-
         {TICKS.map((v) => (
-          <line key={v} x1={pad.l} x2={W - pad.r} y1={y(v)} y2={y(v)} stroke="#e8e8ed" />
+          <line key={v} x1={pad.l} x2={W - pad.r} y1={y(v)} y2={y(v)} stroke="#e5e7f2" />
         ))}
         {years.map(({ i, year }) => (
-          <line key={year} x1={x(i)} x2={x(i)} y1={pad.t} y2={H - pad.b} stroke="#e8e8ed" />
+          <line key={year} x1={x(i)} x2={x(i)} y1={pad.t} y2={H - pad.b} stroke="#e5e7f2" />
         ))}
 
-        <motion.path d={daily} fill="none" stroke="#8b7bff" strokeOpacity={0.28} strokeWidth={1} {...draw} />
+        <motion.path d={daily} fill="none" stroke="#7aa2ff" strokeOpacity={0.55} strokeWidth={1} {...draw} />
         {prog ? (
-          <motion.path d={area} fill="url(#trips-fill)" style={{ opacity: areaOpacity }} />
+          <motion.path d={area} fill="#eef1ff" style={{ opacity: areaOpacity }} />
         ) : (
           <motion.path
             d={area}
-            fill="url(#trips-fill)"
+            fill="#eef1ff"
             initial={reduce ? false : { opacity: 0 }}
             animate={shown ? { opacity: 1 } : {}}
             transition={reduce ? { duration: 0 } : { duration: 1, delay: 1.6 }}
           />
         )}
-        <motion.path d={avg} fill="none" stroke="#533afd" strokeWidth={2.25} strokeLinejoin="round" {...draw} />
+        <motion.path d={avg} fill="none" stroke="#2a34f0" strokeWidth={3} strokeLinejoin="round" {...draw} />
 
         <motion.g
           style={prog ? { opacity: peakOpacity } : undefined}
@@ -143,20 +136,20 @@ export function TripsChart({
           animate={prog ? undefined : shown ? { opacity: 1 } : {}}
           transition={reduce ? { duration: 0 } : { delay: 2.2 }}
         >
-          <circle cx={x(peak)} cy={y(data[peak])} r={4.5} fill="#ffffff" stroke="#533afd" strokeWidth={2} />
+          <circle cx={x(peak)} cy={y(data[peak])} r={4.5} fill="#ffffff" stroke="#2a34f0" strokeWidth={2} />
         </motion.g>
 
         {hover !== null && (
           <g>
-            <line x1={x(hover)} x2={x(hover)} y1={pad.t} y2={H - pad.b} stroke="#86868b" strokeDasharray="3 3" />
-            <circle cx={x(hover)} cy={y(data[hover])} r={3.5} fill="#8b7bff" />
-            <circle cx={x(hover)} cy={y(avgValues[hover])} r={3.5} fill="#533afd" />
+            <line x1={x(hover)} x2={x(hover)} y1={pad.t} y2={H - pad.b} stroke="#565a75" strokeDasharray="3 3" />
+            <circle cx={x(hover)} cy={y(data[hover])} r={3.5} fill="#7aa2ff" />
+            <circle cx={x(hover)} cy={y(avgValues[hover])} r={3.5} fill="#2a34f0" />
           </g>
         )}
       </svg>
 
       {/* Labels in HTML so they keep a readable size at any width. */}
-      <div className="pointer-events-none absolute inset-0 text-[11px] text-subtle sm:text-xs" aria-hidden="true">
+      <div className="pointer-events-none absolute inset-0 text-[12px] text-muted sm:text-xs" aria-hidden="true">
         {showYAxis &&
           TICKS.map((v) => (
             <span key={v} className="absolute left-0 -translate-y-1/2" style={{ top: `${(y(v) / H) * 100}%` }}>
@@ -188,13 +181,13 @@ export function TripsChart({
 
       {hover !== null && (
         <div
-          className="pointer-events-none absolute top-0 z-10 -translate-x-1/2 rounded-xl border border-line bg-white/95 px-3 py-2 text-xs leading-snug text-muted shadow-product backdrop-blur"
+          className="pointer-events-none absolute top-0 z-10 -translate-x-1/2 rounded-2xl bg-white px-4 py-2.5 text-sm leading-snug text-ink shadow-lift"
           style={{ left: `${Math.min(86, Math.max(14, (x(hover) / W) * 100))}%` }}
         >
           <p>{label(dateAt(hover))}</p>
-          <p className="font-medium text-ink">{fmt.format(data[hover])} trips</p>
+          <p className="font-medium">{fmt.format(data[hover])} trips</p>
           <p>
-            7-day avg <span className="text-accent">{fmt.format(Math.round(avgValues[hover]))}</span>
+            7-day avg <span className="font-medium">{fmt.format(Math.round(avgValues[hover]))}</span>
           </p>
         </div>
       )}

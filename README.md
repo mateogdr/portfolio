@@ -8,7 +8,7 @@ Live at [mateogarrido.vercel.app](https://mateogarrido.vercel.app)
 - **Framework** Next.js 15 (App Router)
 - **Language** TypeScript
 - **Styling** Tailwind CSS
-- **Animations** Framer Motion
+- **3D and animations** three.js, Framer Motion
 - **Email** Resend
 - **Icons** Lucide React
 

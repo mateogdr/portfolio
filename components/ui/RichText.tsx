@@ -14,7 +14,7 @@ export function RichText({ text }: { text: string }) {
         href={m[2]}
         target="_blank"
         rel="noopener noreferrer"
-        className="text-accent underline decoration-accent/30 underline-offset-4 transition-colors hover:decoration-accent"
+        className="font-medium text-ink underline decoration-ink/25 underline-offset-4 transition-colors hover:decoration-ink"
       >
         {m[1]}
       </a>,

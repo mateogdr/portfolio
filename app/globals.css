@@ -3,87 +3,136 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #1d1d1f;
   color-scheme: light;
-}
-
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
 }
 
 html {
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background: var(--background);
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  letter-spacing: -0.016em;
+  background: #f3f4fb;
 }
 
 ::selection {
-  background: #0071e3;
-  color: #ffffff;
+  background: #cfd8ff;
+  color: #0d0f24;
 }
 
 :focus-visible {
-  outline: 2px solid #0071e3;
-  outline-offset: 2px;
-  border-radius: 6px;
-}
-
-img {
-  transition: opacity 0.3s ease;
+  outline: 2px solid #2a34f0;
+  outline-offset: 4px;
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
   }
-
-  /* Horizontal scrollers without a visible scrollbar (still scrollable by touch, trackpad and keyboard). */
-  .no-scrollbar {
-    scrollbar-width: none;
-  }
-  .no-scrollbar::-webkit-scrollbar {
-    display: none;
-  }
-
-  /* Faint dot grid that fades out towards the edges. */
-  .dot-grid {
-    background-image: radial-gradient(rgba(29, 29, 31, 0.13) 1px, transparent 1px);
-    background-size: 22px 22px;
-    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 25%, transparent 100%);
-    mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 25%, transparent 100%);
+  .text-pretty {
+    text-wrap: pretty;
   }
 }
 
-/* Hero entrance: CSS only, so the content is visible even before JavaScript runs. */
-@keyframes heroIn {
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-[1320px] px-6 md:px-10;
+  }
+  .card {
+    @apply rounded-card bg-paper shadow-lift;
+  }
+  .h-section {
+    @apply text-balance text-[2.5rem] font-medium leading-[1.04] tracking-display text-ink md:text-[3.5rem];
+  }
+}
+
+/* A small lit sphere in a project's gradient: its mark wherever it is mentioned. */
+.orb {
+  display: inline-block;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background:
+    radial-gradient(circle at 32% 26%, rgb(255 255 255 / 0.9), transparent 38%),
+    radial-gradient(circle at 36% 30%, var(--c), var(--b) 45%, var(--a) 95%);
+  box-shadow: 0 0.35em 0.6em -0.25em var(--a);
+}
+
+/* ── Load: the text settles in once, while the spheres gather. ── */
+@keyframes settle {
   from {
     opacity: 0;
-    transform: translate3d(0, var(--y, 24px), 0);
-  }
-  to {
-    opacity: 1;
-    transform: none;
+    transform: translateY(18px);
+    filter: blur(6px);
   }
 }
-
-.hero-in {
-  animation: heroIn var(--dur, 0.8s) cubic-bezier(0.21, 0.47, 0.32, 0.98) var(--d, 0s) both;
+.settle {
+  animation: settle 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hero-in {
-    animation: none;
-  }
+/* ── Project list ── */
+.reveal {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.55s cubic-bezier(0.3, 0.8, 0.25, 1),
+    opacity 0.35s ease,
+    visibility 0s 0.55s;
+}
+.reveal[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+.reveal > * {
+  overflow: hidden;
+}
+
+/* ── Range input used to forecast ── */
+.forecast-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 44px;
+  background: transparent;
+  cursor: grab;
+}
+.forecast-range:active {
+  cursor: grabbing;
+}
+.forecast-range::-webkit-slider-runnable-track {
+  height: 10px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #2a34f0, #7aa2ff 60%, #ffb8a3);
+  box-shadow: inset 0 1px 3px rgb(24 28 84 / 0.25);
+}
+.forecast-range::-moz-range-track {
+  height: 10px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #2a34f0, #7aa2ff 60%, #ffb8a3);
+  box-shadow: inset 0 1px 3px rgb(24 28 84 / 0.25);
+}
+.forecast-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 32px;
+  height: 32px;
+  margin-top: -11px;
+  border: 0;
+  border-radius: 99px;
+  background: radial-gradient(circle at 34% 28%, #fff, #e6e9f8);
+  box-shadow:
+    0 1px 2px rgb(24 28 84 / 0.25),
+    0 8px 16px -4px rgb(24 28 84 / 0.4);
+}
+.forecast-range::-moz-range-thumb {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 99px;
+  background: radial-gradient(circle at 34% 28%, #fff, #e6e9f8);
+  box-shadow:
+    0 1px 2px rgb(24 28 84 / 0.25),
+    0 8px 16px -4px rgb(24 28 84 / 0.4);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -91,7 +140,10 @@ img {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
     scroll-behavior: auto !important;
   }
 }

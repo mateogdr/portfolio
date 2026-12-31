@@ -63,3 +63,36 @@ export const bicimadModels = [
   { name: "Linear regression", mape: 8.9, mae: 4470 },
   { name: "Random forest (relative target)", mape: 8.3, mae: 4303, best: true },
 ];
+
+/** Position in `bicimadDailyTrips` of the first test day (1 Apr 2026). */
+export const bicimadTestStart = 790;
+
+/**
+ * Daily forecast of the final model (random forest, relative target) for the 183 test days.
+ * Obtained by re-running the notebook; it reproduces its MAE (4,303) and MAPE (8.3%).
+ * The model is given the observed weather of each day, not a weather forecast.
+ */
+export const bicimadForecast: number[] = [
+  40584, 31431, 28409, 34291, 32813, 35896, 37863, 35781, 45439, 48173, 46745, 41084, 44153, 50844, 53160, 53446, 53868, 48913, 47929, 50945,
+  53833, 55963, 56236, 43556, 43734, 49636, 50533, 54934, 42560, 54356, 44440, 40259, 44052, 43835, 49188, 51381, 42437, 38441, 38420, 35708,
+  41399, 40543, 44186, 47649, 38690, 46220, 46170, 47840, 54231, 55937, 55565, 55421, 51098, 50221, 54353, 57576, 57880, 58077, 58162, 51111,
+  50709, 53285, 58182, 57986, 58831, 61287, 59078, 61001, 67294, 74348, 79457, 79550, 77913, 67074, 57293, 61988, 62210, 58994, 58181, 57666,
+  50543, 48539, 52297, 54071, 53558, 56017, 55606, 46740, 46518, 49642, 52267, 51000, 52679, 51708, 44923, 43597, 46906, 43989, 46448, 45167,
+  45142, 40038, 39638, 43974, 45580, 47743, 48745, 48980, 43820, 43306, 46848, 49840, 47346, 47368, 48243, 44139, 42761, 44675, 44128, 43450,
+  43159, 43297, 38280, 39191, 42027, 43667, 43282, 40658, 38991, 34933, 34670, 38577, 39887, 37799, 35804, 36849, 35329, 34865, 35926, 36024,
+  37866, 40931, 42111, 37466, 36481, 38670, 45357, 46580, 39480, 48738, 44241, 43013, 46578, 50364, 52604, 53122, 54455, 51256, 51826, 57191,
+  64267, 66140, 70607, 72258, 65160, 65593, 68132, 69005, 65786, 65448, 65345, 59976, 58091, 59459, 64599, 65397, 65334, 64947, 60401, 57831,
+  57470, 63004, 62956,
+];
+
+/**
+ * Test days used in "Can you beat the model?". `day` is the position in `bicimadDailyTrips`;
+ * the weather is the observed one (Open-Meteo), the same the model receives.
+ */
+export const bicimadRounds = [
+  { day: 839, tempMax: 29.8, rainMm: 0.0, holiday: null, note: null },
+  { day: 923, tempMax: 37.5, rainMm: 0.0, holiday: null, note: null },
+  { day: 821, tempMax: 18.3, rainMm: 15.8, holiday: "Comunidad de Madrid day", note: `Regional holiday, and it poured.` },
+  { day: 964, tempMax: 32.7, rainMm: 0.0, holiday: null, note: null },
+  { day: 855, tempMax: 28.8, rainMm: 0.0, holiday: null, note: `The Pope was visiting Madrid and BiciMAD was free that day. The model has no feature for events, so it couldn't know.` },
+];
