@@ -6,6 +6,8 @@ export interface Project {
   tagline: string;
   description: string;
   problem: string;
+  /** Short version of the problem and the results for the home page, taken from the full texts. */
+  summary: { problem: string; results: string; limitation?: string };
   /** Shown on the project page under "What I did". */
   details?: string[];
   /** Shown on the project page under "Results", after "What I did". */

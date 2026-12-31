@@ -10,10 +10,6 @@ const nextConfig: NextConfig = {
     "/opengraph-image": ogAssets,
     "/projects/[id]/opengraph-image/[__metadata_id__]": ogAssets,
   },
-  // The frames of the hero never change: cache them for good (rename the folder to replace them).
-  headers: async () => [
-    { source: "/block/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
-  ],
   images: {
     remotePatterns: [
       {

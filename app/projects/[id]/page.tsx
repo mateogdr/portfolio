@@ -78,7 +78,7 @@ export default async function ProjectPage({ params }: Props) {
   ].filter((f): f is [string, string] => Boolean(f[1]));
 
   return (
-    <main>
+    <main className="bp-page">
       <article>
         <header className="bp-shell pt-32 lg:pt-40">
           <div className="flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
@@ -108,7 +108,7 @@ export default async function ProjectPage({ params }: Props) {
           </div>
           {hasPlan(project.id) && (
             <div className="mt-16 lg:mt-24">
-              <Plan id={project.id} timed />
+              <Plan id={project.id} state="play" />
             </div>
           )}
         </header>

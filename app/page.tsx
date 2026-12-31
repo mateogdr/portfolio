@@ -13,7 +13,7 @@ export default function Home() {
       <Education builtAt={Date.now()} />
       <Contact />
       <noscript>
-        <style>{`.bp-hero{height:100svh}.bp-plan[data-drawn]{height:auto}`}</style>
+        <style>{`.bp-panel{display:block!important;visibility:visible!important;grid-area:auto!important}.bp-panel-title{position:static!important;clip-path:none!important;width:auto!important;height:auto!important}`}</style>
       </noscript>
     </main>
   );

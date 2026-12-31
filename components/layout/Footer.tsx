@@ -9,7 +9,7 @@ const links = [
 
 export function Footer() {
   return (
-    <footer className="bp-shell flex flex-col gap-3 pb-12 pt-24 text-[15px] text-ash lg:pt-32 sm:flex-row sm:items-center sm:justify-between">
+    <footer className="bp-shell flex flex-col gap-3 pb-12 pt-20 text-[15px] text-ash lg:pt-24 sm:flex-row sm:items-center sm:justify-between">
       <p>
         © {new Date().getFullYear()} {personalInfo.name}
       </p>

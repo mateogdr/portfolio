@@ -1,102 +1,152 @@
 "use client";
 
-import { useCallback, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { hasPlan, Plan } from "@/components/plan";
 import { LightCard } from "@/components/ui/LightCard";
-import { RichText } from "@/components/ui/RichText";
 import { projects } from "@/lib/data";
-import { useScrub } from "@/lib/useScrub";
-import type { Project } from "@/types";
+import { cn } from "@/lib/utils";
 
-/** What to read next to the problem: the known limitation, the results or the key facts, whichever the project has. */
-function secondCard({ details = [], results, metrics = [] }: Project): { title: string; items: string[] } {
-  const limitation = details.find((d) => d.startsWith("Known limitation"));
-  if (limitation) {
-    const [title, text] = limitation.split(/: (.*)/);
-    return { title, items: [text[0].toUpperCase() + text.slice(1)] };
-  }
-  if (results) return { title: "Results", items: results };
-  return { title: "At a glance", items: metrics };
-}
+const tabId = (id: string) => `tab-${id}`;
 
-function ProjectPlan({ project }: { project: Project }) {
-  const section = useRef<HTMLElement>(null);
-  useScrub(
-    section,
-    useCallback((p) => section.current?.style.setProperty("--p", p.toFixed(4)), []),
-  );
-  const drawn = hasPlan(project.id);
-  const second = secondCard(project);
-
-  return (
-    <article aria-labelledby={project.id}>
-      <section ref={section} className="bp-plan" data-drawn={drawn || undefined}>
-        <div data-pin className="bp-plan-pin">
-          <div className="bp-shell">
-            <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-              <div>
-                <h2 id={project.id} className="bp-heading">
-                  {project.title}
-                </h2>
-                <p className="mt-4 max-w-[36ch] text-pretty text-[17px] leading-[1.5] lg:max-w-none lg:text-[21px]">
-                  {project.tagline}
-                </p>
-              </div>
-              <div className="flex shrink-0 items-center gap-7">
-                <Link href={`/projects/${project.id}`} className="bp-button" aria-label={`Read more about ${project.title}`}>
-                  Read more
-                </Link>
-                {project.githubUrl && (
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="bp-link"
-                    aria-label={`Code of ${project.title} on GitHub (opens in a new tab)`}
-                  >
-                    Code
-                  </a>
-                )}
-              </div>
-            </div>
-            {drawn && (
-              <div data-track className="mt-14 lg:mt-[clamp(2rem,7svh,4.5rem)]">
-                <Plan id={project.id} />
-              </div>
-            )}
-          </div>
-        </div>
-      </section>
-
-      <div className="bp-shell grid gap-5 pb-10 pt-20 lg:grid-cols-12 lg:pb-24 lg:pt-6">
-        <LightCard className="lg:col-span-7">
-          <h3 className="bp-subheading">The problem</h3>
-          <p className="mt-4 text-pretty text-[17px] leading-[1.6]">
-            <RichText text={project.problem} />
-          </p>
-        </LightCard>
-        <LightCard className="lg:col-span-5">
-          <h3 className="bp-subheading">{second.title}</h3>
-          <div className="mt-4 space-y-3 text-pretty text-[17px] leading-[1.6]">
-            {second.items.map((item) => (
-              <p key={item}>
-                <RichText text={item.replace(" · ", ", ")} />
-              </p>
-            ))}
-          </div>
-        </LightCard>
-      </div>
-    </article>
-  );
-}
-
+/** The projects behind a selector: one drawing at a time, so the page can be explored or scrolled past. */
 export function Projects() {
+  const [chosen, setChosen] = useState(projects[0].id);
+  // The first drawing waits, faint, until it is on screen.
+  const [drawing, setDrawing] = useState<"play" | "wait" | undefined>(undefined);
+  const section = useRef<HTMLElement>(null);
+  const plan = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const fromHash = () => {
+      const id = decodeURIComponent(location.hash.slice(1));
+      if (!projects.some((p) => p.id === id)) return;
+      setChosen(id);
+      section.current?.scrollIntoView();
+    };
+    fromHash();
+    addEventListener("hashchange", fromHash);
+    return () => removeEventListener("hashchange", fromHash);
+  }, []);
+
+  useEffect(() => {
+    const el = plan.current;
+    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (el.getBoundingClientRect().top < innerHeight) return; // already seen: leave it complete
+    setDrawing("wait");
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setDrawing("play");
+        io.disconnect();
+      },
+      { rootMargin: "0px 0px -18% 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  const choose = (id: string) => {
+    setChosen(id);
+    setDrawing("play");
+    history.replaceState(null, "", `#${id}`);
+  };
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    const i = projects.findIndex((p) => p.id === chosen);
+    const to = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: projects.length - 1 }[
+      e.key
+    ];
+    if (to === undefined) return;
+    e.preventDefault();
+    const { id } = projects[(to + projects.length) % projects.length];
+    choose(id);
+    document.getElementById(tabId(id))?.focus();
+  };
+
   return (
-    <div id="projects" className="bp-projects">
-      {projects.map((p) => (
-        <ProjectPlan key={p.id} project={p} />
-      ))}
-    </div>
+    <section ref={section} id="projects" className="bp-projects">
+      <div className="bp-shell">
+        <h2 className="bp-heading">Projects</h2>
+        <div
+          role="tablist"
+          aria-label="Projects"
+          onKeyDown={onKeyDown}
+          className="mt-8 grid grid-cols-2 gap-x-5 lg:mt-10 lg:grid-cols-4 lg:gap-x-8"
+        >
+          {projects.map((p) => (
+            <button
+              key={p.id}
+              id={tabId(p.id)}
+              type="button"
+              role="tab"
+              aria-selected={chosen === p.id}
+              aria-controls={p.id}
+              tabIndex={chosen === p.id ? 0 : -1}
+              onClick={() => choose(p.id)}
+              className="bp-tab"
+            >
+              {p.title}
+            </button>
+          ))}
+        </div>
+
+        <div ref={plan} className="grid">
+          {projects.map((p) => {
+            const on = chosen === p.id;
+            const { problem, results, limitation } = p.summary;
+            return (
+              <article
+                key={p.id}
+                id={p.id}
+                role="tabpanel"
+                aria-labelledby={tabId(p.id)}
+                className={cn("bp-panel", !on && "max-lg:hidden lg:invisible")}
+              >
+                <h3 className="bp-panel-title">{p.title}</h3>
+                <div className="flex flex-col gap-4 pt-7 lg:flex-row lg:items-center lg:justify-between lg:pt-8">
+                  <p className="text-pretty text-[17px] leading-[1.5] text-silk lg:text-[21px]">{p.tagline}</p>
+                  <div className="flex shrink-0 items-center gap-7">
+                    <Link href={`/projects/${p.id}`} className="bp-button" aria-label={`Read more about ${p.title}`}>
+                      Read more
+                    </Link>
+                    {p.githubUrl && (
+                      <a
+                        href={p.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="bp-link"
+                        aria-label={`Code of ${p.title} on GitHub (opens in a new tab)`}
+                      >
+                        Code
+                      </a>
+                    )}
+                  </div>
+                </div>
+                {hasPlan(p.id) && (
+                  <div className="mt-10 lg:mt-9">
+                    <Plan id={p.id} state={on ? drawing : undefined} />
+                  </div>
+                )}
+                <div className={cn("mt-12 grid gap-4 lg:mt-10 lg:gap-5", limitation ? "lg:grid-cols-3" : "lg:grid-cols-2")}>
+                  {[
+                    ["The problem", problem],
+                    [p.results || limitation ? "Results" : "At a glance", results],
+                    ["Known limitation", limitation],
+                  ].map(
+                    ([title, text]) =>
+                      text && (
+                        <LightCard key={title} className="bp-card-small">
+                          <h4 className="text-[17px] font-medium text-silk">{title}</h4>
+                          <p className="mt-2 text-pretty text-[15px] leading-[1.6]">{text}</p>
+                        </LightCard>
+                      ),
+                  )}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
   );
 }

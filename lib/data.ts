@@ -14,7 +14,7 @@ export const personalInfo = {
   github: "https://github.com/mateogdr",
   linkedin: "https://www.linkedin.com/in/mateogarridodelrio",
   location: "Madrid, Spain",
-  available: true,
+  availability: "Open to part-time data internships in Madrid or remote · Berlin from October 2027",
 };
 
 /**
@@ -31,6 +31,11 @@ const allProjects: Project[] = [
     problem:
       "Course information is spread across many Moodle pages, so a question like \"what do I have to hand in this week?\" means clicking through every course. With this server an AI assistant answers it straight from your account, without your password and without being able to change anything.",
     context: "Personal project · Open source (MIT)",
+    summary: {
+      problem:
+        "Course information is spread across many Moodle pages. With this server an AI assistant answers straight from your account, without your password and without being able to change anything.",
+      results: "Tested with a real student account on the Moodle of Universidad Politécnica de Madrid. Installs with one command.",
+    },
     period: "Dec 2026",
     details: [
       "Implemented the MCP protocol (JSON-RPC over stdio) from scratch in a single Python file of about 370 lines, with one dependency: keyring.",
@@ -61,6 +66,13 @@ const allProjects: Project[] = [
     problem:
       "A random forest can't extrapolate a growing trend. Predicting the ratio to last week's average instead of raw trips fixed it, cutting the error from 9.7% to 8.3% MAPE. Linear regression came close (8.9%); I kept the random forest because it had the lowest error on both MAPE and MAE (4,303 vs 4,470 trips), although the two are practically tied.",
     context: "Personal project",
+    summary: {
+      problem:
+        "A random forest can't extrapolate a growing trend. Predicting the ratio to last week's average instead of raw trips fixed it, cutting the error from 9.7% to 8.3% MAPE.",
+      results: "8.3% MAPE against 13.2% for a same-weekday-last-week baseline, on 183 later days.",
+      limitation:
+        "The weather used is the one observed on the day being predicted, not a forecast. The 8.3% is therefore a best case: in live use the error would be higher.",
+    },
     period: "Nov 2026",
     details: [
       "Built a 973-day dataset (Feb 2024 – Sep 2026) joining daily BiciMAD trip totals from [EMT open data](https://datos.madrid.es/dataset/900043-0-viajes-diario-bicimad/resource/900043-1-viajes-diario-bicimad), [Open-Meteo](https://open-meteo.com) weather and Madrid [holidays](https://pypi.org/project/holidays/).",
@@ -93,6 +105,12 @@ const allProjects: Project[] = [
     problem:
       "Patients doing rehabilitation exercises at home have no one checking their form. The system detects the exercise from video and evaluates how it is performed.",
     context: "Eurielec & EESTEC LC Madrid · ETSIT-UPM",
+    summary: {
+      problem:
+        "Patients doing rehabilitation exercises at home have no one checking their form. The system detects the exercise from video and evaluates how it is performed.",
+      results:
+        "In simulated tests, front-facing squats went from 0/6 with the starting code to 6/6. On our own 2-minute test video, the engine counted 9 abductions, 10 squats and 2 compensations.",
+    },
     period: "Nov 2026",
     details: [
       "Made the shoulder-abduction counter reliable with three simultaneous checks (straight elbow, arm elevation and a z-axis check that rejects forward raises), held for 0.3 s and counted on the way down.",
@@ -125,6 +143,11 @@ const allProjects: Project[] = [
       "A Flask web app where each user builds a personal tennis archive: the professional players they admire and the courts where they have lived the game, with photos. The home page shows a gallery of historic matches.",
     problem:
       "Tennis fans have no single place to keep the players they follow and the courts they have been to. Mundo Tenis gives each user their own archive, with roles so everyone can only edit their own entries.",
+    summary: {
+      problem:
+        "Tennis fans have no single place to keep the players they follow and the courts they have been to. Mundo Tenis gives each user their own archive.",
+      results: "Players, courts and users with admin and user roles, and a REST API with Swagger docs.",
+    },
     period: "Apr 2026",
     details: [
       "MVC architecture with Flask Blueprints and Jinja2 templates.",

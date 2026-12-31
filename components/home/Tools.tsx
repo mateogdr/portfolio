@@ -49,7 +49,7 @@ export function Tools() {
                       key={s.name}
                       className={cn(
                         "flex items-center text-[17px] transition-colors duration-700",
-                        chosen && !lit ? "text-[#85868e]" : "text-silk",
+                        chosen && !lit ? "text-[#8790a3]" : "text-silk",
                       )}
                     >
                       <span

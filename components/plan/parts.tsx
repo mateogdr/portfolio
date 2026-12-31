@@ -1,6 +1,6 @@
 /*
- * Parts of the technical drawings. Every line is drawn between `s` and `s + d` of the scroll
- * progress (--p, set by useScrub; 1 by default, so a drawing is complete without JavaScript).
+ * Parts of the technical drawings. Every line is drawn between `s` and `s + d`, as fractions of
+ * the 0.9 s that a drawing takes (app/globals.css).
  */
 
 /** The same drawing in two layouts: 1280 units wide for large screens, 342 for phones. */

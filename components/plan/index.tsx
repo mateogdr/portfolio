@@ -14,11 +14,14 @@ const plans: Record<string, Layouts> = {
 
 export const hasPlan = (id: string) => id in plans;
 
-/** Drawn by the scroll inside a `.bp-plan`; with `timed`, by itself when the page opens. */
-export function Plan({ id, timed }: { id: string; timed?: boolean }) {
+/**
+ * `state`: "play" draws it once, in under a second; "wait" leaves it faint until then.
+ * Without it (no JavaScript, reduced motion) the drawing is complete.
+ */
+export function Plan({ id, state }: { id: string; state?: "play" | "wait" }) {
   const { description, wide, tall } = plans[id];
   return (
-    <div className="bp-drawing" data-timed={timed}>
+    <div className="bp-drawing" data-state={state}>
       <svg viewBox={`-1 -1 1282 ${wide.height}`} role="img" aria-label={description} className="hidden w-full lg:block">
         <wide.Drawing />
       </svg>

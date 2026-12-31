@@ -2,16 +2,17 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Black theatre, one lit object, one accent. */
+/* Night blue graphite, one lit object, one accent. */
 :root {
   --accent: #7fa8ff;
   --silk: #f5f5f7;
-  --ash: #a1a1a8;
+  --ash: #aab0be;
+  --night: #141a25;
   --slow: cubic-bezier(0.22, 0.61, 0.36, 1);
   color-scheme: dark;
 }
 html {
-  background: #000;
+  background: var(--night);
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -87,7 +88,7 @@ html {
   border-radius: 999px;
   background: var(--silk);
   padding-inline: 24px;
-  color: #000;
+  color: #10151f;
   font-size: 17px;
   font-weight: 500;
   letter-spacing: -0.01em;
@@ -118,13 +119,11 @@ html {
   position: fixed;
   inset: 0 0 auto;
   z-index: 40;
-  background: rgb(0 0 0 / 0.72);
-  backdrop-filter: blur(20px) saturate(1.2);
-  -webkit-backdrop-filter: blur(20px) saturate(1.2);
+  background: #161c28; /* opaque: a blur would be repainted on every scrolled frame */
 }
 .bp-navlink {
   padding-block: 10px;
-  color: #b9b9c0;
+  color: #c0c5d0;
   font-size: 14px;
   transition: color 0.3s var(--slow);
 }
@@ -178,29 +177,83 @@ html {
   transition-delay: 0s;
 }
 
-/* ── Hero: text, and the block that opens with the scroll ── */
-.bp-hero {
-  --p: 0;
+/* ── Surfaces: each section has its own tone and light. The grain keeps the wide gradients free of bands. ── */
+.bp-hero,
+.bp-projects,
+.bp-about,
+.bp-education,
+.bp-contact,
+.bp-page {
   position: relative;
-  height: 300svh;
+  background-color: var(--night);
 }
-.bp-hero-pin {
-  position: sticky;
-  top: 0;
-  height: 100svh;
-  overflow: hidden;
+.bp-hero {
+  background-image:
+    url("/grain.png"), radial-gradient(60rem 46rem at 78% 52%, rgb(104 132 190 / 0.34), transparent 70%),
+    radial-gradient(70rem 40rem at 8% -10%, rgb(92 112 160 / 0.2), transparent 70%), linear-gradient(#1a2130, #161c28);
+}
+.bp-projects {
+  background-image:
+    url("/grain.png"), radial-gradient(90rem 40rem at 50% -8%, rgb(120 142 190 / 0.17), transparent 72%),
+    linear-gradient(#212938, #1b2230);
+  box-shadow: inset 0 1px rgb(255 255 255 / 0.07);
+  padding-block: 88px;
+  scroll-margin-top: -12px;
+}
+.bp-about {
+  background-image:
+    url("/grain.png"), radial-gradient(64rem 44rem at 0% 30%, rgb(86 106 154 / 0.18), transparent 70%),
+    linear-gradient(#151b27, #171e2b);
+  box-shadow: inset 0 1px rgb(255 255 255 / 0.05);
+  padding-block: 96px;
+}
+.bp-education {
+  background-image:
+    url("/grain.png"), radial-gradient(70rem 40rem at 88% 20%, rgb(112 134 184 / 0.17), transparent 70%),
+    linear-gradient(#1e2634, #1a212e);
+  box-shadow: inset 0 1px rgb(255 255 255 / 0.07);
+  padding-block: 96px;
+}
+.bp-contact {
+  background-image:
+    url("/grain.png"), radial-gradient(70rem 34rem at 20% 45%, rgb(96 122 180 / 0.22), transparent 72%),
+    linear-gradient(#171e2b, var(--night));
+  box-shadow: inset 0 1px rgb(255 255 255 / 0.05);
+  padding-block: 96px;
+}
+.bp-page {
+  background-image:
+    url("/grain.png"), radial-gradient(80rem 44rem at 75% 0, rgb(104 132 190 / 0.24), transparent 72%),
+    linear-gradient(#1a2130, #161c28 60rem);
+}
+@media (min-width: 1024px) {
+  .bp-projects {
+    padding-block: 104px;
+  }
+  .bp-about,
+  .bp-education,
+  .bp-contact {
+    padding-block: 136px;
+  }
+}
+
+/* ── Hero: text, and the block that opens with the first scroll ── */
+.bp-hero {
+  overflow: clip;
+  padding-bottom: 24px;
 }
 .bp-hero-text {
   position: relative;
-  z-index: 1;
-  padding-top: 88px;
+  padding-top: 92px;
 }
 .bp-block {
-  --size: min(100vw, 62svh); /* width; the picture is 3:4 */
-  position: absolute;
-  left: 50%;
+  --size: min(85vw, 440px); /* width; the picture is 3:4 */
+  position: relative;
   width: var(--size);
-  aspect-ratio: 3 / 4;
+  height: calc(var(--size) * 4 / 3);
+  margin: -8px auto 0;
+  left: -9vw;
+  container-type: size;
 }
 .bp-block img,
 .bp-block canvas {
@@ -212,110 +265,117 @@ html {
 .bp-block canvas {
   opacity: 0;
 }
+.bp-block[data-state="live"] canvas {
+  opacity: 1;
+}
+.bp-block[data-state="live"] img {
+  visibility: hidden;
+}
 .bp-block ol {
   position: absolute;
   inset: 0;
 }
 .bp-block li {
+  --y: var(--closed);
   position: absolute;
-  top: calc(var(--y) * 100%);
-  left: 87%;
+  top: 0;
+  left: 88%;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
+  height: 0;
   color: var(--silk);
-  font-size: 18px;
+  font-size: 16px;
   letter-spacing: -0.01em;
   white-space: nowrap;
-  opacity: var(--on, 0);
-  transform: translateY(-50%);
+  transform: translateY(calc(var(--y) * 100cqh));
+}
+.bp-block[data-state="still"] li {
+  --y: var(--open) !important;
 }
 .bp-block li span {
-  width: 24px;
+  width: 14px;
   height: 1px;
   background: var(--accent);
-  transform: scaleX(var(--on, 0));
-  transform-origin: left;
-}
-@media (max-width: 1023px) {
-  /* The text leaves as the block rises to the centre and makes room for its labels. */
-  .bp-hero-text {
-    opacity: calc(1 - var(--p) * 4.5);
-    transform: translateY(calc(var(--p) * -120px));
-  }
-  .bp-hero[data-moved] .bp-hero-text a {
-    visibility: hidden; /* out of reach of taps and Tab; the text stays for screen readers */
-  }
-  .bp-block {
-    --rise: clamp(0, var(--p) / 0.45, 1);
-    bottom: 0;
-    transform: translate(
-        calc(-50% - var(--rise) * 16%),
-        calc((1 - var(--rise)) * 25% - var(--rise) * (50svh - 28px - var(--size) * 0.6667))
-      )
-      scale(calc(1 - var(--rise) * 0.16));
-  }
 }
 @media (min-width: 1024px) {
-  .bp-hero {
-    height: 340svh;
+  .bp-hero-grid {
+    position: relative;
+    min-height: 110svh;
   }
   .bp-hero-text {
     display: flex;
-    height: 100%;
+    min-height: max(100svh, 620px);
+    width: min(48%, 640px);
     flex-direction: column;
     justify-content: center;
-    padding-top: 56px;
-  }
-  .bp-hero-text > * {
-    max-width: min(44%, 600px);
-  }
-  .bp-hero-text > h1 {
-    max-width: min(47%, 680px);
+    padding-top: 40px;
   }
   .bp-block {
-    --size: min(72svh, 48vw, 690px);
-    top: calc(50% + 24px);
+    --size: min(66svh, 42vw, 660px);
+    position: absolute;
     left: auto;
-    right: max(120px, calc((100vw - 1400px) / 2 + 170px));
-    transform: translate(calc((1 - clamp(0, var(--p) / 0.6, 1)) * 72px), -50%); /* gives way to the labels */
+    right: 118px;
+    top: calc(63svh - var(--size) * 2 / 3);
+    margin: 0;
   }
   .bp-block li {
-    gap: 16px;
-    font-size: 19px;
+    gap: 14px;
+    font-size: 18px;
   }
   .bp-block li span {
-    width: 40px;
+    width: 36px;
   }
 }
 
-/* ── Projects: each one pinned while its plan is drawn ── */
-.bp-projects {
-  background: linear-gradient(#000, #0b0c0e 12%, #0b0c0e 88%, #000);
+/* ── Projects: a selector and one drawing at a time ── */
+.bp-tab {
+  min-height: 56px;
+  border-top: 1px solid rgb(255 255 255 / 0.2);
+  padding: 14px 0;
+  text-align: left;
+  color: var(--ash);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  transition:
+    color 0.35s var(--slow),
+    border-color 0.35s var(--slow),
+    box-shadow 0.35s var(--slow);
 }
-@property --p {
-  syntax: "<number>";
-  inherits: true;
-  initial-value: 1;
+.bp-tab:hover {
+  border-color: rgb(255 255 255 / 0.5);
+  color: var(--silk);
 }
-.bp-plan {
-  --p: 1;
-  padding-top: 112px;
+.bp-tab[aria-selected="true"] {
+  border-color: var(--accent);
+  box-shadow: inset 0 2px 0 var(--accent);
+  color: var(--silk);
 }
-@media (min-width: 1024px) and (min-height: 700px) {
-  .bp-plan[data-drawn] {
-    height: 270svh;
-    padding-top: 0;
+.bp-panel {
+  min-width: 0;
+}
+.bp-panel-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  color: var(--silk);
+}
+@media (min-width: 1024px) {
+  .bp-tab {
+    font-size: 19px;
   }
-  .bp-plan[data-drawn] .bp-plan-pin {
-    position: sticky;
-    top: 0;
+  /* All the panels share one place: the tallest one sets the height and nothing jumps. */
+  .bp-panel {
     display: flex;
-    height: 100svh;
-    align-items: center;
-    padding-top: 56px;
+    flex-direction: column;
+    grid-area: 1 / 1;
   }
 }
+
 .bp-drawing svg {
   overflow: visible;
 }
@@ -323,30 +383,47 @@ html {
   fill: none;
   stroke-width: 1.25;
 }
-.bp-drawing .draw {
+.bp-drawing .accent,
+.bp-drawing .series {
   stroke-dasharray: 1 1.01;
-  stroke-dashoffset: calc(1.005px * (1 - clamp(0, (var(--p) - var(--s)) / var(--d), 1)));
 }
-.bp-drawing .show {
-  opacity: clamp(0, (var(--p) - var(--s)) / var(--d), 1);
+/* Drawn once, in 0.9 s: the parts light up in order while the data runs through them. */
+.bp-drawing[data-state="play"] :is(.draw, .show) {
+  animation: bp-lit calc(var(--d) * 0.9s) linear calc(var(--s) * 0.9s) backwards;
+}
+.bp-drawing[data-state="play"] :is(.accent, .series) {
+  animation-name: bp-trace;
+}
+.bp-drawing[data-state="wait"] :is(.draw, .show) {
+  opacity: 0.3;
+}
+@keyframes bp-lit {
+  from {
+    opacity: 0.3;
+  }
+}
+@keyframes bp-trace {
+  from {
+    stroke-dashoffset: 1.005px;
+  }
 }
 .bp-drawing .line {
-  stroke: #8d8e96;
+  stroke: #929aab;
 }
 .bp-drawing .faint {
-  stroke: #54555c;
+  stroke: #5b6477;
 }
 .bp-drawing .accent {
   stroke: var(--accent);
   stroke-width: 1.75;
 }
 .bp-drawing .series {
-  stroke: #b4b5bd;
+  stroke: #bcc2cf;
   stroke-width: 0.8;
   stroke-linejoin: round;
 }
 .bp-drawing .hatch {
-  stroke: #2f3036;
+  stroke: #3a4354;
   stroke-width: 1;
 }
 .bp-drawing text {
@@ -362,16 +439,6 @@ html {
   fill: var(--accent);
 }
 
-/* On a project's page the plan draws itself once. */
-.bp-drawing[data-timed] {
-  animation: draw-plan 4.5s linear 0.3s backwards;
-}
-@keyframes draw-plan {
-  from {
-    --p: 0;
-  }
-}
-
 /* ── Cards: a plate lit from the pointer ── */
 .bp-card {
   --mx: 30%;
@@ -380,12 +447,16 @@ html {
   --sy: 26px;
   position: relative;
   border-radius: 24px;
-  background: linear-gradient(165deg, #1b1c20, #121316 60%);
+  background: linear-gradient(165deg, #2a3344, #202836 65%);
   padding: clamp(24px, 3vw, 40px);
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.07),
-    0 18px 36px -18px rgb(0 0 0 / 0.7);
+    inset 0 1px 0 rgb(255 255 255 / 0.1),
+    0 20px 40px -20px rgb(5 8 14 / 0.75);
   transition: box-shadow 0.7s var(--slow);
+}
+.bp-card-small {
+  border-radius: 18px;
+  padding: 22px 24px;
 }
 .bp-card > * {
   position: relative;
@@ -418,7 +489,7 @@ html {
   .bp-card:hover {
     box-shadow:
       inset 0 1px 0 rgb(255 255 255 / 0.1),
-      var(--sx) var(--sy) 60px -14px rgb(0 0 0 / 0.95);
+      var(--sx) var(--sy) 60px -14px rgb(5 8 14 / 0.9);
   }
   .bp-card:hover::before,
   .bp-card:hover::after {
@@ -426,12 +497,109 @@ html {
   }
 }
 
+/* ── Education: numbered marks on the line, and the same number on each card ── */
+.bp-line {
+  position: relative;
+  height: 24px;
+  margin-top: 96px;
+  background: linear-gradient(#5b6477, #5b6477) center / 100% 1px no-repeat;
+  border-inline: 1px solid #929aab;
+}
+.bp-line-done {
+  position: absolute;
+  left: 0;
+  top: 11px;
+  height: 2px;
+  background: var(--accent);
+}
+.bp-line-today {
+  position: absolute;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  margin-left: -1px;
+  background: var(--accent);
+}
+.bp-mark {
+  --stem: 14px;
+  position: absolute;
+  bottom: 12px;
+  display: block;
+  width: 28px;
+  height: calc(28px + var(--stem));
+  margin-left: -14px;
+}
+.bp-mark[data-high] {
+  --stem: 48px;
+}
+.bp-mark::after {
+  content: "";
+  position: absolute;
+  left: 13.5px;
+  bottom: 0;
+  width: 1px;
+  height: var(--stem);
+  background: var(--silk);
+}
+.bp-mark[data-left] {
+  margin-left: -26px;
+}
+.bp-mark[data-left]::after {
+  left: 25.5px;
+  height: calc(var(--stem) + 10px);
+}
+.bp-mark span,
+.bp-number {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  place-items: center;
+  border: 1px solid var(--silk);
+  border-radius: 99px;
+  color: var(--silk);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1;
+  transition:
+    background-color 0.3s var(--slow),
+    border-color 0.3s var(--slow),
+    color 0.3s var(--slow);
+}
+.bp-mark span {
+  position: relative;
+  z-index: 1;
+  background: #1d2533;
+}
+.bp-mark[data-lit] span,
+.bp-course[data-lit] .bp-number {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #10151f;
+}
+.bp-mark[data-lit]::after {
+  background: var(--accent);
+}
+.bp-course {
+  border-radius: 18px;
+  padding: 18px 0;
+  transition: background-color 0.4s var(--slow);
+}
+@media (min-width: 768px) {
+  .bp-course {
+    padding: 20px;
+  }
+}
+.bp-course[data-lit] {
+  background: rgb(127 168 255 / 0.1);
+}
+
 /* ── Form fields ── */
 .bp-field {
   width: 100%;
-  border: 1px solid #6b6c75;
+  border: 1px solid #77809a;
   border-radius: 12px;
-  background: rgb(0 0 0 / 0.35);
+  background: rgb(12 16 25 / 0.45);
   padding: 13px 16px;
   color: var(--silk);
   font-size: 17px;
@@ -490,32 +658,13 @@ html {
   box-shadow: 0 6px 16px rgb(0 0 0 / 0.6);
 }
 
-/* Still versions: the block already open and labelled, the plan already drawn. */
+/* Still versions: the block already open, the drawings already complete. */
 @media (prefers-reduced-motion: reduce) {
-  .bp-hero,
-  .bp-plan[data-drawn] {
-    height: auto;
-  }
-  .bp-hero-pin,
-  .bp-plan[data-drawn] .bp-plan-pin {
-    position: relative;
-  }
-  .bp-block canvas {
-    display: none;
-  }
   .bp-block li {
-    --on: 1;
+    --y: var(--open);
   }
-  @media (max-width: 1023px) {
-    .bp-hero-pin {
-      height: auto;
-    }
-    .bp-block {
-      position: relative;
-      left: 0;
-      margin-top: 24px;
-      transform: translateX(-16%) scale(0.84);
-    }
+  .bp-drawing :is(.draw, .show) {
+    animation: none !important;
   }
   *,
   *::before,

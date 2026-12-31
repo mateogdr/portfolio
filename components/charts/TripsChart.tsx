@@ -109,10 +109,10 @@ export function TripsChart({
         aria-label="Daily BiciMAD trip totals from February 2024 to September 2026, rising from about 20,000 to over 60,000 a day"
       >
         {TICKS.map((v) => (
-          <line key={v} x1={pad.l} x2={W - pad.r} y1={y(v)} y2={y(v)} stroke="#2a2b30" />
+          <line key={v} x1={pad.l} x2={W - pad.r} y1={y(v)} y2={y(v)} stroke="#2f3746" />
         ))}
         {years.map(({ i, year }) => (
-          <line key={year} x1={x(i)} x2={x(i)} y1={pad.t} y2={H - pad.b} stroke="#2a2b30" />
+          <line key={year} x1={x(i)} x2={x(i)} y1={pad.t} y2={H - pad.b} stroke="#2f3746" />
         ))}
 
         <motion.path d={daily} fill="none" stroke="#8d8e96" strokeOpacity={0.6} strokeWidth={1} {...draw} />
@@ -135,7 +135,7 @@ export function TripsChart({
           animate={prog ? undefined : shown ? { opacity: 1 } : {}}
           transition={reduce ? { duration: 0 } : { delay: 2.2 }}
         >
-          <circle cx={x(peak)} cy={y(data[peak])} r={4.5} fill="#000" stroke="#7fa8ff" strokeWidth={2} />
+          <circle cx={x(peak)} cy={y(data[peak])} r={4.5} fill="#1b212d" stroke="#7fa8ff" strokeWidth={2} />
         </motion.g>
 
         {hover !== null && (

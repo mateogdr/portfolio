@@ -51,13 +51,12 @@ export function Contact() {
   const labelClass = "mb-2 block text-[15px]";
 
   return (
-    <section id="contact" className="bp-shell pt-32 lg:pt-48">
-      <div className="grid gap-14 lg:grid-cols-2 lg:gap-20">
+    <section id="contact" className="bp-contact">
+      <div className="bp-shell grid gap-14 lg:grid-cols-2 lg:gap-20">
         <div className="flex flex-col">
           <h2 className="bp-heading">Let&apos;s work together</h2>
           <p className="mt-6 max-w-[48ch] text-pretty text-[17px] leading-[1.6] lg:text-[19px] lg:leading-[1.6]">
-            I&apos;m looking for internships and junior roles in data engineering, data science and machine learning. Based in
-            Madrid and open to on-site, hybrid or remote roles.
+            {personalInfo.availability}
           </p>
           <div id="cv" className="mt-14 grid scroll-mt-28 items-center gap-12 sm:grid-cols-[250px_1fr] lg:mt-auto lg:pt-14">
             <CVSheet onOpen={() => setCvOpen(true)} />

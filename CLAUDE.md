@@ -18,6 +18,8 @@
 - BiciMAD: los datos son totales diarios, no viajes individuales, y el 8,3 % se obtiene con la meteorología observada del día, no con una previsión. No lo presentes de otra forma.
 
 ## Diseño
-- Fondo negro, un solo color de acento (`beam`, `#7fa8ff`) y una sola tipografía (Mona Sans, ancha en los títulos). Los estilos comunes están en `app/globals.css`.
+- Fondo grafito azulado (`night`, `#141a25`), nunca negro puro. Cada sección tiene su propia superficie y su luz; `public/grain.png` evita las bandas de los degradados. Un solo color de acento (`beam`, `#7fa8ff`) y una sola tipografía (Mona Sans, ancha en los títulos). Los estilos comunes están en `app/globals.css`.
 - Movimientos lentos, sin rebotes. Con movimiento reducido o sin JavaScript todo se ve completo.
-- El bloque de la portada son fotogramas de Blender: `scripts/block/scene.py` explica cómo volver a generarlos.
+- El bloque de la portada se dibuja en tiempo real con WebGL propio (`lib/block/`), sin librerías. `components/home/Block.tsx` lo abre con el scroll, baja la resolución si el equipo no llega y, si aun así no va fluido, deja la imagen fija. `public/block/closed.webp` y `open.webp` son capturas de ese mismo dibujo: hay que rehacerlas si cambian la geometría o la luz.
+- Nada de secciones ancladas: scroll normal. Los proyectos van en una sola sección con pestañas y sus esquemas se dibujan en menos de 1 segundo.
+- En `lib/data.ts`, `summary` es la versión corta de los textos del proyecto para la portada: solo resume lo que ya dicen los completos. `availability` es la única frase de disponibilidad.

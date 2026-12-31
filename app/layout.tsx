@@ -48,14 +48,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#000000",
+  themeColor: "#161c28",
   colorScheme: "dark",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={mona.variable}>
-      <body className="bg-black font-sans text-ash antialiased">
+      <body className="bg-night font-sans text-ash antialiased">
         <MotionProvider>
           <Header />
           {children}

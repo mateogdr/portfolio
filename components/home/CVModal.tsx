@@ -28,7 +28,7 @@ export function CVModal({ onClose }: { onClose: () => void }) {
       role="dialog"
       aria-modal="true"
       aria-label="CV preview"
-      className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 px-4 backdrop-blur-md"
+      className="fixed inset-0 z-[60] flex items-center justify-center bg-[#0c1018]/85 px-4 backdrop-blur-md"
       onClick={onClose}
     >
       <motion.div
@@ -36,7 +36,7 @@ export function CVModal({ onClose }: { onClose: () => void }) {
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.98, y: 12 }}
         transition={{ duration: 0.5, ease: EASE }}
-        className="relative flex w-full max-w-3xl flex-col overflow-hidden rounded-2xl bg-[#1b1c20] text-silk shadow-lift"
+        className="relative flex w-full max-w-3xl flex-col overflow-hidden rounded-2xl bg-[#222938] text-silk shadow-lift"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between gap-3 border-b border-white/10 px-5 py-3">

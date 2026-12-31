@@ -9,7 +9,7 @@ export const contentType = "image/png";
 export default async function AppleIcon() {
   const svg = (await readFile(join(process.cwd(), "app/icon.svg"), "utf8")).replace('rx="14" ', "");
   return new ImageResponse(
-    <div style={{ display: "flex", width: 180, height: 180, padding: 14, background: "#000" }}>
+    <div style={{ display: "flex", width: 180, height: 180, padding: 14, background: "#161c28" }}>
       {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
       <img src={`data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`} width={152} height={152} />
     </div>,
