@@ -61,7 +61,7 @@ export function Contact() {
   );
 
   return (
-    <section id="contact" className="scroll-mt-12 bg-paper py-24 sm:py-32">
+    <section id="contact" className="scroll-mt-12 bg-frost py-16 sm:py-20">
       <div className="mx-auto grid max-w-[1024px] gap-12 px-5 lg:grid-cols-2 lg:gap-14">
         {/* Left: heading, CV and links */}
         <div className="flex flex-col">
@@ -115,7 +115,7 @@ export function Contact() {
 
         {/* Right: contact form */}
         <FadeIn delay={0.15} className="h-full">
-          <div className="flex h-full flex-col rounded-[28px] bg-frost p-6 sm:p-8">
+          <div className="flex h-full flex-col rounded-[28px] bg-white p-6 sm:p-8">
             {formState === "success" ? (
               <motion.div
                 initial={{ opacity: 0, scale: 0.96 }}
