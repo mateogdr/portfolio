@@ -85,7 +85,7 @@ export default async function ProjectPage({ params }: Props) {
       <Navbar />
       <main>
         <article>
-          <header className="mx-auto max-w-[1480px] px-6 pt-24 md:px-10 lg:grid lg:min-h-[92svh] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.12fr)] lg:items-center lg:pr-0 lg:pt-0">
+          <header className="shell-form pt-24 max-lg:px-6 md:max-lg:px-10 lg:min-h-[92svh] lg:items-center lg:pt-0">
             <div className="lg:pt-16">
               <h1 className="settle text-balance text-[clamp(2.4rem,10.5vw,3.4rem)] font-medium leading-none tracking-[-0.05em] text-ink lg:text-[clamp(3.4rem,5vw,4.5rem)] lg:leading-none">
                 {project.title}

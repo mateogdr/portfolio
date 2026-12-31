@@ -44,7 +44,7 @@ export function Stage() {
   };
 
   return (
-    <div className="lg:mx-auto lg:grid lg:max-w-[1480px] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.12fr)] lg:pl-10">
+    <div className="shell-form">
       <div>
         <section className="flex flex-col px-6 pb-10 pt-24 md:px-10 lg:min-h-[100svh] lg:justify-center lg:px-0 lg:pb-0 lg:pt-16">
           <h1 className="settle text-balance text-[clamp(2.6rem,11.5vw,3.6rem)] font-medium leading-[0.98] tracking-[-0.05em] text-ink lg:text-[clamp(3.4rem,5.6vw,5.25rem)]">

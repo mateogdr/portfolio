@@ -393,7 +393,12 @@ function chart(): Shape {
       );
     }
     if (k === 0 || k === months.length - 1 || m.name.startsWith("Jan"))
-      labels.push({ text: m.name, at: b.world([left + (k + 0.5) * pitch, base - 0.17, 0.07]), kind: "axis" });
+      labels.push({
+        text: m.name,
+        at: b.world([left + (k + 0.5) * pitch, base - 0.24, 0.07]),
+        kind: "axis",
+        align: k ? "center" : "left",
+      });
   });
   // The best month of every year, with its value.
   for (const year of new Set(months.map((m) => m.name.slice(-4)))) {

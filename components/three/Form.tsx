@@ -51,6 +51,8 @@ export function Form({ theme, fromIntro, className }: Props) {
 
     const load = async () => {
       try {
+        // Ask first: without WebGL there is no need to download the scene.
+        if (!document.createElement("canvas").getContext("webgl2")) throw new Error("No WebGL");
         const { PieceScene } = await import("@/components/three/scene");
         if (gone || !canvas.current) return;
         const s = new PieceScene(canvas.current, latest.current, !!reduce, !!fromIntro);
@@ -231,7 +233,7 @@ function Tag({ label }: { label: Label }) {
         align === "center" ? "-translate-x-1/2 text-center" : align === "right" ? "-translate-x-full text-right" : "",
         kind === "axis" ? "text-[11px] text-muted lg:text-[13px]" : "text-xs font-medium lg:text-[15px]",
         kind === "chip" && "z-10 rounded-full bg-white px-3 py-1.5 shadow-float",
-        kind === "name" && align === "center" && "max-w-[5.6rem] lg:max-w-[8.5rem]",
+        kind === "name" && (align === "center" ? "max-w-[5.6rem] lg:max-w-[8.5rem]" : "max-w-[4.1rem] lg:max-w-[5rem]"),
         label.sub && kind === "name" && "max-w-none lg:max-w-none",
       )}
       style={{ left: `${x * 100}%`, top: `${y * 100}%` }}

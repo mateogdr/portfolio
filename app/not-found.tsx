@@ -17,7 +17,7 @@ export default function NotFound() {
   return (
     <>
       <Navbar />
-      <main className="mx-auto max-w-[1480px] px-6 pt-24 md:px-10 lg:grid lg:min-h-[86svh] lg:grid-cols-2 lg:items-center lg:pr-0 lg:pt-0">
+      <main className="shell-form pt-24 max-lg:px-6 md:max-lg:px-10 lg:min-h-[86svh] lg:items-center lg:pt-0">
         <div className="max-w-[520px]">
           <h1 className="text-balance text-5xl font-medium leading-none tracking-[-0.05em] text-ink md:text-7xl md:leading-none">
             This page doesn&apos;t exist

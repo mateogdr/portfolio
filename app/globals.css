@@ -36,6 +36,16 @@ html {
   .shell {
     @apply mx-auto w-full max-w-[1320px] px-6 md:px-10;
   }
+  /* Text on the shell's left edge and the 3D form on the right, nearly to the end of the screen. */
+  .shell-form {
+    @screen lg {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+      column-gap: 1rem;
+      padding-left: calc(max(0px, (100vw - 1320px) / 2) + 2.5rem);
+      padding-right: max(0px, (100vw - 1480px) / 2);
+    }
+  }
   .card {
     @apply rounded-card bg-paper shadow-lift;
   }
