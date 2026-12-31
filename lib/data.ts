@@ -58,7 +58,7 @@ export const projects: Project[] = [
     title: "BiciMAD Demand Forecast",
     tagline: "Daily demand forecast for Madrid's public bike system",
     description:
-      "An end-to-end forecasting project that predicts daily BiciMAD trips in Madrid using only open data: EMT trip records, weather and public holidays. The model beats a naive same-weekday-last-week baseline.",
+      "An end-to-end forecasting project that predicts daily BiciMAD trips in Madrid using only open data: EMT daily trip totals, weather and public holidays. The model beats a naive same-weekday-last-week baseline.",
     problem:
       "A random forest can't extrapolate a growing trend. Predicting the ratio to last week's average instead of raw trips fixed it, cutting the error from 9.7% to 8.3% MAPE. Linear regression came close (8.9%); I kept the random forest because it had the lowest error on both MAPE and MAE (4,303 vs 4,470 trips), although the two are practically tied.",
     context: "Personal project",
@@ -69,6 +69,7 @@ export const projects: Project[] = [
       "Used a temporal train/test split and lagged features so the model never sees the future.",
       "Forecast horizon: one day ahead, using lagged features from 7 days before and the previous week's average.",
       "Reached 8.3% MAPE against 13.2% for a same-weekday-last-week baseline.",
+      "Tested with the observed weather of each day, not a forecast, so the error would be higher in live use.",
       "Fixed the random forest's failure to extrapolate the trend by predicting the ratio to last week's average (9.7% → 8.3% MAPE).",
     ],
     stack: ["Python", "pandas", "scikit-learn", "matplotlib", "Jupyter"],
@@ -80,7 +81,7 @@ export const projects: Project[] = [
     metrics: [
       "8.3% MAPE vs 13.2% baseline",
       "973 days of joined open data",
-      "Temporal split, no leakage",
+      "Temporal train/test split",
     ],
     status: "completed",
   },
